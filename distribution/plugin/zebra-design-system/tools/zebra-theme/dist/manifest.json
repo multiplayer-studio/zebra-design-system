@@ -1,23 +1,8 @@
 {
   "fileKey": "hvRmnZZOZrmTW0wf8hbrt5",
-  "extractedAt": "2026-11-17",
+  "extractedAt": "2026-11-29",
   "source": "Figma Plugin API via use_figma (zebra-figma-token-export skill)",
   "collections": [
-    {
-      "name": "primitives",
-      "slug": "primitives",
-      "id": "VariableCollectionId:2:2",
-      "modes": [
-        "Value"
-      ],
-      "defaultMode": "Value",
-      "variableCount": 263,
-      "isExtension": false,
-      "hiddenFromPublishing": true,
-      "files": [
-        "base/primitives/value.json"
-      ]
-    },
     {
       "name": "semantics",
       "slug": "semantics",
@@ -62,7 +47,8 @@
         "Desktop",
         "Mobile",
         "Tablet",
-        "Desktop Compact"
+        "Gloved",
+        "Condensed"
       ],
       "defaultMode": "Desktop",
       "variableCount": 61,
@@ -72,7 +58,23 @@
         "base/size/desktop.json",
         "base/size/mobile.json",
         "base/size/tablet.json",
-        "base/size/desktop-compact.json"
+        "base/size/gloved.json",
+        "base/size/condensed.json"
+      ]
+    },
+    {
+      "name": "primitives",
+      "slug": "primitives",
+      "id": "VariableCollectionId:2:2",
+      "modes": [
+        "Value"
+      ],
+      "defaultMode": "Value",
+      "variableCount": 263,
+      "isExtension": false,
+      "hiddenFromPublishing": true,
+      "files": [
+        "base/primitives/value.json"
       ]
     },
     {
@@ -83,7 +85,8 @@
         "Desktop",
         "Tablet",
         "Mobile",
-        "Desktop Compact"
+        "Gloved",
+        "Condensed"
       ],
       "defaultMode": "Desktop",
       "variableCount": 90,
@@ -93,7 +96,8 @@
         "base/typography/desktop.json",
         "base/typography/tablet.json",
         "base/typography/mobile.json",
-        "base/typography/desktop-compact.json"
+        "base/typography/gloved.json",
+        "base/typography/condensed.json"
       ]
     }
   ],
@@ -134,79 +138,6 @@
         "extensions/companion/palette/dark.json",
         "extensions/companion/palette/aaa-light.json",
         "extensions/companion/palette/aaa-dark.json"
-      ]
-    },
-    {
-      "name": "condensed",
-      "slug": "condensed",
-      "extends": {
-        "name": "typography",
-        "id": "VariableCollectionId:2207:329",
-        "slug": "typography"
-      },
-      "root": {
-        "name": "typography",
-        "id": "VariableCollectionId:2207:329"
-      },
-      "overrideCount": 34,
-      "modeMap": [
-        {
-          "mode": "Desktop",
-          "parentMode": "Desktop"
-        },
-        {
-          "mode": "Tablet",
-          "parentMode": "Tablet"
-        },
-        {
-          "mode": "Mobile",
-          "parentMode": "Mobile"
-        },
-        {
-          "mode": "Desktop Compact",
-          "parentMode": "Desktop Compact"
-        }
-      ],
-      "files": [
-        "extensions/condensed/typography/desktop.json",
-        "extensions/condensed/typography/tablet.json",
-        "extensions/condensed/typography/mobile.json",
-        "extensions/condensed/typography/desktop-compact.json"
-      ]
-    },
-    {
-      "name": "condensed",
-      "slug": "condensed",
-      "extends": {
-        "name": "size",
-        "id": "VariableCollectionId:2013:6723",
-        "slug": "size"
-      },
-      "root": {
-        "name": "size",
-        "id": "VariableCollectionId:2013:6723"
-      },
-      "overrideCount": 29,
-      "modeMap": [
-        {
-          "mode": "Desktop",
-          "parentMode": "Desktop"
-        },
-        {
-          "mode": "Mobile",
-          "parentMode": "Mobile"
-        },
-        {
-          "mode": "Tablet",
-          "parentMode": "Tablet"
-        },
-        {
-          "mode": "Desktop Compact",
-          "parentMode": "Desktop Compact"
-        }
-      ],
-      "files": [
-        "extensions/condensed/size/desktop.json"
       ]
     }
   ],
@@ -444,11 +375,11 @@
   ],
   "counts": {
     "collections": 5,
-    "extensions": 3,
-    "tokens": 1473,
-    "overrideTokens": 195,
+    "extensions": 1,
+    "tokens": 1624,
+    "overrideTokens": 114,
     "textStyles": 18,
-    "files": 27
+    "files": 23
   },
   "conventions": {
     "alias": "{<collection name>.<dotted variable name>}",
@@ -460,11 +391,8 @@
     "palette/Dark name collisions: ['fill/transparent/elevate']",
     "palette/AAA Light name collisions: ['fill/transparent/elevate']",
     "palette/AAA Dark name collisions: ['fill/transparent/elevate']",
-    "Extension 'condensed' mode 'Mobile' overrides nothing; no file written",
-    "Extension 'condensed' mode 'Tablet' overrides nothing; no file written",
-    "Extension 'condensed' mode 'Desktop Compact' overrides nothing; no file written",
     "Font families declared by tokens but used by no text style: ['Zebra Sans']",
-    "4 variables deleted from the file but still referenced, not exported: ['color/border/primary', 'surface/menu', 'surface/popover', 'surface/sheet']",
+    "2 variables deleted from the file but still referenced, not exported: ['color/border/primary', 'surface/sheet']",
     "224 values sit on deleted modes ['2201:1'] and were skipped, e.g. ['scale/1 @ 2201:1', 'scale/10 @ 2201:1', 'scale/11 @ 2201:1']"
   ]
 }

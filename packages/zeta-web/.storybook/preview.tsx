@@ -71,6 +71,8 @@ const preview: Preview = {
           { value: "desktop-compact", title: "Desktop Compact" },
           { value: "tablet", title: "Tablet" },
           { value: "mobile", title: "Mobile" },
+          { value: "condensed", title: "Condensed" },
+          { value: "gloved", title: "Gloved" },
         ],
         dynamicTitle: true,
       },

@@ -3,10 +3,10 @@
 */
 
 @import "./fonts.css";
-@import "./primitives.css";
 @import "./semantics.css";
 @import "./palette.css";
 @import "./size.css";
+@import "./primitives.css";
 @import "./typography.css";
 @import "./text-styles.css";
 @import "./themes.css";

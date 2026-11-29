@@ -31,7 +31,7 @@ The three libraries share tokens, icons and specs, but no component code.
 ├── tokens/                Tokens exported from Figma. Don't edit by hand.
 │   ├── manifest.json      Collections, modes, extensions and export warnings
 │   ├── base/              Primitives, palette, semantics, size, typography, text styles
-│   ├── extensions/        Brand overrides only: companion, target, condensed
+│   ├── extensions/        Brand overrides only: companion
 │   ├── fonts/             Fetched font files
 │   ├── _dump/             Raw export data the token builder reads
 │   └── _docs/             Token changelog, audit and what the Figma Tokens page documents
@@ -113,8 +113,8 @@ Theming is CSS only, with no provider and no re-render. Set it on any ancestor a
 | Axis | `web-components` and `react-baseui` | `react-baseui` also accepts | `zeta-web` |
 |---|---|---|---|
 | Colour | `.mode-light`, `.mode-dark`, `.mode-aaa-light`, `.mode-aaa-dark` | `data-theme-mode="light"`, `dark`, `aaa-light`, `aaa-dark` | `data-theme="…"`, same values |
-| Brand | `.ext-companion`, `.ext-condensed` | `data-theme-ext="…"`, same values | `data-brand="…"`, same values |
-| Size | `.bp-desktop-compact`, `.bp-tablet`, `.bp-mobile` | `data-size-mode="compact"`, `tablet`, `mobile` | `data-breakpoint="desktop-compact"`, `tablet`, `mobile` |
+| Brand | `.ext-companion` | `data-theme-ext="…"`, same values | `data-brand="…"`, same values |
+| Size | `.bp-desktop-compact`, `.bp-tablet`, `.bp-mobile`, `.bp-condensed`, `.bp-gloved` | `data-size-mode="compact"`, `tablet`, `mobile`, `condensed`, `gloved` | `data-breakpoint="desktop-compact"`, `tablet`, `mobile`, `condensed`, `gloved` |
 
 ```html
 <div class="ext-companion mode-dark">

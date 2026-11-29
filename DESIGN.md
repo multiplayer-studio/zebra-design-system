@@ -56,10 +56,10 @@ Shape is decided once, at the page, and flows down. This is the rule to internal
 | Primitives | `primitives` | Value | No. Raw scale, hidden. |
 | Palette | `palette` | Light, Dark | No. Theme layer under semantics. |
 | Semantics | `semantics` | Base | **Yes.** Colour roles. |
-| Size | `size` | Desktop, Mobile, Tablet, Desktop Compact | **Yes.** Space, radius, control, stroke, shadow, motion. |
-| Typography | `typography` | Desktop, Tablet, Mobile, Desktop Compact | **Yes.** Type steps. |
+| Size | `size` | Desktop, Mobile, Tablet, Desktop Compact, Gloved, Condensed | **Yes.** Space, radius, control, stroke, shadow, motion. |
+| Typography | `typography` | Desktop, Tablet, Mobile, Desktop Compact, Gloved, Condensed | **Yes.** Type steps. |
 
-**Extensions** override a parent collection and change nothing else: `companion` (palette), `target` (primitives and palette), `condensed` (size and typography).
+**Extensions** override a parent collection and change nothing else: `companion` (palette), `target` (primitives and palette).
 
 ### Colour (semantics)
 
@@ -101,9 +101,9 @@ Each step carries `font family`, `font size`, `font weight`, `line height` and `
 Put these on any ancestor (they work in both packages and on plain HTML):
 
 - `mode-light` / `mode-dark` switch the palette.
-- `ext-companion` and `ext-condensed` apply a brand or density extension.
+- `ext-companion` applies the brand extension.
 - `ext-<project>` applies a project's own theme. It is generated from a small file of overrides by `npx zebra-theme` (in `@zebra-design-system/tokens`), the same way the shipped extensions are built. A theme changes values, never names.
-- `bp-*` applies a size and typography mode.
+- `bp-*` applies a size and typography mode, including `bp-condensed` (denser) and `bp-gloved` (64px minimum target).
 
 ---
 

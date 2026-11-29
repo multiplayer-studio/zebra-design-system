@@ -154,6 +154,7 @@
 
   .scope { display: grid; gap: 16px; padding: 20px; border-radius: 8px; background: var(--surface-page); color: var(--foreground-primary); border: 1px solid var(--border-subtle); }
   .controls { display: grid; gap: 12px; }
+  .controls > zds-segmented-control { max-width: 100%; overflow-x: auto; }
   .glyphs { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 12px; }
   .glyphs figure { margin: 0; display: grid; gap: 6px; justify-items: center; text-align: center; font: var(--text-body-xsmall); color: var(--muted); overflow-wrap: anywhere; }
   .result { display: grid; gap: 12px; }
@@ -348,12 +349,12 @@
         <table class="plain">
           <thead><tr><th>Package</th><th>Version</th><th>Where</th></tr></thead>
           <tbody>
-            <tr><td><code>@zebra-design-system/tokens</code></td><td>0.3.0</td><td rowspan="6">Live on the repo's git distribution branches — <code>npm i "git+https://github.com/multiplayer-studio/zebra-design-system.git#dist/tokens"</code> (latest) or <code>#tokens-v0.3.0</code> (pinned); deployed by <code>scripts/deploy-dist-branches.mjs</code>, rules in <code>DISTRIBUTION.md</code>. The git branches are the only pre-npm source. npm publish still waits on the <code>@zebra-design-system</code> org and <code>NPM_TOKEN</code>.</td></tr>
+            <tr><td><code>@zebra-design-system/tokens</code></td><td>0.4.0</td><td rowspan="6">Live on the repo's git distribution branches — <code>npm i "git+https://github.com/multiplayer-studio/zebra-design-system.git#dist/tokens"</code> (latest) or <code>#tokens-v0.3.0</code> (pinned); deployed by <code>scripts/deploy-dist-branches.mjs</code>, rules in <code>DISTRIBUTION.md</code>. The git branches are the only pre-npm source. npm publish still waits on the <code>@zebra-design-system</code> org and <code>NPM_TOKEN</code>.</td></tr>
             <tr><td><code>@zebra-design-system/icons</code></td><td>0.2.1</td></tr>
             <tr><td><code>@zebra-design-system/patterns</code></td><td>0.5.0</td></tr>
-            <tr><td><code>@zebra-design-system/react-baseui</code></td><td>0.10.0</td></tr>
-            <tr><td><code>@zebra-design-system/web-components</code></td><td>0.10.0</td></tr>
-            <tr><td><code>@zebra-design-system/zeta-web</code></td><td>0.10.0</td></tr>
+            <tr><td><code>@zebra-design-system/react-baseui</code></td><td>0.11.0</td></tr>
+            <tr><td><code>@zebra-design-system/web-components</code></td><td>0.11.0</td></tr>
+            <tr><td><code>@zebra-design-system/zeta-web</code></td><td>0.11.0</td></tr>
           </tbody>
         </table>
       </div>
@@ -377,7 +378,7 @@
           <tbody>
             <tr><td>AAA in <code>web-components</code></td><td>Avatar initials and System Banner fail. React already has both fixes.</td></tr>
             <tr><td>AAA in <code>zeta-web</code></td><td>Same two failures, and legacy components ignore AAA modes until they move to Zebra tokens.</td></tr>
-            <tr><td>Condensed extension</td><td>The tokens exist and the Review example above offers it, but no Storybook toolbar does yet.</td></tr>
+            <tr><td>Condensed and Gloved are size modes</td><td>Changed 29 November 2026: both moved from extensions to modes of the size and typography collections. Use <code>bp-condensed</code> and <code>bp-gloved</code>; <code>ext-condensed</code> no longer exists. They are in <code>tokens/</code>, the Review example above and the Storybook Breakpoint menus. Not released yet, and one size mode applies at a time, so neither combines with Tablet, Mobile or Compact.</td></tr>
             <tr><td>Dark error colour</td><td>Dark <code>status/error/default</code> is now <code>negative/50</code>, following Figma. White text on it is 3.11:1, so eight Zeta Web contrast tests fail for negative buttons, indicators, labels and the urgent pill.</td></tr>
             <tr><td>Target extension</td><td>Removed from Figma on 17 November 2026. It is gone from <code>tokens/</code>, the packages' CSS and the Storybook toolbars as of tokens 0.2.0.</td></tr>
             <tr><td>Stepper</td><td>Built from <code>specs/stepper</code> in all three packages. Grey rail-step labels are below AA contrast, as designed.</td></tr>
@@ -1239,9 +1240,9 @@
       document.getElementById("scope-class").textContent = classes;
     }
     var pick = function (axis) { return function (v) { chosen[axis] = v === "none" ? "" : v; apply(); }; };
-    segmented("c-ext", [{ value: "none", label: "Base" }, { value: "ext-companion", label: "Companion" }, { value: "ext-condensed", label: "Condensed" }], "none", pick("ext"));
+    segmented("c-ext", [{ value: "none", label: "Base" }, { value: "ext-companion", label: "Companion" }], "none", pick("ext"));
     segmented("c-mode", [{ value: "mode-light", label: "Light" }, { value: "mode-dark", label: "Dark" }, { value: "mode-aaa-light", label: "AAA Light" }, { value: "mode-aaa-dark", label: "AAA Dark" }], "mode-light", pick("mode"));
-    segmented("c-size", [{ value: "none", label: "Desktop" }, { value: "bp-desktop-compact", label: "Compact" }, { value: "bp-tablet", label: "Tablet" }, { value: "bp-mobile", label: "Mobile" }], "none", pick("size"));
+    segmented("c-size", [{ value: "none", label: "Desktop" }, { value: "bp-desktop-compact", label: "Compact" }, { value: "bp-tablet", label: "Tablet" }, { value: "bp-mobile", label: "Mobile" }, { value: "bp-condensed", label: "Condensed" }, { value: "bp-gloved", label: "Gloved" }], "none", pick("size"));
     apply();
 
     var modes = [["Light", "mode-light"], ["Dark", "mode-dark"], ["AAA Light", "mode-aaa-light"], ["AAA Dark", "mode-aaa-dark"]];

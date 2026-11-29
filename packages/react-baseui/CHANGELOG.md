@@ -1,5 +1,17 @@
 # @zebra-design-system/react-baseui
 
+## 0.11.0
+
+### Minor Changes
+
+- `condensed` is now a mode of the size and typography collections, not an extension, and a new `gloved` mode joins it:
+  a 64px minimum target, with larger controls, icons, spacing, radii and type.
+  
+  **Breaking:** `ext-condensed` (`data-theme-ext="condensed"`, and `data-brand="condensed"` in Zeta Web) no longer exists,
+  and `tokens/extensions/condensed` is removed. Use `bp-condensed` or `bp-gloved` (`data-size-mode="…"` in React,
+  `data-breakpoint="…"` in Zeta Web). One size mode applies at a time, so neither combines with tablet, mobile or compact.
+  In `condensed`, the three `label` line heights no longer differ by breakpoint.
+
 ## 0.10.0
 
 ### Minor Changes
