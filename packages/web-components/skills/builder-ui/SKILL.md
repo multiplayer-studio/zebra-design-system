@@ -26,6 +26,11 @@ full**, all of these:
    | `zebra-plus-legacy` | as written, Zebra first; an old-system part only where `MAP.md` says so |
    | `own-library` | the Zebra packages are not installed and must not be. Read `DESIGN.md` and the component docs from this skill's plugin to learn the system's rules, skip step 4, and build with the repo's own parts through `MAP.md` |
 
+   When the record's rules name Companion DS, or the repo shows it (the
+   `@zebra/companion-ds` or `companion_ds` package, a `companion-ds` folder)
+   and the record doesn't say so yet, follow `references/COMPANION.md` in
+   the `builder-start` skill's folder first.
+
 1. **`DESIGN.md`** — resolve it in this order and read the first that exists:
    1. `node_modules/@zebra-design-system/react-baseui/DESIGN.md`
    2. `node_modules/@zebra-design-system/web-components/DESIGN.md`

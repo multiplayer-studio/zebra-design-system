@@ -12,6 +12,11 @@ Only run this where the team wants to move. A repo recorded as `own-library`
 has said it doesn't: ask before going further, and change the record's case
 to `zebra-plus-legacy` if the answer is yes.
 
+A repo that builds with Companion DS (its record's rules name it, or the
+`@zebra/companion-ds` or `companion_ds` package is installed) is not migrated
+to the Zebra packages by this skill. Say so and stop, unless the developer
+confirms the product is leaving Companion DS.
+
 ## Rules
 
 - **One slice at a time.** A slice is one screen, or one component

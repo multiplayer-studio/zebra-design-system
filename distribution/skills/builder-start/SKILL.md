@@ -64,6 +64,13 @@ Put what the survey found inside the dialog, in one line: "This repo uses MUI
 If the developer picks a Zebra case and the packages aren't installed, say so
 and point to `/zebra-setup`. Don't install anything unasked.
 
+**A Companion DS design or repo is handed over, not asked about.** When the
+survey prints "Companion DS in use", or the request has a Figma link and the
+library scan answers `companion` (`scan-library.js` in the
+`builder-figma-to-code` skill's `scripts` folder, read-only, run on the
+frame), follow `references/COMPANION.md` in place of this question: the `companion-ds` plugin's bridge writes the record, and
+the build then carries on in step 3.
+
 ## 2. Read the repo (first run only)
 
 ```
@@ -83,7 +90,8 @@ Then read only what the record needs, and nothing else:
 - one test file, if there are tests.
 
 Write the record as `references/BUILD-RECORD.md` says: `zebra-build/PROJECT.md`
-and `zebra-build/MAP.md`. Commit them with the code, so every developer and
+and `zebra-build/MAP.md`. In a Companion DS hand-over the bridge writes
+`PROJECT.md`; add only what it left out. Commit them with the code, so every developer and
 their assistant reads the same record.
 
 On later runs, read the record and skip this step. Refresh it only when the

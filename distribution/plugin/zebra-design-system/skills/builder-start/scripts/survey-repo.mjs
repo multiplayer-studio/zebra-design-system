@@ -127,7 +127,7 @@ let commit = null;
 try { commit = execFileSync("git", ["-C", root, "rev-parse", "--short", "HEAD"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { /* not a git repo */ }
 
 /* ---- libraries ------------------------------------------------------------ */
-const UI_LIB = /^(react|react-dom|react-native|next|vue|nuxt|svelte|@sveltejs\/kit|@angular\/core|@angular\/material|lit|solid-js|preact|astro|@mui\/.*|@material-ui\/.*|@material\/web|antd|@ant-design\/.*|@chakra-ui\/.*|@mantine\/.*|@radix-ui\/.*|@base-ui-components\/.*|@headlessui\/.*|@fluentui\/.*|@carbon\/.*|carbon-components.*|bootstrap|react-bootstrap|tailwindcss|daisyui|@shadcn\/.*|primereact|primevue|vuetify|quasar|element-plus|@ionic\/.*|@blueprintjs\/.*|@adobe\/react-spectrum|@spectrum-web-components\/.*|@shoelace-style\/.*|semantic-ui.*|@emotion\/.*|styled-components|@vanilla-extract\/.*|@stitches\/.*|sass|less|@zebra-design-system\/.*|@zebra-fed\/.*|lucide.*|@heroicons\/.*|@fortawesome\/.*|@tabler\/icons.*|react-icons|@phosphor-icons\/.*|recharts|chart\.js|d3|@nivo\/.*|echarts|ag-grid.*|@tanstack\/react-table|react-router.*|@tanstack\/react-router|vue-router|framer-motion|motion)$/;
+const UI_LIB = /^(react|react-dom|react-native|next|vue|nuxt|svelte|@sveltejs\/kit|@angular\/core|@angular\/material|lit|solid-js|preact|astro|@mui\/.*|@material-ui\/.*|@material\/web|antd|@ant-design\/.*|@chakra-ui\/.*|@mantine\/.*|@radix-ui\/.*|@base-ui-components\/.*|@headlessui\/.*|@fluentui\/.*|@carbon\/.*|carbon-components.*|bootstrap|react-bootstrap|tailwindcss|daisyui|@shadcn\/.*|primereact|primevue|vuetify|quasar|element-plus|@ionic\/.*|@blueprintjs\/.*|@adobe\/react-spectrum|@spectrum-web-components\/.*|@shoelace-style\/.*|semantic-ui.*|@emotion\/.*|styled-components|@vanilla-extract\/.*|@stitches\/.*|sass|less|@zebra-design-system\/.*|@zebra-fed\/.*|@zebra\/companion-ds|lucide.*|@heroicons\/.*|@fortawesome\/.*|@tabler\/icons.*|react-icons|@phosphor-icons\/.*|recharts|chart\.js|d3|@nivo\/.*|echarts|ag-grid.*|@tanstack\/react-table|react-router.*|@tanstack\/react-router|vue-router|framer-motion|motion)$/;
 
 const lockVersion = (() => {
   const npmLock = join(root, "package-lock.json"), pnpmLock = join(root, "pnpm-lock.yaml"), yarnLock = join(root, "yarn.lock");
@@ -174,6 +174,15 @@ if (existsSync(join(root, "pubspec.yaml"))) {
   for (const m of deps.matchAll(/^ {2}([\w_]+):\s*(\S*)/gm)) libraries.push({ name: m[1], version: m[2] || "(see pubspec)", imports: 0 });
 }
 libraries.sort((a, b) => b.imports - a.imports);
+
+/* ---- Companion DS ----------------------------------------------------------
+ * A repo that builds with the Zebra Companion Design System: its package is
+ * installed, or its own record folder is there. builder-start reads this to
+ * hand the component side over (its references/COMPANION.md). */
+const companionSigns = [
+  ...libraries.filter((l) => l.name === "@zebra/companion-ds" || l.name === "companion_ds").map((l) => `${l.name} ${l.version}`),
+  ...(existsSync(join(root, "companion-ds", "PROJECT.md")) ? ["companion-ds/PROJECT.md"] : []),
+];
 
 /* ---- theme files, layouts, routes ----------------------------------------- */
 const themeFiles = files.map(rel).filter((f) => /(theme|tokens?|variables|palette|colou?rs|typography|tailwind\.config|globals?\.(s?css|less)|_variables|design-system)/i.test(basename(f)) || /(^|\/)(theme|tokens|styles\/tokens)\//i.test(f)).slice(0, 40);
@@ -228,6 +237,7 @@ const variables = [...varDecl.entries()]
 const out = {
   root, commit, filesScanned: files.length, truncated: files.length >= MAX_FILES,
   manifests, libraries,
+  companionDs: companionSigns,
   themeFiles,
   colours: top(colours, 30),
   variables: { declared: variables.length, mostUsed: variables.slice(0, 40), unused: variables.filter((v) => v.uses === 0).length },
@@ -249,6 +259,7 @@ const sect = (title, rows, empty = "none found") => { console.log(`\n## ${title}
 console.log(`# Quick look: ${basename(root)}`);
 console.log(`commit ${commit ?? "(not a git repo)"} · ${files.length} files read${out.truncated ? " (stopped at the limit: point at a narrower folder)" : ""}`);
 sect("Interface libraries (version, times imported)", libraries.map((l) => `${String(l.imports).padStart(5)}  ${l.name} ${l.version}`), `none recognised in ${manifests.join(", ") || "no manifest"}`);
+if (companionSigns.length) sect("Companion DS in use", companionSigns);
 sect("Theme and style files", themeFiles);
 sect("Colours in use (count)", out.colours.map(line));
 sect(`Style variables: ${variables.length} declared, ${out.variables.unused} never used. Most used`, out.variables.mostUsed.map((v) => `${String(v.uses).padStart(5)}  ${v.name}: ${v.value}  [${v.declaredIn}]`));

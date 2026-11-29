@@ -56,6 +56,9 @@ thing two ways, name the newer or more common one and say so.
 - Icons come from this repo's icon source. Pick the same glyph by meaning.
 ```
 
+In a repo that builds with Companion DS, the `companion-ds` plugin's bridge
+adds its own rules after these. See `COMPANION.md` beside this file.
+
 ### Rules to copy in: zebra
 
 ```markdown

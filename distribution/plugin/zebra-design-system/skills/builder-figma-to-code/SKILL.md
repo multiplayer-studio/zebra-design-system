@@ -11,6 +11,9 @@ The repo builds with the Zebra packages, or with its own library that the
 repo's record maps them to. Your job is translation, not invention, and the
 result reads like the rest of the repo's code.
 
+One exception: a design built from the Companion DS library. Step 0 finds it
+and hands the component side to the `companion-ds` plugin.
+
 ## Before anything — load the contract into context first
 
 Do not read the Figma design or write any code until you have **read, in
@@ -27,6 +30,15 @@ full**, all of these:
    | `zebra` | as written |
    | `zebra-plus-legacy` | as written, Zebra first; an old-system part only where `MAP.md` says so |
    | `own-library` | the Zebra packages are not installed and must not be. Read `DESIGN.md` and the component docs from this skill's plugin to know what each designed component is and does, skip step 4, and build with the repo's own parts through `MAP.md` |
+
+   **Check which library the design is from**, unless the record's rules
+   already name Companion DS. Run `scripts/scan-library.js` from this skill's
+   folder on the frame, through the Figma MCP's `use_figma` tool (read-only;
+   set `NODE_ID` first). On `companion` or `mixed`, follow
+   `references/COMPANION.md` in the `builder-start` skill's folder before
+   going on: it hands the components and tokens to the `companion-ds`
+   plugin, and the rest of this skill still applies. On `zebra` or `other`,
+   carry on.
 
 1. **`DESIGN.md`** — resolve it in this order and read the first that exists:
    1. `node_modules/@zebra-design-system/react-baseui/DESIGN.md`
@@ -101,6 +113,7 @@ under Built locally, and report it. Add every row you needed to `MAP.md`.
   only where the design genuinely departs.
 - **Explicit modes count.** A frame set to Dark gets `mode-dark` on its
   wrapper (Zeta Web: `data-theme="dark"`); a brand frame gets `ext-companion`.
+  That is the Zebra library's Companion colours, not a Companion DS design.
   Remember portals escape a scoped theme class — pass
   `portalContainer` or scope at `<body>`.
 - **Pictures come from the design.** A photo, logo or illustration in the
@@ -134,7 +147,7 @@ repo's lint and tests from the record.
 ## Report
 
 End with: the result of the design check, the deviations asked and what the designer chose, components used,
-any part built locally or taken from the old system and any row added to `MAP.md`, any token or component gaps (with the workaround
+any part built locally or taken from the old system and any row added to `MAP.md`, a hand-over to Companion DS and the scan's verdict, any token or component gaps (with the workaround
 taken), any text style that had no match, any undesigned path left inert, and any
 pattern rule the design breaks, by number (`patterns 4.21`).
 These findings are the design system's feedback channel — encourage the user

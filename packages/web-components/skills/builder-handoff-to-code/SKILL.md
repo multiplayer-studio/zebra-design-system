@@ -15,6 +15,10 @@ The designer worked somewhere else, so the handoff is all you have from them.
 1. **Read `zebra-build/PROJECT.md` and `MAP.md`.** No `zebra-build` folder:
    run `builder-start` first. Follow the record's Conventions and its Rules
    for this repo throughout.
+   When the record's rules name Companion DS, or the repo shows it (the
+   `@zebra/companion-ds` or `companion_ds` package, a `companion-ds` folder)
+   and the record doesn't say so yet, follow `references/COMPANION.md` in
+   the `builder-start` skill's folder first.
 2. **Find the handoff.** It is the folder the developer names, or the newest
    under `prototypes/*/handoff/`. Read `spec.md` in full before writing any
    code. A handoff outside the repo is copied in beside the feature's docs,
