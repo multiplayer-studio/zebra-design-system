@@ -1,5 +1,13 @@
 # @zebra-design-system/web-components
 
+## 0.11.2
+
+### Patch Changes
+
+- Navigation Rail Item: a collapsed item keeps its Desktop column width (48px) under `bp-condensed`, so items with and
+  without a caption stay the same width. In React the rule was still aimed at the removed Desktop Compact mode; the web
+  component had no such rule.
+
 ## 0.11.1
 
 ### Patch Changes

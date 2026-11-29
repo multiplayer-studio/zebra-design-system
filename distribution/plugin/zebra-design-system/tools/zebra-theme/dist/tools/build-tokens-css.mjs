@@ -12,7 +12,7 @@
  *
  * --attributes adds a data attribute beside each class, so a scope can be set either
  * way and the two mix: data-theme-mode="dark", data-theme-ext="companion",
- * data-size-mode="compact" (Desktop Compact). Leaving one off is its default, so
+ * data-size-mode="condensed" (Condensed). Leaving one off is its default, so
  * data-theme-ext="base" and data-size-mode="desktop" select nothing.
  *
  * --overrides layers a package's own values over tokens/, which stays as Figma

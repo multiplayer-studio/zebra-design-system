@@ -65,6 +65,14 @@ export default css`
     border-radius: var(--radius-none);
   }
 
+  /* Condensed: the narrow caption doesn't shrink as far as the controls, so
+     the column never drops below its Desktop width (48px). React does this
+     with a .bp-condensed rule; a shadow root can't see that class, so the
+     floor is a max() here. Same result in every size mode. */
+  .item:not([data-expanded]) {
+    min-width: max(var(--control-lg), var(--primitives-scale-15));
+  }
+
   /* ---- expanded: the wide form ----------------------------------------- */
   .item[data-expanded] {
     flex-direction: row;
