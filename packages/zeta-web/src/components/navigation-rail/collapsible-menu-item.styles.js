@@ -6,6 +6,9 @@ import { css } from "lit";
 export default css`
   :host {
     display: flex;
+    /* Never shrinks inside a scrolling list: its panel clips, so as a flex item it would lose height and crop its
+       rows. It keeps its content height and the list scrolls instead. */
+    flex: none;
     flex-direction: column;
     width: 100%;
     min-width: 0;

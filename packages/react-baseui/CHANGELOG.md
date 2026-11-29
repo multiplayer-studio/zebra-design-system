@@ -1,5 +1,12 @@
 # @zebra-design-system/react-baseui
 
+## 0.11.3
+
+### Patch Changes
+
+- Collapsible Menu Item: an open group no longer loses height and crops its rows when the sub menu is taller than the
+  rail (seen under `bp-gloved`). It keeps its content height and the sub menu list scrolls.
+
 ## 0.11.2
 
 ### Patch Changes

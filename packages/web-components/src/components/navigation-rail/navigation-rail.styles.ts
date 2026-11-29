@@ -367,6 +367,10 @@ export const collapsibleStyles = [
   css`
     :host {
       display: flex;
+      /* Never shrinks inside a scrolling list: once open it clips
+         (overflow: hidden), so as a flex item it would lose height and crop
+         its rows. It keeps its content height and the list scrolls instead. */
+      flex: none;
       flex-direction: column;
       gap: var(--space-none);
       width: 100%;
