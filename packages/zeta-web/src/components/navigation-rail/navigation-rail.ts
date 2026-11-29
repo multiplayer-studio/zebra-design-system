@@ -69,8 +69,9 @@ export class ZetaNavigationRail extends Contourable(LitElement) {
   @property({ type: Boolean, reflect: true }) locked = false;
 
   /**
-   * The wide rail's width: 200px by default (Figma's measure), a CSS length or a number in px set by the project, or
-   * `fill` to take the width of the rail's container. The narrow rail is unaffected.
+   * The wide rail's width: 208px by default, a CSS length or a number in px set by the project, or `fill` to take the
+   * width of the rail's container. The spec's hug-to-widest-item is not built here: the rail is a size container, so
+   * set this when labels need more room. The narrow rail is unaffected.
    */
   @property({ attribute: "rail-width", reflect: true }) railWidth?: string | number;
 
@@ -127,7 +128,7 @@ export class ZetaNavigationRail extends Contourable(LitElement) {
 
   /** The page's shade around the rail: the nearest ancestor's `data-theme`, else the system preference. */
   private pageIsDark() {
-    const parentOf = (n: Element): Element | null => n.parentElement ?? ((n.getRootNode() as ShadowRoot).host as Element | undefined) ?? null;
+    const parentOf = (n: Element): Element | null => n.parentElement ?? (n.getRootNode() as Partial<ShadowRoot>).host ?? null;
     for (let n = parentOf(this); n; n = parentOf(n)) {
       const theme = n.getAttribute("data-theme");
       if (theme === "dark" || theme === "light") return theme === "dark";
@@ -152,7 +153,7 @@ export class ZetaNavigationRail extends Contourable(LitElement) {
     const follows = owns && !this.locked;
     if (follows && !this.themeObserver) {
       this.themeObserver = new MutationObserver(this.syncTheme);
-      const parentOf = (n: Element): Element | null => n.parentElement ?? ((n.getRootNode() as ShadowRoot).host as Element | undefined) ?? null;
+      const parentOf = (n: Element): Element | null => n.parentElement ?? (n.getRootNode() as Partial<ShadowRoot>).host ?? null;
       for (let n = parentOf(this); n; n = parentOf(n)) this.themeObserver.observe(n, { attributes: true, attributeFilter: ["data-theme"] });
       this.themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
       this.themeMedia.addEventListener("change", this.syncTheme);

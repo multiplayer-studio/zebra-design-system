@@ -4,6 +4,8 @@ A control for choosing a value along a range by dragging a thumb. State, Stepped
 
 Source: [Slider page](https://www.figma.com/design/EScHXxXDQU7qys4ru4ijLg/Slider?node-id=6125-1084) · component set `6132:3190` · extracted 2026-10-14 (re-extracted) · 2 variants (plus 4 on `_Active Track` and 8 on `_Thumb`)
 
+**Updated 2026-11-29 from Figma:** the slider fills the width it is given (400 is the drawn width); Slider Input Field is a block whose slider fills the space beside the value input.
+
 **Changed since the first extraction:** `Show Steps` is renamed `Stepped`, and the metadata was revised: summary, Stepped intent, States table, Behavior, Anatomy, Accessibility, and Layout & Theming. The structure is otherwise unchanged, and Slider still exposes only Shape.
 
 > **Two blockers.** State, Stepped and Range aren't exposed on Slider in Figma, and nothing models the value, minimum, maximum or step. See [Issues](#issues).
@@ -141,7 +143,8 @@ Theme axes, taken from `tokens/manifest.json`:
 
 | Property | Type | Description |
 |---|---|---|
-| Size | Fixed | 400 wide and 4 tall. The width is the track, and the thumb overhangs it above and below. |
+| Size | Block | Fills the width it is given, drawn at 400, and 4 tall. The width is the track, and the thumb overhangs it above and below. |
+| Slider Input Field | Block | A block, like Input: it fills the width it is given. The value input keeps its width and the slider fills the rest. Figma only: the fixed width on the component. A component in Figma can't default to fill, so it is drawn at a set width. |
 | Radius | Per Shape | radius/xs on the base track when rounded and radius/none when sharp. The thumb takes radius/pill when rounded and square corners when sharp. The active fill is square-ended on both variants, so on a rounded slider its end meets the rounded base. |
 | Track | Theming | The base is surface/track across the full width. The active fill is interactive/neutral/foreground/default, moving to interactive/ghost/foreground/default when selected and interactive/neutral/foreground/disabled when disabled. |
 | Thumb | Per State | 16 square at rest. 20 only for the thumb under the pointer or being dragged, in any state. Centred on the track in every case. |

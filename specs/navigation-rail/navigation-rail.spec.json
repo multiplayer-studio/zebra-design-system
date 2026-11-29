@@ -12,6 +12,7 @@
       "metadataFrameId": "4762:6539",
       "url": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=3182-237",
       "extractedAt": "2026-11-20",
+      "revision": "Updated 2026-11-29 from Figma: the main rail hugs its items: control/lg plus space/md each side when narrow, and its expanded items or a defined Rail Width when wide. railWidth's default is now hug, between a 208px minimum and railMaxWidth, which now defaults to 320px (code change needed; the hugged width is measured when items change). Figma still draws the wide rail fixed.",
       "variantCount": {
         "Navigation Rail": 3,
         "Navigation Rail Item": 10,
@@ -185,26 +186,27 @@
     "railWidth": {
       "type": "length or fill",
       "codeOnly": true,
-      "default": "200px",
+      "default": "hug",
       "controls": [
         "mainRail"
       ],
       "intent": {
-        "200px": "Code only. The wide rail's width; Figma's 200px is the default.",
+        "hug": "Code only. The wide rail's width. By default it hugs its widest item, never narrower than 208px and never wider than Rail Max Width.",
         "length": "The project sets the wide rail's width.",
         "fill": "The wide rail takes the width of its container."
-      }
+      },
+      "minWidth": "208px (literal; no width token exists yet)"
     },
     "railMaxWidth": {
       "type": "length",
       "figmaName": null,
       "codeOnly": true,
-      "default": null,
+      "default": "320px",
       "controls": [
-        "the wide rail's width: min(200px, railMaxWidth); the narrow icon rail is unaffected"
+        "the wide rail's width: a hugging rail is clamped between 208px and railMaxWidth; a set railWidth is capped by railMaxWidth; the narrow icon rail is unaffected"
       ],
       "intent": {
-        "none": "Code only. The wide rail is 200px.",
+        "320px": "Code only. The default cap. A hugging rail never grows past it.",
         "length": "Caps the wide rail's width. Labels that no longer fit end in an ellipsis. The narrow rail is not affected."
       },
       "accepts": "a CSS length, or a bare number in px",
@@ -345,7 +347,7 @@
       "id": "mainRail",
       "kind": "container",
       "number": 1,
-      "role": "Main Rail — The icon column, holding the header, the action, the menu list and the footer. Its width is what changes between the two Expanded variants.",
+      "role": "Main Rail — The icon column, holding the header, the action, the menu list and the footer. It hugs its items, so its width changes between the two Expanded variants.",
       "layout": {
         "direction": "vertical",
         "gap": "space/md",
@@ -399,7 +401,7 @@
       "role": "Menu List — The middle of the rail, holding three built-in items and then the Menu Slot. It absorbs whatever height is left between the header block and the footer.",
       "layout": {
         "direction": "vertical",
-        "gap": "space/xxs",
+        "gap": "space/2xs",
         "padding": "space/none"
       },
       "sizing": {
@@ -428,10 +430,10 @@
       "visibleWhen": "moreRailItems",
       "layout": {
         "direction": "vertical",
-        "gap": "space/xxs",
+        "gap": "space/2xs",
         "padding": {
-          "left": "space/xxs (narrow) / space/none (wide)",
-          "right": "space/xxs (narrow) / space/none (wide)",
+          "left": "space/2xs (narrow) / space/none (wide)",
+          "right": "space/2xs (narrow) / space/none (wide)",
           "top": "space/none",
           "bottom": "space/none"
         }
@@ -451,7 +453,7 @@
       "role": "Footer — Pinned to the bottom, holding the Footer Slot and two fixed items. The last of them is the toggle a user presses to change the rail's width.",
       "layout": {
         "direction": "vertical",
-        "gap": "space/xxs",
+        "gap": "space/2xs",
         "padding": "space/none"
       },
       "sizing": {
@@ -471,7 +473,7 @@
       "visibleWhen": "moreFooterItems",
       "layout": {
         "direction": "vertical",
-        "gap": "space/xxs",
+        "gap": "space/2xs",
         "padding": "space/none"
       },
       "sizing": {
@@ -550,7 +552,7 @@
       "parent": "subMenu",
       "layout": {
         "direction": "vertical",
-        "gap": "space/xxs",
+        "gap": "space/2xs",
         "padding": "space/sm"
       },
       "sizing": {
@@ -589,7 +591,7 @@
         "header": "Navigation Header Expanded=false",
         "headerAction": "Icon Button",
         "railItems": "Expanded=false, Show Label=false",
-        "menuSlot.paddingX": "space/xxs",
+        "menuSlot.paddingX": "space/2xs",
         "toggleItem": "left-panel-open, 'Open'",
         "figmaNode": "4654:10599"
       },
@@ -602,7 +604,7 @@
         "headerAction": "Icon Button",
         "railItems": "Expanded=false, Show Label=true",
         "menuSlot": "separate slot content (Menu Slot#3497:65)",
-        "menuSlot.paddingX": "space/xxs",
+        "menuSlot.paddingX": "space/2xs",
         "toggleItem": "left-panel-open, 'Open'",
         "figmaNode": "3453:54097"
       },
@@ -725,8 +727,8 @@
             "direction": "horizontal",
             "gap": "space/sm",
             "padding": {
-              "left": "space/xxs",
-              "right": "space/xxs"
+              "left": "space/2xs",
+              "right": "space/2xs"
             }
           },
           "sizing": "hug",
@@ -953,7 +955,7 @@
           "visibleWhen": "showTrailingActions",
           "layout": {
             "direction": "horizontal",
-            "gap": "space/xxs"
+            "gap": "space/2xs"
           },
           "sizing": "hug"
         }
@@ -1173,7 +1175,7 @@
           "visibleWhen": "open",
           "layout": {
             "direction": "vertical",
-            "gap": "space/xxs",
+            "gap": "space/2xs",
             "padding": "space/sm"
           },
           "sizing": {
@@ -1268,7 +1270,7 @@
     ],
     "dimension": [
       "space/none",
-      "space/xxs",
+      "space/2xs",
       "space/sm",
       "space/md",
       "space/lg",
@@ -1362,7 +1364,7 @@
     },
     {
       "type": "Width change",
-      "description": "Expanded and Show Sub menu both change the component's overall width. Whatever sits beside the rail has to absorb the difference, so plan the page for every width you intend to ship."
+      "description": "Expanded and Show Sub menu both change the component's overall width. Whatever sits beside the rail has to absorb the difference, so plan the page for every width you intend to ship. The hugged width is measured when the items change, never on hover, selection or a badge."
     },
     {
       "type": "Truncated labels",
@@ -1425,7 +1427,7 @@
     {
       "property": "Width",
       "type": "Hug",
-      "description": "The narrow rail is 72px and the wide rail 200px; Rail Max Width can cap the wide rail. The sub menu sizes to its content: as wide as its widest top-level row or its header, never narrower than 240px, and all rows share that width. A Collapsible Menu Item never makes it wider. Sub Menu Max Width can cap it. Figma draws the sub menu at a fixed 240px; build it to size to its content.",
+      "description": "The narrow rail hugs its collapsed items: control/lg plus space/md each side. The wide rail hugs its widest item between a 208px minimum and Rail Max Width, 320px by default, or takes the width Rail Width defines. Both figures are literals: no width token exists yet. Figma can't show this yet: it draws the wide rail at 208px around fixed-width items. The sub menu sizes to its content: as wide as its widest top-level row or its header, never narrower than 240px, and all rows share that width. A Collapsible Menu Item never makes it wider. Sub Menu Max Width can cap it. Figma draws the sub menu at a fixed 240px; build it to size to its content.",
       "inCode": "Owner decision: the panel hugs its list (min 240px), so the overall width grows with the longest row."
     },
     {
@@ -1590,7 +1592,7 @@
     {
       "severity": "warn",
       "source": "metadata vs extracted",
-      "detail": "Layout & Theming says the Menu Slot adds space/xxs of horizontal padding. That is true in the narrow variants only; in the wide variant its padding is space/none."
+      "detail": "Layout & Theming says the Menu Slot adds space/2xs of horizontal padding. That is true in the narrow variants only; in the wide variant its padding is space/none."
     },
     {
       "severity": "warn",

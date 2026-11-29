@@ -4,6 +4,8 @@ A horizontal bar of top-level destinations, pinned to one edge of a view. It is 
 
 Source: [Navigation Bar page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2835-796) · extracted 2026-10-20
 
+**Updated 2026-11-29 from Figma:** the bar and Navigation Item hug their height; the Action Slot and its Divider Section now fill the bar's height instead of a fixed 72.
+
 The page has four public components. **Navigation Bar** is this spec. **Spacer** is covered below as a subcomponent. **Navigation Item** has its own metadata frame and is specced separately in [specs/navigation-item](../navigation-item/navigation-item.spec.md). The page's **Notification Indicator** is a drifted duplicate of [specs/notification-indicator](../notification-indicator/notification-indicator.spec.md) and is not re-specced (see [Duplicate check](#duplicate-check-notification-indicator)).
 
 ## API
@@ -135,7 +137,7 @@ All 6 names resolve in `tokens/`.
 | Property | Type | Description |
 |---|---|---|
 | Width | Fill | "Fills its parent's width at every variant. It is not built to be given a fixed width." |
-| Height | Hug | "72px, driven entirely by the items inside. Nothing sets a height on the bar, so taller slot content makes a taller bar." |
+| Height | Hug | "Driven entirely by the items inside. Nothing sets a height on the bar, so taller slot content makes a taller bar." |
 | Padding | None | "Zero on all four sides. Every inset comes from the items themselves." |
 | Gap | None | "Item spacing is zero. Separation comes from each item's own padding and from the alignment mode, never from a gap on the bar." |
 | Arrangement | Fixed per variant | "Shrink Items=true lets each slot hug its content and spaces the groups apart. Shrink Items=false makes the slot fill the width and distribute its items evenly inside it." |

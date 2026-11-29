@@ -28,9 +28,12 @@ export default css`
     gap: var(--space-sm);
   }
 
+  /* Fill or inline (spec, updated 2026-11-29): the row takes the host's width and the value takes what the buttons
+     leave. With no width set the host hugs, so the value sits at its own width. */
   .container {
     display: flex;
     align-items: center;
+    align-self: stretch;
     gap: var(--space-sm);
   }
 
@@ -54,7 +57,8 @@ export default css`
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 72px;
+    flex: 1 0 auto;
+    width: calc(var(--control-sm) * 2);
     height: var(--_height);
     padding: var(--space-sm) var(--space-md);
     background-color: var(--interactive-neutral-background-default);

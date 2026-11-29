@@ -165,8 +165,8 @@
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
-  .tabs-wrap { padding-top: 24px; }
-  .tabs-wrap zds-tab-bar { max-width: 480px; }
+  .tabs-wrap { padding-top: 24px; overflow-x: auto; }
+  .tabs-wrap zds-tab-bar { max-width: 640px; }
   .status-panel { display: grid; gap: 32px; padding-block: 48px 96px; }
   .status-panel[hidden], .shell[hidden] { display: none; }
   .status-head { display: grid; gap: 8px; max-width: 760px; }
@@ -197,6 +197,68 @@
   @media (max-width: 620px) {
     .status-sums { grid-template-columns: minmax(0, 1fr); }
     .status-panel { padding-block: 32px 64px; }
+  }
+
+  /* How it works: the journey as a numbered line, the connections as maps, the skills as chains. */
+  .sys { gap: 72px; }
+  .sys > section { display: grid; gap: 24px; min-width: 0; }
+  .sys-head { display: grid; gap: 8px; max-width: 760px; }
+  .sys-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; }
+  .sys-stats div { display: grid; gap: 4px; padding: 20px 24px; border-radius: 12px; background: var(--surface-brand); border: 1px solid var(--border-info); }
+  .sys-stats dt { order: 2; font: var(--text-body-small); color: var(--muted); }
+  .sys-stats dd { margin: 0; font: var(--text-heading-large); font-variant-numeric: tabular-nums; }
+  .journey { margin: 0; padding: 0; list-style: none; display: grid; max-width: 960px; }
+  .journey > li { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 20px; padding-bottom: 32px; }
+  .journey > li::before { content: ""; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: var(--border-info); }
+  .journey > li:last-child { padding-bottom: 0; }
+  .journey > li:last-child::before { display: none; }
+  .journey .dot { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--brand); color: var(--on-brand); font: var(--text-label-large); font-variant-numeric: tabular-nums; }
+  .journey .body { display: grid; gap: 8px; min-width: 0; padding-top: 2px; }
+  .journey .eyebrow { margin: 0; }
+  .journey h3 { font: var(--text-heading-small); }
+  .gives { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: var(--text-body-small); color: var(--muted); }
+  .gives span { padding: 4px 10px; border-radius: 6px; background: var(--panel); color: var(--fg); font: var(--text-label-small); }
+  .loop { display: flex; gap: 12px; align-items: flex-start; max-width: 960px; padding: 16px 20px; border-radius: 12px; border: 1px dashed var(--border-info); }
+  .loop zds-icon { color: var(--accent); flex: none; margin-top: 2px; }
+  .map { padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-card); overflow-x: auto; }
+  .map svg { display: block; width: 100%; min-width: 900px; height: auto; }
+  .map .n rect { fill: var(--surface-page); stroke: var(--border-default); }
+  .map .n.pkg rect { fill: var(--surface-brand); stroke: var(--border-info); }
+  .map .n.off rect { fill: none; stroke-dasharray: 5 5; }
+  .map text { fill: var(--foreground-primary); }
+  .map .t { font: var(--text-label-medium); }
+  .map .s { font: var(--text-body-xsmall); fill: var(--foreground-secondary); }
+  .map .h { font: var(--text-label-small); fill: var(--foreground-link); letter-spacing: .08em; text-transform: uppercase; }
+  .map .e { font: 11px var(--mono); fill: var(--foreground-secondary); }
+  .map .edge { fill: none; stroke: var(--foreground-secondary); stroke-width: 1.5; }
+  .map .tip { fill: var(--foreground-secondary); }
+  .map-hint { display: none; }
+  .chain { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px 0; }
+  .chain > li { display: flex; align-items: center; flex: 1 1 150px; max-width: 250px; min-width: 0; }
+  .chain > li + li::before { content: "\2192" / ""; flex: none; width: 32px; text-align: center; color: var(--accent); font: var(--text-label-large); }
+  .link { display: grid; gap: 4px; align-content: start; width: 100%; align-self: stretch; padding: 12px 14px; border-radius: 8px; background: var(--surface-page); border: 1px solid var(--border-default); min-width: 0; }
+  .link strong { font: var(--text-label-medium); overflow-wrap: anywhere; }
+  .link code { font-size: 12px; font-weight: 500; }
+  .link span { font: var(--text-body-xsmall); color: var(--muted); }
+  .fork { display: grid; gap: 8px; width: 100%; }
+  .chain.forked > li > .link { align-self: center; }
+  .lanes { display: grid; gap: 0; }
+  .lane { display: grid; gap: 16px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-card); min-width: 0; }
+  .lane h3 { display: flex; align-items: center; gap: 10px; font: var(--text-heading-small); }
+  .lane h3 zds-icon { color: var(--accent); }
+  .lane.shared { background: var(--surface-info); border-color: var(--border-info); }
+  .join { display: flex; align-items: center; gap: 12px; padding: 0 0 0 43px; min-height: 56px; font: var(--text-body-small); color: var(--muted); }
+  .join::before { content: ""; align-self: stretch; width: 2px; background: var(--border-info); }
+  @media (max-width: 760px) {
+    .sys { gap: 56px; }
+    .sys-stats { grid-template-columns: minmax(0, 1fr); }
+    .map { padding: 16px; }
+    .map-hint { display: block; }
+    .chain { flex-direction: column; gap: 0; }
+    .chain > li { flex: none; max-width: none; flex-direction: column; align-items: flex-start; }
+    .chain > li + li::before { content: "\2193" / ""; width: 40px; height: 28px; line-height: 28px; }
+    .lane { padding: 16px; }
+    .join { padding-left: 35px; }
   }
 
   .signoff { display: grid; gap: 12px; align-content: start; }
@@ -250,6 +312,7 @@
 <div class="tabs-wrap">
   <zds-tab-bar id="tabs" flavour="condensed" label="Sections" value="playbooks">
     <zds-tab-item value="playbooks" label="Playbooks"></zds-tab-item>
+    <zds-tab-item value="system" label="How it works"></zds-tab-item>
     <zds-tab-item value="figma-status" label="Figma Status"></zds-tab-item>
     <zds-tab-item value="todo" label="Project Todos"></zds-tab-item>
   </zds-tab-bar>
@@ -262,7 +325,7 @@
     <section class="stack" aria-label="How the system works">
       <div class="flow" aria-label="How work moves through the system">
         <div><strong><zds-icon name="palette" size="small"></zds-icon>1. Design in Figma</strong><span>Tokens, icons and component pages are the source of design.</span></div>
-        <div><strong><zds-icon name="layers" size="small"></zds-icon>2. Export to the repo</strong><span>Skills read Figma into <code>tokens/</code>, <code>packages/icons/</code> and <code>specs/</code>. They never write back.</span></div>
+        <div><strong><zds-icon name="layers" size="small"></zds-icon>2. Export to the repo</strong><span>Skills read Figma into <code>tokens/</code>, <code>packages/icons/</code> and <code>specs/</code>. They don't change components in Figma.</span></div>
         <div><strong><zds-icon name="check-circle" size="small"></zds-icon>3. Build three libraries</strong><span><code>web-components</code>, <code>react-baseui</code> and <code>zeta-web</code> share tokens, icons and specs, but no component code.</span></div>
       </div>
     </section>
@@ -288,9 +351,9 @@
             <tr><td><code>@zebra-design-system/tokens</code></td><td>0.3.0</td><td rowspan="6">Live on the repo's git distribution branches — <code>npm i "git+https://github.com/multiplayer-studio/zebra-design-system.git#dist/tokens"</code> (latest) or <code>#tokens-v0.3.0</code> (pinned); deployed by <code>scripts/deploy-dist-branches.mjs</code>, rules in <code>DISTRIBUTION.md</code>. The git branches are the only pre-npm source. npm publish still waits on the <code>@zebra-design-system</code> org and <code>NPM_TOKEN</code>.</td></tr>
             <tr><td><code>@zebra-design-system/icons</code></td><td>0.2.1</td></tr>
             <tr><td><code>@zebra-design-system/patterns</code></td><td>0.5.0</td></tr>
-            <tr><td><code>@zebra-design-system/react-baseui</code></td><td>0.9.1</td></tr>
-            <tr><td><code>@zebra-design-system/web-components</code></td><td>0.9.1</td></tr>
-            <tr><td><code>@zebra-design-system/zeta-web</code></td><td>0.9.1</td></tr>
+            <tr><td><code>@zebra-design-system/react-baseui</code></td><td>0.10.0</td></tr>
+            <tr><td><code>@zebra-design-system/web-components</code></td><td>0.10.0</td></tr>
+            <tr><td><code>@zebra-design-system/zeta-web</code></td><td>0.10.0</td></tr>
           </tbody>
         </table>
       </div>
@@ -335,6 +398,207 @@
     </section>
   </main>
 </div>
+
+<section class="status-panel sys" id="panel-system" aria-labelledby="sys-title" hidden>
+  <section>
+    <div class="sys-head">
+      <h2 id="sys-title">How it works</h2>
+      <p>The whole system on one page: where it started, how a design becomes code, how the code reaches people, and which skill does each job.</p>
+    </div>
+    <dl class="sys-stats" id="sys-stats" hidden>
+      <div><dt>components in Figma</dt><dd id="sys-figma"></dd></div>
+      <div><dt>built from a spec in all three libraries</dt><dd id="sys-built"></dd></div>
+      <div><dt>libraries, always on one version</dt><dd>3</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="sys-journey">
+    <div class="sys-head">
+      <h2 id="sys-journey">The journey, step by step</h2>
+      <p class="note">Each step hands something to the next one. Steps 1 and 2 were done once, at the start. Steps 3 to 9 repeat for every component and every change.</p>
+    </div>
+    <ol class="journey">
+      <li><span class="dot">1</span><div class="body">
+        <p class="eyebrow">Decide</p>
+        <h3>Audit the system</h3>
+        <p>We looked at the system we had and the products built on it: what was there, what was missing, and what did not match.</p>
+        <p class="gives">Gives us <span>What to keep, fix and add</span></p>
+      </div></li>
+      <li><span class="dot">2</span><div class="body">
+        <p class="eyebrow">Decide</p>
+        <h3>Put the components in order</h3>
+        <p>We ranked the components, so the ones products need most are rebuilt first.</p>
+        <p class="gives">Gives us <span>An ordered list of components</span></p>
+      </div></li>
+      <li><span class="dot">3</span><div class="body">
+        <p class="eyebrow">Design</p>
+        <h3>Rebuild each component in Figma, with metadata</h3>
+        <p>Each component gets its own Figma page and is built with variables, never loose values. Beside it sits a Component Metadata frame. It says what the component does, its properties, states, behaviour, content, how to use it, and what it needs to be accessible.</p>
+        <p class="gives">Gives us <span>A component page that explains itself</span></p>
+      </div></li>
+      <li><span class="dot">4</span><div class="body">
+        <p class="eyebrow">Translate</p>
+        <h3>Pull the design into the repo</h3>
+        <p>Skills read Figma and write three things: the tokens, the icon font, and one spec per component. The spec holds the structure, the token names and the metadata, word for word. Where Figma and its metadata disagree, the spec lists it as an issue.</p>
+        <p class="gives">Gives us <span><code>tokens/</code></span><span><code>packages/icons</code></span><span><code>specs/</code></span></p>
+      </div></li>
+      <li><span class="dot">5</span><div class="body">
+        <p class="eyebrow">Build</p>
+        <h3>Build three libraries from one spec</h3>
+        <p>Each spec is built three times: for React, for web components, and for Zeta Web, the older library. They share the tokens, the icons and the spec. They share no component code.</p>
+        <p class="gives">Gives us <span><code>react-baseui</code></span><span><code>web-components</code></span><span><code>zeta-web</code></span></p>
+      </div></li>
+      <li><span class="dot">6</span><div class="body">
+        <p class="eyebrow">Build</p>
+        <h3>Check it against the design</h3>
+        <p>Each component is shown in a real browser, in light, dark and every theme, and measured against the spec. Tests and contrast checks run too.</p>
+        <p class="gives">Gives us <span>A build that matches Figma</span></p>
+      </div></li>
+      <li><span class="dot">7</span><div class="body">
+        <p class="eyebrow">Ship</p>
+        <h3>Release a version</h3>
+        <p>A short note, called a changeset, records what changed. It sets the new version number and writes the changelog. The three libraries always move to the same number.</p>
+        <p class="gives">Gives us <span>A version and a changelog</span></p>
+      </div></li>
+      <li><span class="dot">8</span><div class="body">
+        <p class="eyebrow">Ship</p>
+        <h3>Distribute it</h3>
+        <p>The packages go to git branches on GitHub, with a tag for every version. The skills and the component docs go into the Claude Code plugins.</p>
+        <p class="gives">Gives us <span>Packages anyone on the team can install</span></p>
+      </div></li>
+      <li><span class="dot">9</span><div class="body">
+        <p class="eyebrow">Use</p>
+        <h3>People design and build with it</h3>
+        <p>Designers make prototypes and hand them off. Builders build in their own codebase. Both follow the same UX patterns.</p>
+        <p class="gives">Gives us <span>Products on one system</span></p>
+      </div></li>
+    </ol>
+    <p class="loop"><zds-icon name="refresh" size="small"></zds-icon><span>What people find while using it comes back as a change in Figma. The journey starts again at step 3.</span></p>
+  </section>
+
+  <section aria-labelledby="sys-map1">
+    <div class="sys-head">
+      <h2 id="sys-map1">From Figma Design System to Packages</h2>
+      <p class="note">Read left to right. The name on a line is the skill that does that step.</p>
+    </div>
+    <p class="note map-hint">Scroll sideways to see the whole map.</p>
+    <div class="map"><svg id="map-source" role="img" aria-label="Figma variables become the tokens folder and the tokens package. The Figma icons page becomes the icon font and the icons package. Figma component pages become specs, and each spec is built in three libraries. Designs and notes become the patterns folder and the patterns package. Every library uses the tokens and icons packages, and React and web components also carry the patterns."></svg></div>
+    <ul class="why">
+      <li><strong>One direction.</strong> Design moves from Figma into the repo. The skills that pull design into the repo don't change components in Figma.</li>
+      <li><strong>One spec, three builds.</strong> A change to a spec is a change to all three libraries.</li>
+      <li><strong>Lines on the right.</strong> Every library is built on the tokens and icons packages. React and web components also carry the patterns.</li>
+      <li><strong>Docs come from the spec.</strong> Each component's usage page is written from its spec, so the docs and the code say the same thing.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="sys-map2">
+    <div class="sys-head">
+      <h2 id="sys-map2">From packages to people</h2>
+      <p class="note">How a release leaves the repo and who receives it. Versions are in the Distribution table on the Playbooks tab.</p>
+    </div>
+    <p class="note map-hint">Scroll sideways to see the whole map.</p>
+    <div class="map"><svg id="map-reach" role="img" aria-label="The three libraries, the tokens and icons packages and the patterns go to git branches and tags. Skills travel inside the libraries and inside the Claude Code plugins. Builders receive git packages, skills and plugins. Designers receive the plugins. Teams on another component system receive the patterns by plugin or git. npm and the CDN are not live yet."></svg></div>
+    <div class="wrap-x">
+      <table class="plain">
+        <thead><tr><th>Channel</th><th>What it carries</th><th>How to get it</th></tr></thead>
+        <tbody>
+          <tr><td>Git branches and tags</td><td>All six packages. A branch always holds the newest version. A tag holds one version and never moves.</td><td><code>npm i "git+https://github.com/multiplayer-studio/zebra-design-system.git#dist/react-baseui"</code></td></tr>
+          <tr><td>Claude Code plugins</td><td><code>zebra-design-system</code>: the skills, the component docs, the patterns and the theme tool. <code>zebra-patterns</code>: the patterns and the two shared skills only.</td><td><code>claude plugin install zebra-design-system@zebra-design-system</code></td></tr>
+          <tr><td>Skills inside the libraries</td><td>The same skills, packed with each library, for a project that has the packages but not the plugin.</td><td><code>npx zebra-skills</code></td></tr>
+          <tr><td>npm and CDN</td><td>Not live yet. They wait on the npm organisation and its token.</td><td>None yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="sys-release">
+    <div class="sys-head">
+      <h2 id="sys-release">A release, in order</h2>
+      <p class="note">The same steps every time. The Commit and ship playbook has the prompts.</p>
+    </div>
+    <ol class="chain">
+      <li><div class="link"><strong>Changeset</strong><span>Say what changed and how big it is.</span></div></li>
+      <li><div class="link"><strong>Version</strong><span>Numbers and changelogs update. Three libraries, one number.</span></div></li>
+      <li><div class="link"><strong>Build and check</strong><span>Build every package, run the checks, inspect what will ship.</span></div></li>
+      <li><div class="link"><strong>Commit and push</strong><span>The release lands on <code>main</code>.</span></div></li>
+      <li><div class="link"><strong>Deploy</strong><span>Each package goes to its branch and gets its tag.</span></div></li>
+      <li><div class="link"><strong>Publish pages</strong><span>This playbook and the Quickstart are republished.</span></div></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="sys-skills">
+    <div class="sys-head">
+      <h2 id="sys-skills">Skills, by who they are for</h2>
+      <p class="note">A skill is a set of instructions Claude follows for one job. The first word of its name says who it is for: <code>designer-</code>, <code>builder-</code> or <code>shared-</code>.</p>
+    </div>
+    <div class="lanes">
+      <div class="lane">
+        <h3><zds-icon name="palette" size="small"></zds-icon>Designers</h3>
+        <p class="note">A prototype can start three ways. All three go through the same setup.</p>
+        <ol class="chain forked">
+          <li><div class="fork">
+            <div class="link"><strong>Something new</strong><span>Free exploration, with nothing to copy.</span></div>
+            <div class="link"><strong>A Figma design</strong><span>Start from an existing design.</span></div>
+            <div class="link"><strong>A repo</strong><span>Start from an existing product's code.</span></div>
+          </div></li>
+          <li><div class="link"><strong><code>designer-project-onboarding</code></strong><span>Set the project up once. Its context is saved for every later prototype.</span></div></li>
+          <li><div class="link"><strong><code>designer-theme</code></strong><span>Give the project its own colours and font.</span></div></li>
+          <li><div class="link"><strong><code>designer-prototype</code></strong><span>Build a prototype from real components and share it as a link.</span></div></li>
+          <li><div class="link"><strong><code>designer-handoff</code></strong><span>Write a build spec of the finished prototype for developers.</span></div></li>
+        </ol>
+      </div>
+      <p class="join">The handoff is what connects a designer to a builder.</p>
+      <div class="lane">
+        <h3><zds-icon name="layers" size="small"></zds-icon>Builders</h3>
+        <ol class="chain forked">
+          <li><div class="link"><strong><code>builder-start</code></strong><span>One question picks the path. The first run records how the repo is built.</span></div></li>
+          <li><div class="fork">
+            <div class="link"><strong><code>builder-handoff-to-code</code></strong><span>From a designer's handoff.</span></div>
+            <div class="link"><strong><code>builder-figma-to-code</code></strong><span>From a Figma design.</span></div>
+            <div class="link"><strong><code>builder-ui</code></strong><span>From a brief, with no design.</span></div>
+            <div class="link"><strong><code>builder-migrate</code></strong><span>Move existing screens onto the system.</span></div>
+          </div></li>
+          <li><div class="link"><strong><code>builder-design-check</code></strong><span>Measure the result against the design and fix the gaps.</span></div></li>
+        </ol>
+      </div>
+      <p class="join">Both groups use the shared skills at any point.</p>
+      <div class="lane shared">
+        <h3><zds-icon name="check-circle" size="small"></zds-icon>Shared</h3>
+        <ol class="chain">
+          <li><div class="link"><strong><code>shared-ux-patterns</code></strong><span>Follow the UX rules while designing or building, on any component system.</span></div></li>
+          <li><div class="link"><strong><code>shared-ux-audit</code></strong><span>Check a product against the rules and list what breaks which one.</span></div></li>
+        </ol>
+        <p class="note">Three commands come with the plugin: <code>/zebra-components</code> looks a component up, <code>/zebra-setup</code> checks a project's wiring, and <code>/zebra-theme</code> gives a project its own colours and font.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sys-own">
+    <div class="sys-head">
+      <h2 id="sys-own">Skills that run the system</h2>
+      <p class="note">These stay in this repo. They are the manager's tools, and each belongs to a step of the journey.</p>
+    </div>
+    <div class="wrap-x">
+      <table class="plain">
+        <thead><tr><th>Step</th><th>Skill</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="5">4. Pull the design in</td><td><code>zebra-figma-token-export</code></td><td>Reads every Figma variable into <code>tokens/</code>.</td></tr>
+          <tr><td><code>zebra-figma-token-documenter</code></td><td>Keeps the Tokens page in Figma up to date.</td></tr>
+          <tr><td><code>zebra-figma-icon-font</code></td><td>Turns the Figma icons page into the icon font.</td></tr>
+          <tr><td><code>zebra-figma-component-spec</code></td><td>Writes a component's spec from its Figma page.</td></tr>
+          <tr><td><code>zebra-pattern-ingest</code></td><td>Adds UX rules and layouts to <code>patterns/</code>.</td></tr>
+          <tr><td rowspan="3">5 and 6. Build and check</td><td><code>zebra-react-baseui</code></td><td>Builds and checks the React component.</td></tr>
+          <tr><td><code>zebra-web-components</code></td><td>Builds and checks the web component.</td></tr>
+          <tr><td><code>zeta-web-components</code></td><td>Brings the Zeta Web component in line with the spec.</td></tr>
+          <tr><td rowspan="3">Work in Figma and on pages</td><td><code>zebra-figma-rebuild</code></td><td>Rebuilds an old design in Figma from the system's parts.</td></tr>
+          <tr><td><code>zebra-figma-page-build</code></td><td>Builds a Figma flow as a page in Storybook.</td></tr>
+          <tr><td><code>experimental-figma-build</code></td><td>Puts an experimental code component into Figma, on a branch.</td></tr>
+          <tr><td>This page</td><td><code>zebra-playbook</code></td><td>Rebuilds and republishes this playbook.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>
 
 <section class="status-panel" id="panel-figma-status" aria-labelledby="status-title" hidden>
   <div class="status-head">
@@ -1076,6 +1340,11 @@
     figmaData = figma;
     document.getElementById("status-stamp").textContent =
       "Figma read on " + longDate(figma.readAt) + ". Code checked at commit " + build.commit + ". " + figma.rows.length + " components.";
+    document.getElementById("sys-figma").textContent = figma.rows.length;
+    document.getElementById("sys-built").textContent = figma.rows.filter(function (r) {
+      return LIBS.every(function (lib) { return r[lib[0]] === "From spec"; });
+    }).length;
+    document.getElementById("sys-stats").hidden = false;
     var sums = document.getElementById("status-sums");
     sums.textContent = "";
     LIBS.forEach(function (lib) {
@@ -1191,7 +1460,109 @@
     table.dataset.filled = "true";
   }
 
-  var PANELS = { playbooks: "panel-playbooks", "figma-status": "panel-figma-status", todo: "panel-todo" };
+  var PANELS = { playbooks: "panel-playbooks", system: "panel-system", "figma-status": "panel-figma-status", todo: "panel-todo" };
+
+  // How it works: the two connection maps. Nodes sit in columns on fixed rows, so the drawing never depends on
+  // measuring the page. An edge joins the facing sides of two nodes; a bus joins nodes in the same column.
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  function svgEl(tag, attrs, text) {
+    var node = document.createElementNS(SVG_NS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function drawMap(id, map) {
+    var svg = document.getElementById(id);
+    if (!svg || svg.childNodes.length) return;
+    var W = map.nodeW, H = 52, PITCH = 72, TOP = 40;
+    var colX = function (c) { return c * (W + map.gap); };
+    var rows = Math.max.apply(null, map.nodes.map(function (n) { return n.row; }));
+    var width = colX(map.heads.length - 1) + W + (map.side || 0);
+    svg.setAttribute("viewBox", "0 0 " + width + " " + (TOP + rows * PITCH + H + 4));
+    var defs = svgEl("defs");
+    var marker = svgEl("marker", { id: id + "-tip", viewBox: "0 0 8 8", refX: "7", refY: "4", markerWidth: "8", markerHeight: "8", orient: "auto-start-reverse" });
+    marker.append(svgEl("path", { d: "M0 0 8 4 0 8Z", class: "tip" }));
+    defs.append(marker);
+    svg.append(defs);
+    var tip = "url(#" + id + "-tip)";
+    var at = {};
+    map.nodes.forEach(function (n) { at[n.id] = { x: colX(n.col), y: TOP + n.row * PITCH, cy: TOP + n.row * PITCH + H / 2 }; });
+    map.heads.forEach(function (h, c) { svg.append(svgEl("text", { x: colX(c), y: 16, class: "h" }, h)); });
+    (map.edges || []).forEach(function (e) {
+      var a = at[e[0]], b = at[e[1]], x1 = a.x + W, x2 = b.x - 2, mid = (x1 + x2) / 2;
+      var path = svgEl("path", { class: "edge", "marker-end": tip, d: "M" + x1 + " " + a.cy + "C" + mid + " " + a.cy + " " + mid + " " + b.cy + " " + x2 + " " + b.cy });
+      if (e[3]) path.setAttribute("stroke-dasharray", "5 5");
+      svg.append(path);
+      if (e[2]) svg.append(svgEl("text", { x: mid, y: a.cy - 8, class: "e", "text-anchor": "middle" }, e[2]));
+    });
+    (map.buses || []).forEach(function (bus) {
+      var x = colX(bus.col) + W + bus.out;
+      var ys = bus.from.concat(bus.to).map(function (k) { return at[k].cy + bus.dy; });
+      svg.append(svgEl("path", { class: "edge", d: "M" + x + " " + Math.min.apply(null, ys) + "V" + Math.max.apply(null, ys) }));
+      bus.from.forEach(function (k) { svg.append(svgEl("path", { class: "edge", d: "M" + (at[k].x + W) + " " + (at[k].cy + bus.dy) + "H" + x })); });
+      bus.to.forEach(function (k) { svg.append(svgEl("path", { class: "edge", "marker-end": tip, d: "M" + x + " " + (at[k].cy + bus.dy) + "H" + (at[k].x + W + 2) })); });
+    });
+    map.nodes.forEach(function (n) {
+      var p = at[n.id];
+      var g = svgEl("g", { class: "n" + (n.tone ? " " + n.tone : "") });
+      g.append(svgEl("rect", { x: p.x + 0.5, y: p.y + 0.5, width: W - 1, height: H - 1, rx: 8 }));
+      g.append(svgEl("text", { x: p.x + 14, y: p.y + 22, class: "t" }, n.title));
+      g.append(svgEl("text", { x: p.x + 14, y: p.y + 39, class: "s" }, n.sub));
+      svg.append(g);
+    });
+  }
+  function drawMaps() {
+    drawMap("map-source", {
+      nodeW: 250, gap: 210, side: 64,
+      heads: ["Design", "Repo", "Packages"],
+      nodes: [
+        { id: "vars", col: 0, row: 0, title: "Figma variables", sub: "Colours, sizes and type" },
+        { id: "iconpage", col: 0, row: 1, title: "Figma icons page", sub: "Every icon, in each style" },
+        { id: "pages", col: 0, row: 3, title: "Figma component pages", sub: "The component and its metadata" },
+        { id: "notes", col: 0, row: 5, title: "Designs and notes", sub: "Layouts, rules, audit findings" },
+        { id: "tokens", col: 1, row: 0, title: "tokens/", sub: "Every token, in every mode" },
+        { id: "icons", col: 1, row: 1, title: "packages/icons", sub: "The icon font and its names" },
+        { id: "specs", col: 1, row: 3, title: "specs/", sub: "One spec for each component" },
+        { id: "patterns", col: 1, row: 5, title: "patterns/", sub: "Numbered UX rules" },
+        { id: "p-tokens", col: 2, row: 0, title: "tokens", sub: "CSS variables and the theme tool", tone: "pkg" },
+        { id: "p-icons", col: 2, row: 1, title: "icons", sub: "The icon font", tone: "pkg" },
+        { id: "p-react", col: 2, row: 2, title: "react-baseui", sub: "React components", tone: "pkg" },
+        { id: "p-wc", col: 2, row: 3, title: "web-components", sub: "zds-* elements", tone: "pkg" },
+        { id: "p-zeta", col: 2, row: 4, title: "zeta-web", sub: "zeta-* elements, the older library", tone: "pkg" },
+        { id: "p-patterns", col: 2, row: 5, title: "patterns", sub: "The rules, as plain files", tone: "pkg" }
+      ],
+      edges: [
+        ["vars", "tokens", "zebra-figma-token-export"], ["iconpage", "icons", "zebra-figma-icon-font"],
+        ["pages", "specs", "zebra-figma-component-spec"], ["notes", "patterns", "zebra-pattern-ingest"],
+        ["tokens", "p-tokens"], ["icons", "p-icons"], ["specs", "p-react"], ["specs", "p-wc"], ["specs", "p-zeta"], ["patterns", "p-patterns"]
+      ],
+      buses: [
+        { col: 2, out: 24, dy: -8, from: ["p-tokens", "p-icons"], to: ["p-react", "p-wc", "p-zeta"] },
+        { col: 2, out: 48, dy: 8, from: ["p-patterns"], to: ["p-react", "p-wc"] }
+      ]
+    });
+    drawMap("map-reach", {
+      nodeW: 270, gap: 150,
+      heads: ["Leaves the repo", "Travels by", "Reaches"],
+      nodes: [
+        { id: "libs", col: 0, row: 0, title: "Three libraries", sub: "React, web components, Zeta Web", tone: "pkg" },
+        { id: "base", col: 0, row: 1, title: "Tokens and icons", sub: "Used by every library", tone: "pkg" },
+        { id: "pat", col: 0, row: 2, title: "Patterns", sub: "The UX rules", tone: "pkg" },
+        { id: "skills", col: 0, row: 3, title: "Skills and component docs", sub: "Written once, in this repo", tone: "pkg" },
+        { id: "git", col: 1, row: 0.5, title: "Git branches and tags", sub: "One branch per package, a tag per version" },
+        { id: "cli", col: 1, row: 1.5, title: "npx zebra-skills", sub: "Skills packed inside the libraries" },
+        { id: "plugin", col: 1, row: 2.5, title: "Claude Code plugins", sub: "zebra-design-system, zebra-patterns" },
+        { id: "npm", col: 1, row: 3.5, title: "npm and CDN", sub: "Not live yet", tone: "off" },
+        { id: "builders", col: 2, row: 0.75, title: "Builders", sub: "Developers, in their own codebase" },
+        { id: "designers", col: 2, row: 2, title: "Designers", sub: "Prototypes, themes and handoffs" },
+        { id: "others", col: 2, row: 3.25, title: "Other teams and tools", sub: "On another component system" }
+      ],
+      edges: [
+        ["libs", "git"], ["base", "git"], ["pat", "git"], ["libs", "cli"], ["skills", "cli"], ["pat", "plugin"], ["skills", "plugin"],
+        ["git", "builders"], ["cli", "builders"], ["plugin", "builders"], ["plugin", "designers"], ["plugin", "others"], ["git", "others"]
+      ]
+    });
+  }
 
   function showTab(value, fromHash) {
     if (!PANELS[value]) value = "playbooks";
@@ -1199,6 +1570,7 @@
     var tabs = document.getElementById("tabs");
     if (tabs.value !== value) tabs.value = value;
     if (value === "figma-status") fillFigmaTable();
+    if (value === "system") drawMaps();
     if (!fromHash) { try { history.replaceState(null, "", value === "playbooks" ? location.pathname + location.search : "#" + value); } catch (e) {} }
   }
 
@@ -1314,7 +1686,7 @@
   function start() {
     showBuild();
     document.getElementById("tabs").addEventListener("zds-value-change", function (e) { showTab(e.detail.value); });
-    var fromHash = function () { var tab = location.hash.slice(1); if (tab === "figma-status" || tab === "todo") showTab(tab, true); };
+    var fromHash = function () { var tab = location.hash.slice(1); if (tab !== "playbooks" && PANELS[tab]) showTab(tab, true); };
     fromHash();
     window.addEventListener("hashchange", fromHash);
     setupTodo();

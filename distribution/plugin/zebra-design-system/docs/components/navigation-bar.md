@@ -53,7 +53,7 @@
 | Property | Sizing | Guidance |
 |---|---|---|
 | Width | Fill | Fills its parent's width at every variant. It is not built to be given a fixed width. |
-| Height | Hug | 72px, driven entirely by the items inside. Nothing sets a height on the bar, so taller slot content makes a taller bar. |
+| Height | Hug | Driven entirely by the items inside. Nothing sets a height on the bar, so taller slot content makes a taller bar. |
 | Padding | None | Zero on all four sides. Every inset comes from the items themselves. |
 | Gap | None | Item spacing is zero. Separation comes from each item's own padding and from the alignment mode, never from a gap on the bar. |
 | Arrangement | Fixed per variant | Shrink Items=true lets each slot hug its content and spaces the groups apart. Shrink Items=false makes the slot fill the width and distribute its items evenly inside it. |

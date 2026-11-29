@@ -54,8 +54,8 @@
 | Property | Sizing | Guidance |
 |---|---|---|
 | Width | Hug | Hugs the label, so an item is as wide as its text plus 16px (space/lg) of padding each side. Items in a row are not equal width unless their labels are. |
-| Height | Fixed | 72px at every variant. This is what sets the Navigation Bar's height, because the bar hugs its content. |
-| Padding | Fixed | 8px (space/sm) top and bottom, 16px (space/lg) left and right. |
+| Height | Hug | Hugs the icon, the gap, the label and space/md of padding top and bottom. This is what sets the Navigation Bar's height, because the bar hugs its content. |
+| Padding | Fixed | space/md top and bottom, space/lg left and right. |
 | Gap | Fixed | 8px (space/sm) between the icon box and the label. |
 | Icon | Fixed | A 20px Icon at Size=medium with Framed off, sitting in a 20px box that does not clip its content. |
 | Badge | Absolute | An 8px Notification Indicator at Size=small, placed at 16,-4 against the 20px icon box so it overhangs the top-right corner. It is outside the layout flow. |

@@ -5,7 +5,7 @@ import { iconGlyphs, iconFamily, type IconStyle } from "@zebra-design-system/ico
 import type { IconName } from "@zebra-design-system/icons/names";
 
 export type { IconName, IconStyle };
-export type IconSize = "xsmall" | "small" | "medium" | "large";
+export type IconSize = "xsmall" | "small" | "medium" | "large" | "custom";
 
 /**
  * A glyph from the Zebra icon font.

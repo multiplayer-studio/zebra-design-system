@@ -58,8 +58,8 @@ describe("zeta-navigation-rail", () => {
       return (rail.shadowRoot?.querySelector(".rail") as HTMLElement).getBoundingClientRect().width;
     };
 
-    it("is 200px wide by default", async () => {
-      await expect(await railWidth(html`<div style="width: 400px"><zeta-navigation-rail expanded></zeta-navigation-rail></div>`)).to.equal(200);
+    it("is 208px wide by default", async () => {
+      await expect(await railWidth(html`<div style="width: 400px"><zeta-navigation-rail expanded></zeta-navigation-rail></div>`)).to.equal(208);
     });
 
     it("takes the width the project sets", async () => {

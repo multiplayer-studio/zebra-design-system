@@ -4,6 +4,8 @@ Lets someone narrow a set of content by switching criteria on and off, such as c
 
 Source: [Chip page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=5122-2783) · component set `5126:3677` · extracted 2026-10-26 · 16 variants · default `State=default, disabled=false, Rounded=true, active=false`
 
+**Updated 2026-11-29 from Figma:** height hugs (was fixed 32); padding is space/sm top and bottom on every variant; width and the label frame hug; disabled keeps a transparent border; the focus size difference is Figma only.
+
 > **No blockers, 4 warnings.** See [Issues](#issues). One of three chips on the Chip page, each with its own board and metadata frame (see also [input-chip](../input-chip/input-chip.spec.md), [assist-chip](../assist-chip/assist-chip.spec.md)).
 
 ## API
@@ -34,7 +36,7 @@ None. The check mark is fixed to `check-mark` and appears only with `active`.
 
 ## Anatomy
 
-1. **Chip (root)**: "The component frame. A horizontal auto-layout hugging its content at a fixed height." Horizontal, cross-axis centred. Padding `space/md` left/right; `space/sm` top/bottom when inactive, `space/2xs` when active. Gap `space/2xs` inactive, `space/sm` active. Width hugs; height fixed and unbound (32Px measured, see issues). Radius `radius/pill` (rounded) or `radius/none`. Fill `interactive/neutral/background/default`; border `interactive/neutral/border/default` at `stroke/thin`, inside.
+1. **Chip (root)**: "The component frame. A horizontal auto-layout whose height hugs its content." Horizontal, cross-axis centred. Padding `space/md` left/right; `space/sm` top/bottom. Gap `space/2xs` inactive, `space/sm` active. Width hugs; height hugs (34Px measured at rest; the label row is `control/icon-sm`). Radius `radius/pill` (rounded) or `radius/none`. Fill `interactive/neutral/background/default`; border `interactive/neutral/border/default` at `stroke/thin`, inside.
 2. **Check mark**: "The leading icon, present only when active is true. It is what makes the on state readable without colour." Glyph `check-mark` (rounded family), Icon Size=small pinned (16Px). Colour is `currentColor`, following the label.
 3. **Label**: "The criterion itself, and the only content the chip takes." Text `indicator/medium`, colour `interactive/neutral/foreground/default`, cap-height leading trim.
 
@@ -74,13 +76,13 @@ Theme axes (from tokens/manifest.json): palette Light / Dark; size Desktop / Mob
 |---|---|---|---|
 | default | — | — | interactive/neutral/background/default behind a 1px inside border in interactive/neutral/border/default. |
 | hover | Pointer over the chip | — | Background moves to interactive/neutral/background/hover. Nothing else changes. |
-| focus | Keyboard focus | — | Background moves to interactive/neutral/background/focused and the border becomes 2px focus/outline drawn outside the chip. |
+| focus | Keyboard focus | — | Background moves to interactive/neutral/background/focused and the border becomes 2px focus/outline drawn outside the chip. In code it does not change the chip's height. |
 | selected | State set to selected | — | Background moves to interactive/neutral/background/selected. Border and label are unchanged and no check mark appears. |
 | dragged | Chip being reordered | — | Background moves to interactive/neutral/background/pressed, the same token a pressed state would use. |
-| disabled | disabled set to true | — | Background becomes interactive/neutral/background/disabled, the label drops to the disabled foreground, and the border is removed. |
+| disabled | disabled set to true | — | Background becomes interactive/neutral/background/disabled, the label drops to the disabled foreground, and the border turns to border/transparent, so the height holds. |
 
 - **Motion:** "Figma stores no timing and no transition is authored. Turning a filter on is a flat swap of fill, text colour and the presence of the check mark."
-- **Turning on:** "active is what switches the filter. It replaces the neutral palette with interactive/inverse and inserts a leading check mark, which also changes the chip's vertical padding and its gap."
+- **Turning on:** "active is what switches the filter. It replaces the neutral palette with interactive/inverse and inserts a leading check mark, which also changes the chip's gap."
 - **Coverage:** "Sixteen of the forty possible combinations are built. active=true exists only with State=default and State=focus, so hovering or dragging an active chip is not drawn."
 
 ## Content & slots
@@ -113,12 +115,12 @@ Theme axes (from tokens/manifest.json): palette Light / Dark; size Desktop / Mob
 
 | Property | Type | Description |
 |---|---|---|
-| Size | Hug width, fixed height | "32 tall across all sixteen variants. Width hugs the label, plus the check mark when active." |
-| Padding | Per active | "space/md left and right throughout. Vertically space/sm when active is false and space/xs when it is true, because the 16px check is taller than the label." |
-| Gap | Per active | "space/xs when active is false, space/sm when true." |
+| Size | Hug | "Height hugs the label row, which stands at control/icon-sm, plus the padding. Figma only: focus measures 2px shorter, because its outline sits outside the chip. In code the height is the same in every state, and the focus outline is drawn around the chip without changing it. Width hugs the label, plus the check mark when active." |
+| Padding | Fixed | "space/md left and right, space/sm top and bottom, on every variant." |
+| Gap | Per active | "space/2xs when active is false, space/sm when true." |
 | Radius | Per Rounded | "radius/pill when true and radius/none when false." |
 | Fill | Per state | "interactive/neutral/background at default, hover, focused, selected and disabled, with pressed reused for dragged. active=true overrides all of it with interactive/inverse/background/selected." |
-| Border | Per state | "1px inside interactive/neutral/border/default at rest. Focus swaps to 2px focus/outline drawn outside. active=true uses interactive/inverse/border/pressed. Disabled carries none." |
+| Border | Per state | "1px inside interactive/neutral/border/default at rest. Focus swaps to 2px focus/outline drawn outside. active=true uses interactive/inverse/border/pressed. Disabled keeps the border on border/transparent." |
 | Label | Theming | "indicator/medium, in interactive/neutral/foreground/default, dropping to the disabled token and flipping to interactive/inverse/foreground/default when active." |
 
 Visual reference: [component set](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=5126-3677) · [metadata](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=5689-430) · [active](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=5161-4390) · [active focus](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=5161-4380) · [selected](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=5161-4401)
@@ -126,13 +128,13 @@ Visual reference: [component set](https://www.figma.com/design/hvRmnZZOZrmTW0wf8
 ## Issues
 
 **Warn**
-- **Spacing quotes are stale.** Metadata says space/xs for the active vertical padding and the inactive gap. The bindings are `space/2xs`, the old 4px space/xs after the rename.
+- (Resolved 2026-11-29: padding is space/sm top and bottom on every variant, and the metadata now says so. The inactive gap is space/2xs.) **Spacing quotes are stale.** Metadata says space/xs for the active vertical padding and the inactive gap. The bindings are `space/2xs`, the old 4px space/xs after the rename.
 - **selected overlaps active.** Two ways to look chosen; the metadata says prefer active. Model only `active` (a pressed/checked toggle) in code until design resolves it.
 - **Missing combinations.** No hover, dragged or disabled for an active chip; no disabled hover/focus. Decide in code.
-- **Height is raw.** Fixed 32px with no token in all 16 variants (Input Chip binds `control/target-min`). Hug in code or add a token.
+- (Resolved 2026-11-29: the root now hugs its height; the label row is bound to control/icon-sm.) **Height is raw.** Fixed 32px with no token in all 16 variants (Input Chip binds `control/target-min`). Hug in code or add a token.
 
 **Note**
-- The inside border counts in layout and the outside focus border doesn't, so focus and disabled are 2px narrower (56 → 54 measured). Keep borders out of layout in code.
+- (Updated 2026-11-29: disabled now keeps a border on border/transparent and holds its size. Only focus measures 2px smaller, and the metadata marks that Figma only: in code the outline does not change the height.) The inside border counts in layout and the outside focus border doesn't, so focus and disabled are 2px narrower (56 → 54 measured). Keep borders out of layout in code.
 - The label uses cap-height leading trim (8px text box against a 14px line).
 - Disabled variants have no stroke (strokeAlign left at CENTER), so missing stroke-weight bindings there are expected.
 - No trailing slot and no leading slot beyond the check mark.

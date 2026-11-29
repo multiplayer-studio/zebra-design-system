@@ -26,6 +26,7 @@
       },
       "url": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=7357-18457",
       "extractedAt": "2026-11-03",
+      "revision": "Updated 2026-11-29 from Figma: the step metadata now names control/icon-lg for the indicator and head and space/sm for the gap; the fixed Horizontal widths are Figma only.",
       "updatedAt": "2026-11-03: Step Card label colours re-read after a Figma change.",
       "variantCount": {
         "Horizontal Stepper": 2,
@@ -1242,7 +1243,7 @@
       "key": "8ca2d0734c9da2a13132b8aa702605c5fdf21b98",
       "private": false,
       "summary": "The equivalent of step connectors but for the compact variant of horizontal stepper. It is a flat capsule split into two halves, and Status fills neither, one or both of them. It carries no text, so the count and title above the bar do the naming.",
-      "figmaDescription": "Mobile progress: one segment per step, space/xxs tall, radius/pill. Complete and active are interactive/primary/background/default; partial is half that; error is foreground/error; the rest border/subtle. Never clickable in code. Start/End halves exist only so partial can be drawn half-filled (Figma-only).",
+      "figmaDescription": "Mobile progress: one segment per step, space/2xs tall, radius/pill. Complete and active are interactive/primary/background/default; partial is half that; error is foreground/error; the rest border/subtle. Never clickable in code. Start/End halves exist only so partial can be drawn half-filled (Figma-only).",
       "api": {
         "status": {
           "type": "enum",
@@ -1753,7 +1754,7 @@
       {
         "property": "Size",
         "type": "Hug",
-        "description": "Horizontal Stepper default hugs its steps and compact the width of its bar; Vertical Stepper hugs its column."
+        "description": "Horizontal Stepper default hugs its steps and compact the width of its bar; Vertical Stepper hugs its column. Figma only: the fixed widths drawn on both Horizontal sizes."
       },
       {
         "property": "Direction",
@@ -1763,7 +1764,7 @@
       {
         "property": "Padding and gap",
         "type": "Mixed",
-        "description": "8px between the step indicator and text group, with 2px between the label and subtitle."
+        "description": "space/sm between the step indicator and text group, with 2px between the label and subtitle."
       },
       {
         "property": "Step /Vertical",
@@ -1795,7 +1796,7 @@
       {
         "property": "Head (horizontal)",
         "type": "28 px",
-        "description": "The head frame hugs the contents of the indicator, which should be set to 28px."
+        "description": "The head frame hugs the contents of the indicator, which is bound to control/icon-lg."
       },
       {
         "property": "Rail (vertical)",
@@ -1867,7 +1868,7 @@
       {
         "property": "Indicator",
         "type": "Fixed",
-        "description": "28px aspect ratio. A control/icon-lg square at radius/pill, carrying a stroke/thick inside border."
+        "description": "A control/icon-lg square at radius/pill, carrying a stroke/thick inside border. 28px as drawn."
       },
       {
         "property": "Radius",
@@ -1899,7 +1900,7 @@
       {
         "property": "Size",
         "type": "Fill width, fixed height",
-        "description": "space/xxs tall, taking an equal share of the bar’s width."
+        "description": "space/2xs tall, taking an equal share of the bar’s width."
       },
       {
         "property": "Radius",
@@ -1978,7 +1979,7 @@
     {
       "severity": "warn",
       "source": "Layout vs structure",
-      "detail": "The metadata says both steppers hug. In Figma, Horizontal Stepper has a fixed width in both sizes, and Vertical Stepper has a fixed width, plus a fixed height when Card is true."
+      "detail": "Updated 2026-11-29: the metadata now marks the fixed Horizontal widths as Figma only. Was: The metadata says both steppers hug. In Figma, Horizontal Stepper has a fixed width in both sizes, and Vertical Stepper has a fixed width, plus a fixed height when Card is true."
     },
     {
       "severity": "warn",
@@ -1988,7 +1989,7 @@
     {
       "severity": "warn",
       "source": "Layout vs structure",
-      "detail": "The metadata gives 8px between indicator and text. That is true for Step / Horizontal (space/sm), but Step / Vertical uses space/xl."
+      "detail": "Updated 2026-11-29: the metadata now names space/sm for Step / Horizontal. Step / Vertical still uses space/xl. Was: The metadata gives 8px between indicator and text. That is true for Step / Horizontal (space/sm), but Step / Vertical uses space/xl."
     },
     {
       "severity": "warn",
@@ -2018,7 +2019,7 @@
     {
       "severity": "warn",
       "source": "descriptionDrift",
-      "detail": "The Step Segment description and its layout row say space/xxs. That token is now space/2xs, which is what Figma binds."
+      "detail": "The Step Segment description and its layout row say space/2xs. That token is now space/2xs, which is what Figma binds."
     },
     {
       "severity": "warn",

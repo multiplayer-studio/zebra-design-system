@@ -12,8 +12,9 @@
       "metadataFrameId": "5689:822",
       "url": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=5161-4423",
       "extractedAt": "2026-10-26",
+      "revision": "Updated 2026-11-29 from Figma: no structural change; the metadata now matches the padding, gap and xsmall leading icon, and marks the focus and disabled size difference as Figma only.",
       "variantCount": 52,
-      "extractionNote": "One of three chips on the Chip page; this spec covers Assist Chip only. Re-read on 2026-10-22 after Discardable and Color were added to the set: token signatures per variant, padding, gap and nested icons read directly. Metadata frame rewritten the same day to match. Re-read later on 2026-10-22: neutral border back to interactive/neutral/border/default, root gap space/none, label wrapped in a frame padded space/xxs either side. Re-read on 2026-10-26 from the main file: root gap now space/2xs; leading icon now Icon Size=xsmall, bound to control/icon-xs. Later on 2026-10-26: root padding now space/sm left and right."
+      "extractionNote": "One of three chips on the Chip page; this spec covers Assist Chip only. Re-read on 2026-10-22 after Discardable and Color were added to the set: token signatures per variant, padding, gap and nested icons read directly. Metadata frame rewritten the same day to match. Re-read later on 2026-10-22: neutral border back to interactive/neutral/border/default, root gap space/none, label wrapped in a frame padded space/2xs either side. Re-read on 2026-10-26 from the main file: root gap now space/2xs; leading icon now Icon Size=xsmall, bound to control/icon-xs. Later on 2026-10-26: root padding now space/sm left and right."
     }
   },
   "summary": "Offers a contextual action, or stands for an item someone can discard, such as an attached file. Five colours borrow the status tokens to mark a state or a kind of item, with PDFs in red, spreadsheets in green and documents in blue, and in code foreground, background and border each take an override beyond those five. The label is the only content a consumer writes, and one colour should hold for every chip of the same kind. Reach for a button when the action is the primary next step, and a filter chip when it narrows content.",
@@ -168,7 +169,7 @@
       "via": "Icon (nested, Name swap)",
       "options": "any glyph in packages/icons",
       "default": "star",
-      "intent": "An Icon at Size=small, shipped swapped to Star. The swap runs through the Icon's own Name property, so the glyph can be changed per instance, while visibility is the one thing the chip itself surfaces.",
+      "intent": "An Icon at Size=xsmall, shipped swapped to Star. The swap runs through the Icon's own Name property, so the glyph can be changed per instance, while visibility is the one thing the chip itself surfaces.",
       "note": "Not a chip property in Figma. In code an `icon` (glyph name) input is the natural shape; see issues."
     }
   ],
@@ -181,7 +182,7 @@
       "role": "The component frame. A horizontal auto-layout hugging its content, carrying the fill and the border.",
       "layout": {
         "direction": "horizontal",
-        "gap": "space/2xs",
+        "gap": "space/3xs",
         "padding": "space/xs (top and bottom), space/sm (left and right)",
         "align": "start",
         "crossAlign": "center"
@@ -214,7 +215,7 @@
       "role": "The optional glyph naming the action's domain, present when Show Leading Icon is on.",
       "glyph": "star (default; swappable per instance)",
       "family": "rounded",
-      "iconSize": "Icon Size=xsmall (pinned by the chip); width and height bound to control/icon-xs",
+      "iconSize": "Icon at Size=xsmall, bound to control/icon-xs. The remove control stays at Size=small.",
       "color": "currentColor (no bound fill; follows the label colour)",
       "measured": {
         "sizePx": 12
@@ -235,7 +236,7 @@
       },
       "container": {
         "name": "Label",
-        "padding": "0 space/xxs (left and right)",
+        "padding": "0 space/2xs (left and right)",
         "sizing": {
           "h": "hug",
           "v": "fill"
@@ -405,10 +406,10 @@
       "border/{success,warning,info,error}"
     ],
     "dimension": [
-      "space/2xs",
+      "space/3xs",
       "space/xs",
       "space/sm",
-      "space/xxs",
+      "space/2xs",
       "radius/pill",
       "radius/none",
       "stroke/thin",
@@ -464,7 +465,7 @@
       "state": "focus",
       "trigger": "Keyboard focus",
       "duration": "—",
-      "whatChanges": "Background moves to interactive/neutral/background/focused and the border becomes 2px focus/outline drawn outside. The chip is also 2px shorter than at rest, which looks like a drafting slip rather than an intended change."
+      "whatChanges": "Background moves to interactive/neutral/background/focused and the border becomes 2px focus/outline drawn outside. Figma only: the chip measures 2px shorter than at rest. In code the outline does not change the height."
     },
     {
       "state": "selected",
@@ -482,7 +483,7 @@
       "state": "disabled",
       "trigger": "disabled set to true",
       "duration": "—",
-      "whatChanges": "Background becomes interactive/neutral/background/disabled, the label drops to the disabled foreground, the border is removed, and the chip is 2px shorter than at rest."
+      "whatChanges": "Background becomes interactive/neutral/background/disabled, the label drops to the disabled foreground, the border is removed, and in Figma only the chip measures 2px shorter than at rest."
     }
   ],
   "behavior": [
@@ -508,7 +509,7 @@
     {
       "property": "Leading Icon",
       "type": "nested Icon, toggled by Show Leading Icon",
-      "description": "An Icon at Size=small, shipped swapped to Star. The swap runs through the Icon's own Name property, so the glyph can be changed per instance, while visibility is the one thing the chip itself surfaces."
+      "description": "An Icon at Size=xsmall, shipped swapped to Star. The swap runs through the Icon's own Name property, so the glyph can be changed per instance, while visibility is the one thing the chip itself surfaces."
     },
     {
       "property": "Remove control",
@@ -538,13 +539,13 @@
   "layoutTheming": [
     {
       "property": "Size",
-      "type": "Hug width, fixed height",
-      "description": "30 tall at rest and 28 at focus and disabled. The width hugs the label and icons."
+      "type": "Hug",
+      "description": "Hugs its content. Figma only: focus measures 2px shorter, because its outline sits outside the chip, and disabled does too, because it has no border. In code the height is the same in every state, and the focus outline is drawn around the chip without changing it."
     },
     {
       "property": "Padding and gap",
       "type": "Fixed",
-      "description": "space/xs on all sides and no gap. The label sits in its own frame padded space/xxs left and right, which spaces it from the icon and the remove control."
+      "description": "space/xs top and bottom, space/sm left and right, with a space/3xs gap. The label sits in its own frame padded space/2xs left and right, which spaces it from the icon and the remove control."
     },
     {
       "property": "Radius",
@@ -569,7 +570,7 @@
     {
       "property": "Leading icon",
       "type": "Fixed",
-      "description": "Icon at Size=small, 16 square."
+      "description": "Icon at Size=xsmall, bound to control/icon-xs. The remove control stays at Size=small."
     },
     {
       "property": "Colour overrides",
@@ -600,17 +601,17 @@
     {
       "severity": "warn",
       "source": "metadata vs extracted (leading icon)",
-      "detail": "Metadata says the leading icon is Icon Size=small, 16 square. The set uses Icon Size=xsmall at control/icon-xs."
+      "detail": "Resolved 2026-11-29: the metadata now says Size=xsmall on control/icon-xs. Was: Metadata says the leading icon is Icon Size=small, 16 square. The set uses Icon Size=xsmall at control/icon-xs."
     },
     {
       "severity": "warn",
       "source": "metadata vs extracted (padding and gap)",
-      "detail": "Metadata says space/xs on all sides and no gap. The root has space/sm left and right and a space/2xs gap."
+      "detail": "Resolved 2026-11-29: the metadata now says space/xs top and bottom, space/sm left and right and a space/3xs gap. Was: Metadata says space/xs on all sides and no gap. The root has space/sm left and right and a space/2xs gap."
     },
     {
       "severity": "warn",
       "source": "metadata vs extracted (height)",
-      "detail": "30 tall at rest and 28 at focus and disabled. The 1px inside border counts in layout; the outside focus border and the missing disabled border do not. Build it at one height with the border kept out of layout."
+      "detail": "Updated 2026-11-29: the metadata marks the 2px difference Figma only: in code the height is the same in every state. Was: 30 tall at rest and 28 at focus and disabled. The 1px inside border counts in layout; the outside focus border and the missing disabled border do not. Build it at one height with the border kept out of layout."
     },
     {
       "severity": "warn",

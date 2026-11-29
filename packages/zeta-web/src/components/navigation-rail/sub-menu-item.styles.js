@@ -26,8 +26,8 @@ export default css`
     align-items: center;
     gap: var(--space-sm);
     min-width: 0;
-    min-height: var(--control-lg);
-    padding: var(--space-2xs) var(--space-md);
+    /* Height hugs, with no minimum (spec, updated 2026-11-29). */
+    padding: var(--space-md);
     border-radius: var(--zebra-radius-none);
     cursor: pointer;
     background-color: var(--_bg);
@@ -57,6 +57,7 @@ export default css`
     align-items: center;
     gap: var(--space-md);
     min-width: 0;
+    padding-block: var(--space-3xs);
   }
 
   .icon {

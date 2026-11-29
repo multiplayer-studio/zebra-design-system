@@ -4,6 +4,8 @@ A single destination inside a Navigation Bar, shown as an icon above a label wit
 
 Source: [Navigation Item set](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2841-3535) on the Navigation Bar page · extracted 2026-10-20
 
+**Updated 2026-11-29 from Figma:** the item hugs its height (was fixed 72) and its top and bottom padding is space/md.
+
 This is a separate spec, not a subcomponent of [Navigation Bar](../navigation-bar/navigation-bar.spec.md), for three reasons:
 - It is public.
 - It has its own Navigation Item Metadata frame.
@@ -35,7 +37,7 @@ Values anywhere in this document are token names. The only literals are inside v
 
 ## Anatomy
 
-1. **Item** (root): "The outer vertical frame. Hugs its label horizontally and holds a fixed height, so every item in a bar lines up regardless of label length." Vertical and centred, with gap `space/sm` and padding `space/sm` top and bottom, `space/lg` left and right. Sizing is hug × fixed (67×72Px measured). Its fill is `interactive/ghost/background/default` at paint opacity zero, so it renders nothing.
+1. **Item** (root): "The outer vertical frame. Hugs its content in both directions. Items in a bar line up because each holds the same icon and a one-line label." Vertical and centred, with gap `space/sm` and padding `space/md` top and bottom, `space/lg` left and right. Sizing is hug × hug (67×72Px measured). Its fill is `interactive/ghost/background/default` at paint opacity zero, so it renders nothing.
 2. **Icon box**: "The 20px box holding the icon, and the anchor the badge is positioned against. It does not clip, which is what lets the badge overhang its corner." It holds:
    - **icon**: glyph `star`, rounded family, Icon Size=medium (the nested Icon's size, not a token here). Colour is currentColor, following the label.
    - **badge**: Notification Indicator Size=small ([specs/notification-indicator](../notification-indicator/notification-indicator.spec.md)), absolutely positioned at the icon box's top-right and overhanging it (offset 16,−4Px measured). Visible when `showBadge`.
@@ -110,8 +112,8 @@ The 8 colour and dimension names resolve in `tokens/`. The 4 remote `type/body/s
 | Property | Type | Description |
 |---|---|---|
 | Width | Hug | "Hugs the label, so an item is as wide as its text plus space/lg of padding each side. Items in a row are not equal width unless their labels are." |
-| Height | Fixed | "72px at every variant. This is what sets the Navigation Bar's height, because the bar hugs its content." |
-| Padding | Fixed | "space/sm top and bottom, space/lg left and right." |
+| Height | Hug | "Hugs the icon, the gap, the label and space/md of padding top and bottom. This is what sets the Navigation Bar's height, because the bar hugs its content." |
+| Padding | Fixed | "space/md top and bottom, space/lg left and right." |
 | Gap | Fixed | "space/sm between the icon box and the label." |
 | Icon | Fixed | "A 20px Icon at Size=medium with Framed off, sitting in a 20px box that does not clip its content." |
 | Badge | Absolute | "An 8px Notification Indicator at Size=small, placed at 16,-4 against the 20px icon box so it overhangs the top-right corner. It is outside the layout flow." |
@@ -123,7 +125,7 @@ The 8 colour and dimension names resolve in `tokens/`. The 4 remote `type/body/s
 **Warn**
 - **The icon colour doesn't follow the label in Figma.** When active, the icon is `interactive/ghost/foreground/default`. When disabled, it is `foreground/disabled`. The metadata says it should match the label. Use currentColor in code and fix the bindings in Figma.
 - **The label's typography is remote.** `Body/body small` and `type/body/small/{font-size, font-family, font-weight, line-height}` come from another library and are not in `tokens/`. Use the local `body/small`.
-- **There are unbound values.** The fixed item height (72Px) is raw. The icon box carries a raw gap of 10 that has no effect.
+- (Resolved 2026-11-29: the item now hugs its height; nothing fixes it at 72.) **There are unbound values.** The fixed item height (72Px) is raw. The icon box carries a raw gap of 10 that has no effect.
 
 **Note**
 - The root has a transparent bound fill, although the metadata says "no fill".

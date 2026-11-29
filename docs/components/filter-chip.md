@@ -40,7 +40,7 @@
 ## Behaviour
 
 - **Motion** — Figma stores no timing and no transition is authored. Turning a filter on is a flat swap of fill, text colour and the presence of the check mark.
-- **Turning on** — active is what switches the filter. It replaces the neutral palette with interactive/inverse and inserts a leading check mark, which also changes the chip's vertical padding and its gap.
+- **Turning on** — active is what switches the filter. It replaces the neutral palette with interactive/inverse and inserts a leading check mark, which also changes the chip's gap.
 - **Coverage** — Sixteen of the forty possible combinations are built. active=true exists only with State=default and State=focus, so hovering or dragging an active chip is not drawn.
 
 ## Content
@@ -55,12 +55,12 @@
 
 | Property | Sizing | Guidance |
 |---|---|---|
-| Size | Hug width, fixed height | 32 tall across all sixteen variants. Width hugs the label, plus the check mark when active. |
-| Padding | Per active | space/md left and right throughout. Vertically space/sm when active is false and space/xs when it is true, because the 16px check is taller than the label. |
-| Gap | Per active | space/xs when active is false, space/sm when true. |
+| Size | Hug | Height hugs the label row, which stands at control/icon-sm, plus the padding. Figma only: focus measures 2px shorter, because its outline sits outside the chip. In code the height is the same in every state, and the focus outline is drawn around the chip without changing it. Width hugs the label, plus the check mark when active. |
+| Padding | Fixed | space/md left and right, space/sm top and bottom, on every variant. |
+| Gap | Per active | space/2xs when active is false, space/sm when true. |
 | Radius | Per Rounded | radius/pill when true and radius/none when false. |
 | Fill | Per state | interactive/neutral/background at default, hover, focused, selected and disabled, with pressed reused for dragged. active=true overrides all of it with interactive/inverse/background/selected. |
-| Border | Per state | 1px inside interactive/neutral/border/default at rest. Focus swaps to 2px focus/outline drawn outside. active=true uses interactive/inverse/border/pressed. Disabled carries none. |
+| Border | Per state | 1px inside interactive/neutral/border/default at rest. Focus swaps to 2px focus/outline drawn outside. active=true uses interactive/inverse/border/pressed. Disabled keeps the border on border/transparent. |
 | Label | Theming | indicator/medium, IBM Plex Sans Medium 12 over a 14px line, in interactive/neutral/foreground/default, dropping to the disabled token and flipping to interactive/inverse/foreground/default when active. |
 
 ## Accessibility

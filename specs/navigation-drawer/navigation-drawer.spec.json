@@ -10,6 +10,7 @@
       "pageNodeId": "8255:1584",
       "metadataFrameId": "8258:413",
       "extractedAt": "2026-11-11",
+      "revision": "Updated 2026-11-29 from Figma: wording only: the rail's targets are now described as compact, not square.",
       "extractionNote": "One set (2 variants) and the full 'Navigation Drawer Metadata' frame. Its parts are the Navigation Rail family's own sets, specified in specs/navigation-rail and specs/sub-menu-item."
     }
   },

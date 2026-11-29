@@ -11,6 +11,7 @@
       "metadataFrameId": "7668:1158",
       "url": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=7667-447",
       "extractedAt": "2026-11-01",
+      "revision": "Updated 2026-11-29 from Figma: every crumb stands at control/sm, so a full trail and a collapsed one are the same height.",
       "variantCount": 10,
       "defaultVariant": "Collapsed=false, Shape=rounded, Flavour=default, Open=false",
       "extractionNote": "All 5 item variants read in full, with the default and open Breadcrumb variants, and the metadata frame. The other Breadcrumb variants differ only by the instance properties in the variants tables."
@@ -447,9 +448,10 @@
       "border/focus"
     ],
     "dimension": [
-      "space/{none,xxs,sm,md}",
+      "space/{none,2xs,sm,md}",
       "radius/sm",
-      "stroke/thick"
+      "stroke/thick",
+      "control/sm"
     ],
     "typography": [
       "body/medium"
@@ -608,7 +610,7 @@
     {
       "property": "Size",
       "type": "Hug",
-      "description": "Hugs the trail. A collapsed trail stands at control/sm, because of the overflow control, so it is taller than a full one."
+      "description": "Hugs the trail. Every crumb stands at control/sm, so a full trail and a collapsed one are the same height."
     },
     {
       "property": "Direction",
@@ -706,7 +708,7 @@
     {
       "severity": "note",
       "source": "metadata",
-      "detail": "control/sm, space/xs and surface/overlay are named by the metadata and belong to nested components, so this page binds none of them directly."
+      "detail": "Updated 2026-11-29: _Breadcrumb Item now binds its height to control/sm, so a full trail and a collapsed one are the same height. Was: control/sm, space/xs and surface/overlay are named by the metadata and belong to nested components, so this page binds none of them directly."
     },
     {
       "severity": "note",

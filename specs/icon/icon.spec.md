@@ -1,8 +1,10 @@
 # Icon
 
-Wraps a single glyph from the icon library so it can be sized consistently and embedded in other components. Three sizes, plus an optional box that pads the glyph to a 40px touch target. Button, Icon Button, Dropdown, Search, Avatar, Top App Bar, Navigation Bar and Navigation Rail all embed it, and almost every one of them locks Size and Framed, leaving the glyph as the only decision. On its own it is decorative, the meaning has to come from somewhere else.
+Wraps a single glyph from the icon library so it can be sized consistently and embedded in other components. Four token sizes and one custom size, plus an optional box that pads the glyph to a touch target. Button, Icon Button, Dropdown, Search, Avatar, Top App Bar, Navigation Bar and Navigation Rail all embed it, and almost every one of them locks Size and Framed, leaving the glyph as the only decision. On its own it is decorative, the meaning has to come from somewhere else.
 
-Source: [Icon page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/The-Zebra-Design-System?node-id=2046-15004) · component set `2046:15010` · extracted 2026-09-22, updated 2026-11-06 · 8 variants
+Source: [Icon page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/The-Zebra-Design-System?node-id=2046-15004) · component set `2046:15010` · extracted 2026-09-22, updated 2026-11-06 · 9 variants
+
+**Updated 2026-11-29 from Figma:** Size gains custom (no token, resized per instance, unframed only); xsmall is documented; unframed small, medium and large bind their width to the icon token with a locked aspect ratio.
 
 Values in this document are token names. The only literals are inside verbatim metadata quotes, inside `Issues`, and in columns explicitly labelled as measurements.
 
@@ -11,7 +13,7 @@ Values in this document are token names. The only literals are inside verbatim m
 | Prop | Type | Values | Default | Controls |
 |---|---|---|---|---|
 | `name` | slot (Figma `INSTANCE_SWAP`) | any glyph name in the icon font | `verified` | glyph |
-| `size` | enum | `xsmall`, `small`, `medium`, `large` | `small` | variant |
+| `size` | enum | `xsmall`, `small`, `medium`, `large`, `custom` | `small` | variant |
 | `framed` | boolean | `false`, `true` | `false` | variant |
 
 Figma names: `Name#2167:166`, `Size`, `Framed`.
@@ -22,10 +24,11 @@ Figma names: `Name#2167:166`, `Size`, `Framed`.
 
 ### `size`
 
-- **xsmall** — not in the metadata. 12px (`control/icon-xs`); framed, a 24px box (`control/xs`).
-- **small** — 16px. The dense step, and what Button and Icon Button use at their own small size.
-- **medium** — 20px. The most widely used step in the file, and what Button and Icon Button use at both medium and large.
-- **large** — 28px. Used by exactly one component in this file, Navigation Header. Use it only where the icon is genuinely the focal point.
+- **xsmall** — control/icon-xs (12px). The smallest step. Framed, a 24px box (`control/xs`).
+- **custom** — Not bound to a token. Resize the instance and the glyph scales with it. No framed variant.
+- **small** — 16px. control/icon-sm (16px). The dense step, and what Button and Icon Button use at their own small size.
+- **medium** — 20px. control/icon-md (20px). The most widely used step in the file, and what Button and Icon Button use at both medium and large.
+- **large** — 28px. control/icon-lg (28px). Used by exactly one component in this file, Navigation Header. Use it only where the icon is genuinely the focal point.
 
 ### `framed`
 
@@ -40,7 +43,7 @@ Figma names: `Name#2167:166`, `Size`, `Framed`.
 
 ## Anatomy
 
-1. **Frame** (`root`, container) — *The component's own box. With Framed off it hugs the glyph exactly, with Framed on it becomes a fixed 40px square with the glyph centred.*
+1. **Frame** (`root`, container) — *The component's own box. With Framed off it hugs the glyph exactly, with Framed on it becomes a fixed square with the glyph centred, 40px or 24px at xsmall.*
    Vertical auto-layout, zero gap, no padding on any variant. No fill, no stroke, no radius, no effects — framing adds room and nothing visible. Sizing is `hug` when `framed` is false and `fixed` at `control/target-min` when true; alignment goes from start to center at the same time.
 
 2. **Glyph** (`glyph`, instance) — *The swapped icon instance. Carries the artwork and takes its colour from the parent that embeds it.*
@@ -60,6 +63,7 @@ Figma names: `Name#2167:166`, `Size`, `Framed`.
 | medium | true | `control/icon-md` | fixed | center | `control/target-min` | 40 | 20 |
 | large | false | `control/icon-lg` | hug | start | — | 28 | 28 |
 | large | true | `control/icon-lg` | fixed | center | `control/target-min` | 40 | 28 |
+| custom | false | — | fixed, set per instance | start | — | 16 | 16 |
 
 Nothing else changes across the eight variants. Since 2026-11-06 Figma draws the small, medium and large unframed variants fixed, with unbound glyphs; code hugs and binds the token, as in this table.
 
@@ -122,7 +126,7 @@ Palette and typography do not reach this component — its appearance varies onl
 ## Accessibility
 
 - Icon carries no text. Anything it communicates has to be repeated in a visible label or an accessible name in code.
-- Framed pads the glyph to control/target-min, the minimum tappable size. A bare 16px or 20px icon is not a target on its own.
+- Framed pads the glyph to 40px (control/target-min), the minimum tappable size. A bare 16px or 20px icon is not a target on its own. At xsmall the framed box is 24px (control/xs), which is below the minimum.
 - The glyph inherits its parent's foreground colour, so contrast is a property of the surface it lands on rather than of this component.
 - There are no interaction states here. Focus and disabled treatments come from the embedding component.
 
@@ -130,8 +134,8 @@ Palette and typography do not reach this component — its appearance varies onl
 
 | Property | Type | Description |
 |---|---|---|
-| Size | Fixed per Size | 16px at small, 20px at medium, 28px at large, always square. |
-| Framed box | Fixed | 40px square when Framed is true, bound to control/target-min, at every Size. The glyph keeps its own size and is centred inside. |
+| Size | Token per Size | control/icon-xs, -sm, -md and -lg (12, 16, 20 and 28px), always square. The icon keeps its aspect ratio, so binding the width to the token sets the height too. Custom has no token and takes the size you give it. |
+| Framed box | Fixed | 40px square when Framed is true, bound to control/target-min. 24px at xsmall, bound to control/xs. Custom has no framed variant. The glyph keeps its own size and is centred inside. |
 | Padding | None | Zero on every variant. With Framed off the frame hugs the glyph, with Framed on the space comes from centring inside the fixed box rather than from padding. |
 | Fill and radius | None | The framed box has no fill and no corner radius, so Framed adds room and nothing visible. |
 | Colour | Inherited | Not bound on this component. The glyph takes the foreground token of whatever embeds it. |
@@ -155,9 +159,9 @@ No images are stored; every node deep-links into Figma so a shot can be pulled o
 
 4. **Width is never token-bound** *(gaps)* — Only height is variable-bound on both the root frame and the glyph instance; width is left raw on every variant. The component is square in every variant purely by coincidence of the two numbers matching. An implementation should bind one dimension token to both axes rather than reproduce the unbound width.
 
-12. **xsmall not in the metadata** — Size=xsmall is undocumented. Its framed box is 24px (`control/xs`), while the metadata says 40px at every Size.
+12. (Resolved 2026-11-29: xsmall is now in the metadata, with its control/xs framed box.) **xsmall not in the metadata** — Size=xsmall is undocumented. Its framed box is 24px (`control/xs`), while the metadata says 40px at every Size.
 
-13. **Unframed bindings dropped** *(2026-11-06)* — the small, medium and large unframed variants are now fixed-size with unbound glyphs. Code binds each size's `control/icon` token on both axes.
+13. (Resolved 2026-11-29: unframed small, medium and large now bind their width to the icon token and lock the aspect ratio, so the height follows.) **Unframed bindings dropped** *(2026-11-06)* — the small, medium and large unframed variants are now fixed-size with unbound glyphs. Code binds each size's `control/icon` token on both axes.
 
 ### Notes
 

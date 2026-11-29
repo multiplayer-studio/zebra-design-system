@@ -51,29 +51,6 @@ describe("zeta-global-header", () => {
     subject = await createComponent();
   });
 
-  describe("Anchored and Show Profile", () => {
-    it("rounds the bar only when it floats", async () => {
-      const bar = subject.shadowRoot!.querySelector("#header-main") as HTMLElement;
-      await expect(getComputedStyle(bar).borderTopLeftRadius).to.equal("0px");
-      await expect(getComputedStyle(bar).boxShadow).to.equal("none");
-      subject.anchored = false;
-      await elementUpdated(subject);
-      await expect(getComputedStyle(bar).borderTopLeftRadius).to.not.equal("0px");
-      await expect(getComputedStyle(bar).boxShadow).to.not.equal("none");
-      subject.rounded = false;
-      await elementUpdated(subject);
-      await expect(getComputedStyle(bar).borderTopLeftRadius).to.equal("0px");
-    });
-
-    it("hides the account control when showProfile is false", async () => {
-      await expect(subject.shadowRoot!.querySelector("#user-info-button")).to.exist;
-      subject.showProfile = false;
-      await elementUpdated(subject);
-      await expect(subject.shadowRoot!.querySelector("#user-info-button")).to.not.exist;
-      await expect(subject.shadowRoot!.querySelector("#app-switcher")).to.exist;
-    });
-  });
-
   describe("Accessibility", () => {
     it("names the menu button, app switcher and navigation region", async () => {
       subject.menuLabel = "Open menu";
@@ -98,6 +75,14 @@ describe("zeta-global-header", () => {
   });
 
   describe("Content", () => {
+    it("hides the account control when showProfile is false", async () => {
+      expect(subject.shadowRoot!.querySelector("#user-info-button")).to.exist;
+      subject.showProfile = false;
+      await elementUpdated(subject);
+      expect(subject.shadowRoot!.querySelector("#user-info-button")).to.not.exist;
+      expect(subject.shadowRoot!.querySelector("#app-switcher")).to.exist;
+    });
+
     it("takes a full avatar in the account slot and sizes it to xxs", async () => {
       const header: ZetaGlobalHeader = await fixture(html`<zeta-global-header>
         <zeta-avatar slot="user-avatar" swatch-color="burgundy"><zeta-icon>verified</zeta-icon></zeta-avatar>
@@ -198,6 +183,19 @@ describe("zeta-global-header", () => {
   });
 
   describe("Styling", () => {
+    it("rounds the bar only when it floats", async () => {
+      const bar = subject.shadowRoot!.querySelector("#header-main") as HTMLElement;
+      await expect(getComputedStyle(bar).borderTopLeftRadius).to.equal("0px");
+      await expect(getComputedStyle(bar).boxShadow).to.equal("none");
+      subject.anchored = false;
+      await elementUpdated(subject);
+      await expect(getComputedStyle(bar).borderTopLeftRadius).to.not.equal("0px");
+      await expect(getComputedStyle(bar).boxShadow).to.not.equal("none");
+      subject.rounded = false;
+      await elementUpdated(subject);
+      await expect(getComputedStyle(bar).borderTopLeftRadius).to.equal("0px");
+    });
+
     it("stays dark on a light page unless overridden on the header", async () => {
       const page = await fixture<HTMLDivElement>(html`<div data-theme="light"><zeta-global-header></zeta-global-header></div>`);
       const header = page.firstElementChild as ZetaGlobalHeader;

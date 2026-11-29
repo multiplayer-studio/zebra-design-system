@@ -67,7 +67,7 @@
 
 | Property | Sizing | Guidance |
 |---|---|---|
-| Size | Hug | Hugs the trail. A collapsed trail stands at control/sm, because of the overflow control, so it is taller than a full one. |
+| Size | Hug | Hugs the trail. Every crumb stands at control/sm, so a full trail and a collapsed one are the same height. |
 | Direction | Row, wrapping | Crumbs and separators in a row, space/md apart. Wrapped lines sit space/2xs apart. |
 | Crumb | Tokenised | body/medium, with space/sm between icon and label. foreground/secondary, foreground/link on hover, foreground/primary when current. |
 | Icon | Set to small | foreground/primary in every state. foreground/link on an accent current page. |

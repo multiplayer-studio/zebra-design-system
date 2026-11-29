@@ -26,11 +26,12 @@ export default css`
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--space-none);
+    gap: var(--space-3xs);
     min-width: var(--control-lg);
-    min-height: var(--control-lg);
+    /* Height hugs: space/lg above and below a row at least control/icon-md tall (spec, updated 2026-11-29). */
+    min-height: calc(var(--space-lg) * 2 + var(--control-icon-md));
     max-width: 100%;
-    padding: var(--space-sm) var(--space-2xs);
+    padding: var(--space-lg) var(--space-2xs);
     border-radius: var(--zebra-radius-none);
     cursor: pointer;
     background-color: var(--_bg);
@@ -51,7 +52,7 @@ export default css`
     gap: var(--space-lg);
     /* The glyph starts where the narrow form centres it, so it does not move as the rail widens or narrows. This is
        space/lg on desktop; other breakpoints follow the glyph rather than space/lg. */
-    padding: var(--space-sm) var(--space-lg) var(--space-sm) calc((var(--control-lg) - var(--icon-size)) / 2);
+    padding: var(--space-lg) var(--space-lg) var(--space-lg) calc((var(--control-lg) - var(--icon-size)) / 2);
     width: 100%;
   }
 

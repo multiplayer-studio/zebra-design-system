@@ -53,20 +53,20 @@
 | Part | Kind | Guidance |
 |---|---|---|
 | Label | text property | Plain text set per instance, defaulting to Label. Phrase it as the action itself. |
-| Leading Icon | nested Icon, toggled by Show Leading Icon | An Icon at Size=small, shipped swapped to Star. The swap runs through the Icon's own Name property, so the glyph can be changed per instance, while visibility is the one thing the chip itself surfaces. |
+| Leading Icon | nested Icon, toggled by Show Leading Icon | An Icon at Size=xsmall, shipped swapped to Star. The swap runs through the Icon's own Name property, so the glyph can be changed per instance, while visibility is the one thing the chip itself surfaces. |
 | Remove control | nested Icon, toggled by Discardable | A Close icon after the label, shown when Discardable is on. It takes the label colour. |
 
 ## Layout & theming
 
 | Property | Sizing | Guidance |
 |---|---|---|
-| Size | Hug width, fixed height | 30 tall at rest and 28 at focus and disabled. The width hugs the label and icons. |
-| Padding and gap | Fixed | space/xs on all sides and no gap. The label sits in its own frame padded space/xxs left and right, which spaces it from the icon and the remove control. |
+| Size | Hug | Hugs its content. Figma only: focus measures 2px shorter, because its outline sits outside the chip, and disabled does too, because it has no border. In code the height is the same in every state, and the focus outline is drawn around the chip without changing it. |
+| Padding and gap | Fixed | space/xs top and bottom, space/sm left and right, with a space/3xs gap. The label sits in its own frame padded space/2xs left and right, which spaces it from the icon and the remove control. |
 | Radius | Per Rounded | radius/pill when true and radius/none when false. |
 | Fill | Per state | interactive/neutral/background at default, hover, focused, selected and disabled, with pressed reused for dragged. |
 | Border | Per state | 1px inside at rest, interactive/neutral/border/default on neutral and border/success, warning, info or error per Color. Focus swaps to 2px focus/outline drawn outside. Disabled carries none. |
 | Label | Theming | indicator/medium, IBM Plex Sans Medium 12 over a 14px line. interactive/neutral/foreground/default on neutral, feedback/success, warning, info or error foreground per Color, and the disabled token when disabled. |
-| Leading icon | Fixed | Icon at Size=small, 16 square. |
+| Leading icon | Fixed | Icon at Size=xsmall, bound to control/icon-xs. The remove control stays at Size=small. |
 | Colour overrides | Per Color, or per instance in code | Color sets the border and the label. In code, foreground, background and border each accept a colour token on top, so one kind of item can hold one colour across a view. |
 
 ## Accessibility

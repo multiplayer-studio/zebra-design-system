@@ -12,6 +12,7 @@
       "metadataFrameId": "4750:360",
       "url": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2841-3535",
       "extractedAt": "2026-10-20",
+      "revision": "Updated 2026-11-29 from Figma: the item hugs its height (was fixed 72) and its top and bottom padding is space/md.",
       "variantCount": 3,
       "defaultVariant": "Active=false, Disabled=false",
       "extractionNote": "Specced on its own, not as a subcomponent of Navigation Bar: it is public (no underscore, own key), it has its own full Navigation Item Metadata frame, and the Navigation Bar Metadata points to that frame rather than describing the item itself. It sits in the page's Subcomponents/Navigation Bar frame and is used as Navigation Bar's preferred slot content (specs/navigation-bar). All 3 variants read to depth 12; the nested icon's vector region paints read separately because the vector's node-level fills are mixed."
@@ -60,9 +61,9 @@
 
   "anatomy": [
     { "id": "root", "kind": "container", "number": 1,
-      "role": "Item — The outer vertical frame. Hugs its label horizontally and holds a fixed height, so every item in a bar lines up regardless of label length.",
-      "layout": { "direction": "vertical", "gap": "space/sm", "padding": { "top": "space/sm", "bottom": "space/sm", "left": "space/lg", "right": "space/lg" }, "align": "center" },
-      "sizing": { "h": "hug", "v": "fixed" },
+      "role": "Item — The outer vertical frame. Hugs its content in both directions. Items in a bar line up because each holds the same icon and a one-line label.",
+      "layout": { "direction": "vertical", "gap": "space/sm", "padding": { "top": "space/md", "bottom": "space/md", "left": "space/lg", "right": "space/lg" }, "align": "center" },
+      "sizing": { "h": "hug", "v": "hug" },
       "paint": { "fill": "interactive/ghost/background/default (paint opacity zero, so nothing renders)" },
       "measured": { "widthPx": 67, "heightPx": 72 } },
     { "id": "iconBox", "kind": "container", "number": 2,
@@ -109,7 +110,7 @@
       "foreground/primary", "interactive/subtle/foreground/default", "interactive/subtle/foreground/disabled",
       "interactive/ghost/foreground/default", "foreground/disabled"
     ],
-    "dimension": ["space/sm", "space/lg"],
+    "dimension": ["space/sm", "space/md", "space/lg"],
     "typography": ["Body/body small"],
     "effect": [],
     "glyphs": ["star"],
@@ -164,8 +165,8 @@
 
   "layoutTheming": [
     { "property": "Width", "type": "Hug", "description": "Hugs the label, so an item is as wide as its text plus 16px (space/lg) of padding each side. Items in a row are not equal width unless their labels are." },
-    { "property": "Height", "type": "Fixed", "description": "72px at every variant. This is what sets the Navigation Bar's height, because the bar hugs its content." },
-    { "property": "Padding", "type": "Fixed", "description": "8px (space/sm) top and bottom, 16px (space/lg) left and right." },
+    { "property": "Height", "type": "Hug", "description": "Hugs the icon, the gap, the label and space/md of padding top and bottom. This is what sets the Navigation Bar's height, because the bar hugs its content." },
+    { "property": "Padding", "type": "Fixed", "description": "space/md top and bottom, space/lg left and right." },
     { "property": "Gap", "type": "Fixed", "description": "8px (space/sm) between the icon box and the label." },
     { "property": "Icon", "type": "Fixed", "description": "A 20px Icon at Size=medium with Framed off, sitting in a 20px box that does not clip its content." },
     { "property": "Badge", "type": "Absolute", "description": "An 8px Notification Indicator at Size=small, placed at 16,-4 against the 20px icon box so it overhangs the top-right corner. It is outside the layout flow." },
@@ -188,7 +189,7 @@
   "issues": [
     { "severity": "warn", "source": "metadata vs structure", "detail": "Metadata says icon and label take the same token in every state. As drawn they don't: active icon is interactive/ghost/foreground/default (label interactive/subtle/foreground/default); disabled icon is foreground/disabled (label interactive/subtle/foreground/disabled). Build the glyph on currentColor so it follows the label, as the metadata intends, and fix the vector bindings in Figma." },
     { "severity": "warn", "source": "spec vs token export", "detail": "The label uses a remote text style, Body/body small, bound to four remote variables (type/body/small/font-size, font-family, font-weight, line-height) from a collection named Semantics in another library. None are in tokens/. The local equivalent is body/small. Use that, and rebind the label in Figma." },
-    { "severity": "warn", "source": "structure (gaps)", "detail": "The fixed item height (measured 72Px; metadata says 72px) is raw, not bound to a size token. The icon box carries a raw gap of 10 that does nothing (its only flowing child is the icon)." },
+    { "severity": "warn", "source": "structure (gaps)", "detail": "Resolved 2026-11-29: the item now hugs its height; nothing fixes it at 72. Was: The fixed item height (measured 72Px; metadata says 72px) is raw, not bound to a size token. The icon box carries a raw gap of 10 that does nothing (its only flowing child is the icon)." },
     { "severity": "note", "source": "metadata vs structure", "detail": "Metadata says the item has no fill of its own. It has one bound to interactive/ghost/background/default at paint opacity zero, so nothing renders. Harmless, but it is a hook if hover or pressed are added later." },
     { "severity": "note", "source": "structure", "detail": "Active and Disabled are two variant axes, but active=true, disabled=true doesn't exist (\"Offered on inactive items\"). In code, disabled applies only to inactive items, or model one state enum: default | active | disabled." },
     { "severity": "note", "source": "coverage", "detail": "No hover, pressed or focus states are modelled (the metadata says so for hover and pressed; focus isn't mentioned). Keyboard focus treatment has to be decided in code." },

@@ -33,7 +33,13 @@ export default css`
     padding: var(--space-card) var(--space-md);
     overflow: hidden;
     container-type: inline-size;
-    --_wide-width: min(var(--navigation-rail-width, 200px), var(--navigation-rail-max-width, calc(infinity * 1px)));
+    /* Spec (updated 2026-11-29): unset, the wide rail hugs its widest item between a 208px floor and a 320px cap.
+       This rail is a size container (its content reads 100cqi), so its width cannot follow its content in CSS: it
+       stands at the floor, and rail-width sets anything wider. rail-max-width caps it. */
+    --_wide-width: min(
+      var(--navigation-rail-width, min(208px, var(--navigation-rail-max-width, 320px))),
+      var(--navigation-rail-max-width, calc(infinity * 1px))
+    );
   }
 
   :host([expanded]) .rail {

@@ -54,8 +54,11 @@ export class ZetaIcon extends Contourable(LitElement) {
    */
   @property({ type: String }) name: ZetaIconName;
 
-  /** Size of the glyph: xsmall (12px), small (16px), medium (20px) or large (28px). Unset, the icon keeps `--icon-size` or 24px. */
-  @property({ type: String, reflect: true }) size?: "xsmall" | "small" | "medium" | "large";
+  /**
+   * Size of the glyph: xsmall (12px), small (16px), medium (20px) or large (28px). `custom` has no token: the icon
+   * takes `--icon-size`. Unset, the icon keeps `--icon-size` or 24px.
+   */
+  @property({ type: String, reflect: true }) size?: "xsmall" | "small" | "medium" | "large" | "custom";
 
   /** Pads the glyph to a fixed box, 40px (24px at xsmall), so it meets the minimum touch target on its own. Adds space, nothing visible. */
   @property({ type: Boolean, reflect: true }) framed: boolean = false;

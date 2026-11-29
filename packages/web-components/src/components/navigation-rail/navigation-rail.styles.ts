@@ -28,8 +28,14 @@ export const railStyles = css`
        and --zds-navigation-rail-sub-menu-max-width on the host; unset, there
        is no cap. A cap below a minimum lowers the minimum, so the cap always
        applies. */
-    /* rail-width sets --zds-navigation-rail-width (Figma's 200px by default). */
-    --zds-navigation-rail-wide-width: min(var(--zds-navigation-rail-width, 200px), var(--zds-navigation-rail-max-width, calc(infinity * 1px)));
+    /* Wide rail (spec, updated 2026-11-29): with no rail-width it hugs its
+       widest item, never narrower than the floor and never wider than the
+       cap. Both are literals; no width token exists yet. rail-max-width
+       replaces the cap. A set rail-width is used as given, and only an
+       explicit rail-max-width caps it. */
+    --zds-navigation-rail-cap: var(--zds-navigation-rail-max-width, 320px);
+    --zds-navigation-rail-floor: min(208px, var(--zds-navigation-rail-cap));
+    --zds-navigation-rail-wide-width: min(var(--zds-navigation-rail-width, var(--zds-navigation-rail-floor)), var(--zds-navigation-rail-max-width, calc(infinity * 1px)));
     --zds-navigation-rail-panel-max-width: var(--zds-navigation-rail-sub-menu-max-width, calc(infinity * 1px));
     --zds-navigation-rail-panel-min-width: min(240px, var(--zds-navigation-rail-panel-max-width));
     /* Lets the panel animate to and from its content width (width: max-content). */
@@ -91,8 +97,19 @@ export const railStyles = css`
     overflow: clip;
     overflow-clip-margin: content-box;
   }
+  /* Hug: the content's own width, between the floor and the cap. The width
+     follows the items, so it changes when they do and never on hover or
+     selection. interpolate-size (on the host) lets it animate. */
   :host([expanded]) .rail {
+    width: max-content;
+    min-width: var(--zds-navigation-rail-floor);
+    max-width: var(--zds-navigation-rail-cap);
+  }
+  /* rail-width set to a length: that width, capped only by rail-max-width. */
+  :host([rail-width][expanded]) .rail {
     width: var(--zds-navigation-rail-wide-width);
+    min-width: 0;
+    max-width: none;
   }
   /* rail-width="fill": wide, the rail takes its container's width (the sub
      menu panel, when open, shares it), and wide content follows the rail. */
@@ -103,6 +120,7 @@ export const railStyles = css`
     flex: 1 1 auto;
     width: auto;
     min-width: 0;
+    max-width: var(--zds-navigation-rail-max-width, none);
   }
   :host([rail-width="fill"]) .root[data-wide] :is(.header, .menu, .footer) {
     min-width: 0;

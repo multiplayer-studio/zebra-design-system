@@ -4,6 +4,8 @@ A horizontal bar of page controls, first/previous/next/last jump buttons, a row 
 
 Source: [Pagination page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=3853-1209) · extracted 2026-10-20
 
+**Updated 2026-11-29 from Figma:** Layout & Theming rewritten to name the bound tokens; no change to the component's structure.
+
 ## API
 
 | Prop | Type | Values | Default | Controls |
@@ -17,9 +19,9 @@ Source: [Pagination page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Ze
 
 **showMore** — true: "Shows the overflow control, the "..." button, together with the trailing page number indicator that follows it, as one paired group. The default." · false: "Hides the overflow control and its paired trailing indicator together. Use when the full page range fits without collapsing pages behind an ellipsis."
 
-**outline** — false: "Every control and indicator renders filled, with no border. The default." · true: "Every control and indicator gains a 1px border. Applies to the whole bar at once, there is no per-button override."
+**outline** — false: "Every control and indicator renders filled, with no border. The default." · true: "Every control and indicator gains a stroke/thin border. Applies to the whole bar at once, there is no per-button override."
 
-**rounded** — false: "Sharp corners on every control and indicator. The default." · true: "4px corners on every control and indicator. Applies to the whole bar at once, there is no per-button override."
+**rounded** — false: "Sharp corners on every control and indicator. The default." · true: "radius/sm corners on every control and indicator. Applies to the whole bar at once, there is no per-button override."
 
 Values anywhere in this document are token names. The only literals are inside verbatim metadata quotes and inside issues; measurements are suffixed Px.
 
@@ -107,17 +109,17 @@ No States or Behavior sections in the metadata. Which numbers show around the cu
 
 | Property | Type | Description |
 |---|---|---|
-| Control size | 36×36 each | "Every control and indicator is the same fixed square, regardless of Outline or Rounded." |
-| Gap | 8px, not token bound | "itemSpacing between every top-level item in the bar, controls, the slot, and indicators alike." |
-| Corner radius | Manual, per Outline×Rounded variant | "sharp = 0, rounded = 4, set directly on each variant’s controls and indicators, not bound to a radius variable." |
-| Border | Manual, per Outline×Rounded variant | "Outline=true adds a 1px stroke to every control and indicator, Outline=false removes it entirely. Also not token bound." |
-| Container | Hugs content, 388px at the 3-indicator default | "Width is not fixed, it grows or shrinks with however many page number indicators the active slot holds." |
+| Control size | control/sm square | "Every control and indicator is the same fixed square, regardless of Outline or Rounded. Height is bound to control/sm and the aspect ratio is locked, so the width follows. Height is bound to control/sm and the aspect ratio is locked, so the width follows." |
+| Gap | space/sm | "itemSpacing between every top-level item in the bar, controls, the slot, and indicators alike." |
+| Corner radius | Per Rounded | "radius/none when sharp, radius/sm when rounded, on every control and indicator." |
+| Border | Per Outline | "Outline=true sets the stroke to stroke/thin on every control and indicator. Outline=false sets it to stroke/base, which is zero." |
+| Container | Hugs content | "Width is not fixed, it grows or shrinks with however many page number indicators the active slot holds." |
 
 ## Issues
 
 **Warn**
 - **Missing trailing indicator.** `outline=true, rounded=false` shows only the overflow under Show More; the other three variants also show the last page's number.
-- **Metadata says "not token bound" — they are.** Gap `space/sm`, radius `radius/none` / `radius/sm`, border `stroke/base` / `stroke/thin`, size `control/sm`.
+- (Resolved 2026-11-29: Layout & Theming now names the tokens: gap space/sm, radius/none or radius/sm, stroke/thin or stroke/base, and a control/sm square.) **Metadata says "not token bound" — they are.** Gap `space/sm`, radius `radius/none` / `radius/sm`, border `stroke/base` / `stroke/thin`, size `control/sm`.
 - **Odd disabled border.** Outline indicators use `interactive/primary/border/disabled`; everything else `interactive/neutral/border/disabled`.
 - **Odd pressed border.** The round outline indicator uses `border/default`; the others `interactive/neutral/border/pressed`.
 - **Paging behaviour isn't modelled.** The window of numbers, when the overflow shows, and jumps at the ends are for code to decide.

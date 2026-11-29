@@ -2,8 +2,8 @@ import { css } from "lit";
 
 /**
  * Colour, radius and the dimensions Figma binds (control/icon-lg, space/2xs)
- * are semantic tokens. The root sizes have no token, a gap the spec records,
- * so they stay as the literal px it measured.
+ * are semantic tokens. Every size is token bound (spec, updated 2026-11-29):
+ * small control/icon-xxs, medium control/icon-sm, large control/icon-md tall.
  *
  * Spec: specs/notification-indicator/notification-indicator.spec.json
  */
@@ -43,14 +43,14 @@ export default css`
 
   /* ---- size --------------------------------------------------------------- */
   :host([size="small"]) .root {
-    width: 8px;
-    height: 8px;
+    width: var(--control-icon-xxs);
+    height: var(--control-icon-xxs);
     border-radius: var(--radius-pill);
   }
 
   :host([size="medium"]) .root {
-    width: 16px;
-    height: 16px;
+    width: var(--control-icon-sm);
+    height: var(--control-icon-sm);
     border-radius: var(--radius-pill);
   }
   :host([size="medium"]) .label {
@@ -59,7 +59,7 @@ export default css`
 
   :host([size="large"]) .root {
     min-width: var(--control-icon-lg);
-    height: 20px; /* no token — spec gap */
+    height: var(--control-icon-md);
     padding: 0 var(--space-2xs);
     border-radius: var(--radius-pill);
   }

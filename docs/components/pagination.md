@@ -37,11 +37,11 @@
 
 | Property | Sizing | Guidance |
 |---|---|---|
-| Control size | 36×36 each | Every control and indicator is the same fixed square, regardless of Outline or Rounded. |
-| Gap | 8px, not token bound | itemSpacing between every top-level item in the bar, controls, the slot, and indicators alike. |
-| Corner radius | Manual, per Outline×Rounded variant | sharp = 0, rounded = 4, set directly on each variant’s controls and indicators, not bound to a radius variable. |
-| Border | Manual, per Outline×Rounded variant | Outline=true adds a 1px stroke to every control and indicator, Outline=false removes it entirely. Also not token bound. |
-| Container | Hugs content, 388px at the 3-indicator default | Width is not fixed, it grows or shrinks with however many page number indicators the active slot holds. |
+| Control size | control/sm square | Every control and indicator is the same fixed square, regardless of Outline or Rounded. Height is bound to control/sm and the aspect ratio is locked, so the width follows. |
+| Gap | space/sm | itemSpacing between every top-level item in the bar, controls, the slot, and indicators alike. |
+| Corner radius | Per Rounded | radius/none when sharp, radius/sm when rounded, on every control and indicator. |
+| Border | Per Outline | Outline=true sets the stroke to stroke/thin on every control and indicator. Outline=false sets it to stroke/base, which is zero. |
+| Container | Hugs content | Width is not fixed, it grows or shrinks with however many page number indicators the active slot holds. |
 
 ## Accessibility
 

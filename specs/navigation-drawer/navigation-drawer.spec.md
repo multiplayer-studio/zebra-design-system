@@ -4,6 +4,8 @@ The app's destinations in a tall panel at the edge of the screen, opened from a 
 
 Source: https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=8255-1584 (page "Navigation Drawer") · extracted 2026-11-11
 
+**Updated 2026-11-29 from Figma:** wording only: the rail's targets are now described as compact, not square.
+
 Values are token names; they resolve in [tokens/](../../tokens/). Literals are measurements (suffixed Px) and the exceptions in Issues.
 
 ## API
@@ -98,7 +100,7 @@ None on the page. Dependencies: Navigation Header and Collapsible Menu Item ([na
 - Use modal on small screens or when navigation is occasional. Use standard beside the content on wide layouts.
 
 **Don't**
-- Don't use Navigation Rail Item in the drawer. The drawer has no collapsed form, so the rail's square targets don't line up.
+- Don't use Navigation Rail Item in the drawer. The drawer has no collapsed form, so the rail's compact targets don't line up.
 - Don't pin the footer or give the menu its own scroll. Only the header stays put.
 
 ## Accessibility

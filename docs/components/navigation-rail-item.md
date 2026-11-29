@@ -1,6 +1,6 @@
 # Navigation Rail Item
 
-> A single destination in a Navigation Rail, shown as a glyph in a square target or, in the wide form, a glyph and label on one row. It is the content the rail's Menu and Footer slots are built around, and the rail sets nothing on it beyond visibility, so every property here is yours per instance. Selection recolours the glyph and label rather than laying a scrim behind them, which is what keeps it distinct from hover and press.
+> A single destination in a Navigation Rail, shown as a glyph in a compact target or, in the wide form, a glyph and label on one row. It is the content the rail's Menu and Footer slots are built around, and the rail sets nothing on it beyond visibility, so every property here is yours per instance. Selection recolours the glyph and label rather than laying a scrim behind them, which is what keeps it distinct from hover and press.
 
 **Implementations:** `@zebra-design-system/react-baseui` · `@zebra-design-system/web-components` · `@zebra-design-system/zeta-web` (`<zeta-navigation-rail-item>`)
 
@@ -57,10 +57,10 @@
 
 | Property | Sizing | Guidance |
 |---|---|---|
-| Width | Hug in the narrow form, fixed in the wide one | 48px collapsed, growing only if a caption is wider. 176px expanded, fixed regardless of label length. |
-| Height | Hug with a floor | 48px in both forms, held up by a control/lg minimum on both axes so the target never drops below it. |
-| Padding | Fixed per form | 8px (space/sm) top and bottom in both. 4px (space/xxs) left and right collapsed, 16px (space/lg) expanded. |
-| Gap | Fixed per form | None collapsed, where the caption sits directly under the glyph. 16px (space/lg) expanded, between glyph and label. |
+| Width | Hug in the narrow form, fixed in the wide one | 48px collapsed, growing only if a caption is wider. 176px expanded in Figma. In code the item fills the rail, and the rail hugs its widest item or takes a defined width. |
+| Height | Hug | Hugs its content in both forms: space/lg above and below a row at least control/icon-md tall, 52px as drawn. The control/lg minimum is on width only. |
+| Padding | Fixed per form | space/lg top and bottom in both. space/2xs left and right collapsed, space/lg expanded. |
+| Gap | Fixed per form | space/3xs collapsed, between the glyph and the caption. space/lg expanded, between glyph and label. |
 | Radius | Fixed | radius/sm on every variant. |
 | Icon | Fixed | A 16px Icon at Size=small with Framed off, in a 16px box that does not clip its content. |
 | Badge | Absolute | An 8px Notification Indicator at Size=small, placed at 12,-4 against the 16px glyph box so it overhangs the top-right corner, outside the layout flow. |

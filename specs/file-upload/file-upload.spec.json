@@ -10,6 +10,7 @@
       "pageNodeId": "8286:923",
       "metadataFrameId": "8426:530",
       "extractedAt": "2026-11-17",
+      "revision": "Updated 2026-11-29 from Figma: File Upload Item hugs its height in every variant; the 480 width is Figma only.",
       "extractionNote": "Three sets on the page: File Upload (8 variants), File Upload Item (16) and File Indicator (3), plus the File Upload Metadata and File Upload Item Metadata frames. File Indicator has no metadata frame of its own; File Upload Item's metadata describes it."
     }
   },
@@ -729,8 +730,8 @@
       "layoutTheming": [
         {
           "Property": "Size",
-          "Type": "Fills width, fixed height",
-          "Description": "The row takes the list's width and the name truncates. A ring row stands 74 tall at every status, while a bar row grows to 98, and to 112 on error."
+          "Type": "Fills width, hugs height",
+          "Description": "The row takes the list's width and the name truncates. Height hugs the content. As drawn, a ring row stands 74 tall at every status, while a bar row grows to 98, and to 112 on error."
         },
         {
           "Property": "Padding",
@@ -1031,7 +1032,7 @@
     {
       "Property": "Width",
       "Type": "Fills container",
-      "Description": "The zone and the rows take the container's width. The zone centres its content."
+      "Description": "The zone and the rows take the container's width. Figma only: the fixed 480 width. A component in Figma can't default to fill, so it is drawn at a set width. The zone centres its content."
     },
     {
       "Property": "Padding",
@@ -1194,7 +1195,7 @@
     {
       "severity": "note",
       "source": "sizing",
-      "detail": "Both components are 480Px wide in Figma. The metadata says they fill their container."
+      "detail": "Updated 2026-11-29: the metadata now marks the 480 width as Figma only. Was: Both components are 480Px wide in Figma. The metadata says they fill their container."
     }
   ]
 }

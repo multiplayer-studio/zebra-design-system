@@ -30,8 +30,8 @@ export const rowStyles = css`
     width: 100%; /* fills its slot (Figma draws it fixed at 184px) */
     /* Figma's min width is a raw 48px; control/lg is the same intent. */
     min-width: var(--control-lg);
-    min-height: var(--control-lg);
-    padding: var(--space-2xs) var(--space-md);
+    /* Height hugs, with no minimum (spec, updated 2026-11-29). */
+    padding: var(--space-md);
     /* Shape=rounded (the default); sharp is below. */
     border-radius: var(--radius-sm);
 
@@ -60,6 +60,7 @@ export const rowStyles = css`
     align-items: center;
     gap: var(--space-md);
     min-width: 0;
+    padding-block: var(--space-3xs);
   }
   .icon {
     flex: none;

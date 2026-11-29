@@ -15,7 +15,7 @@
       "defaultVariant": "Shape=rounded",
       "extractionNote": "Six sets on the page, all extracted in full: Slider (2 variants), _Active Track (4), _Thumb (8), Step Indicators (1, with a SLOT property), _Dot Indicator (1), and Slider Input Field (1, a separate public composition). Slider itself exposes only Shape; State, Stepped and Range live on the nested _Active Track instance, so the State/Range/Steps axes were read from _Active Track and _Thumb. Nested-instance geometry (thumb shape per Slider variant, step-indicator span) was read in a second pass.",
       "tokenSource": "tokens/",
-      "revision": "Re-extracted 2026-10-14 (second pass). Changes since the first: _Active Track's 'Show Steps' is renamed 'Stepped' (same property id); the metadata was revised (summary, Stepped intent, States table, Behavior, Anatomy, Accessibility, Layout & Theming). The structure is otherwise unchanged; Slider still exposes only Shape. Then updated 2026-10-14 with designer clarifications on hover (per thumb) and on pressed/focus (shared selected look); see designerClarifications. The designer clarifications were then written into the Figma metadata frame (2026-10-14); the verbatim sections here quote the updated text."
+      "revision": "Updated 2026-11-29 from Figma: the slider fills the width it is given (400 is the drawn width); Slider Input Field is a block whose slider fills the space beside the value input. Re-extracted 2026-10-14 (second pass). Changes since the first: _Active Track's 'Show Steps' is renamed 'Stepped' (same property id); the metadata was revised (summary, Stepped intent, States table, Behavior, Anatomy, Accessibility, Layout & Theming). The structure is otherwise unchanged; Slider still exposes only Shape. Then updated 2026-10-14 with designer clarifications on hover (per thumb) and on pressed/focus (shared selected look); see designerClarifications. The designer clarifications were then written into the Figma metadata frame (2026-10-14); the verbatim sections here quote the updated text."
     }
   },
   "summary": "A control for choosing a value along a range by dragging a thumb. State, Stepped and Range are the slider's own properties, and the track, the step indicators and the thumb all take their appearance from them rather than being set individually. Stepped marks the valid stops, and Range adds a second thumb so a span can be chosen instead of a single value.",
@@ -121,7 +121,7 @@
       "role": "Two layers. The base runs the full width, and the active fill runs from the minimum to the value.",
       "_roleNote": "The Anatomy's 'Track' entry covers both root (the base) and activeFill.",
       "sizing": {
-        "h": "fixed",
+        "h": "fill (drawn fixed at 400Px in Figma)",
         "v": "fixed"
       },
       "measuredSizePx": {
@@ -595,8 +595,13 @@
   "layoutTheming": [
     {
       "Property": "Size",
-      "Type": "Fixed",
-      "Description": "400 wide and 4 tall. The width is the track, and the thumb overhangs it above and below."
+      "Type": "Block",
+      "Description": "Fills the width it is given, drawn at 400, and 4 tall. The width is the track, and the thumb overhangs it above and below."
+    },
+    {
+      "Property": "Slider Input Field",
+      "Type": "Block",
+      "Description": "A block, like Input: it fills the width it is given. The value input keeps its width and the slider fills the rest. Figma only: the fixed width on the component. A component in Figma can't default to fill, so it is drawn at a set width."
     },
     {
       "Property": "Radius",

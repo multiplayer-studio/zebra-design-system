@@ -11,6 +11,7 @@
       "metadataFrameId": "4750:164",
       "url": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2835-796",
       "extractedAt": "2026-10-20",
+      "revision": "Updated 2026-11-29 from Figma: the bar and Navigation Item hug their height; the Action Slot and its Divider Section now fill the bar's height instead of a fixed 72.",
       "variantCount": { "Navigation Bar": 4, "Spacer": 1, "Navigation Item": 3, "Notification Indicator (page copy)": 3 },
       "defaultVariant": "Shrink Items=true, Spacer=false, Show Divider=false",
       "extractionNote": "The page holds four public components and two metadata frames. Navigation Bar (this spec) and Spacer (below, under subcomponents) have no separate metadata of their own beyond the Navigation Bar Metadata frame; Navigation Item has its own Navigation Item Metadata frame and is specced separately at specs/navigation-item/. The Notification Indicator set on this page (2837:1489) is a drifted duplicate of the Badges-page set specced at specs/notification-indicator/ and is not re-specced; see dependencies and issues. All four Navigation Bar variants read to depth 12; nested Navigation Item, Button and Divider instances read through their own sets."
@@ -212,7 +213,7 @@
 
   "layoutTheming": [
     { "property": "Width", "type": "Fill", "description": "Fills its parent's width at every variant. It is not built to be given a fixed width." },
-    { "property": "Height", "type": "Hug", "description": "72px, driven entirely by the items inside. Nothing sets a height on the bar, so taller slot content makes a taller bar." },
+    { "property": "Height", "type": "Hug", "description": "Driven entirely by the items inside. Nothing sets a height on the bar, so taller slot content makes a taller bar." },
     { "property": "Padding", "type": "None", "description": "Zero on all four sides. Every inset comes from the items themselves." },
     { "property": "Gap", "type": "None", "description": "Item spacing is zero. Separation comes from each item's own padding and from the alignment mode, never from a gap on the bar." },
     { "property": "Arrangement", "type": "Fixed per variant", "description": "Shrink Items=true lets each slot hug its content and spaces the groups apart. Shrink Items=false makes the slot fill the width and distribute its items evenly inside it." },
@@ -248,15 +249,15 @@
     "same": [
       "Props: Value#2838:0 (text, default \"2\") and Size (small | medium | large, default large). The identical property id suggests the Badges set was made from this one.",
       "Fill interactive/destructive/background/default; border colour border/inverse; count text style indicator/medium (same local style).",
-      "Large: minimum width control/icon-lg; padding left and right space/xxs.",
+      "Large: minimum width control/icon-lg; padding left and right space/2xs.",
       "Medium: radius/pill, no padding (space/none). Measured 16x16Px in both."
     ],
     "different": [
       { "what": "Border width", "thisPage": "stroke/thin at every size (draws a ring)", "existingSpec": "stroke/base (resolves to zero, a theming hook)" },
       { "what": "Count colour", "thisPage": "foreground/inverse", "existingSpec": "foreground/on-strong" },
       { "what": "Large radius", "thisPage": "radius/element-sm", "existingSpec": "radius/pill" },
-      { "what": "Large top/bottom padding", "thisPage": "space/xxs", "existingSpec": "raw, unbound" },
-      { "what": "Small size", "thisPage": "space/xxs padding all round, measured 10x10Px", "existingSpec": "no padding, measured 8x8Px" },
+      { "what": "Large top/bottom padding", "thisPage": "space/2xs", "existingSpec": "raw, unbound" },
+      { "what": "Small size", "thisPage": "space/2xs padding all round, measured 10x10Px", "existingSpec": "no padding, measured 8x8Px" },
       { "what": "Medium", "thisPage": "clips content", "existingSpec": "does not clip" }
     ],
     "usage": "Nothing on the Navigation Bar page uses it: Navigation Item's badge is an instance of the Badges set (3719:6256). Its medium variant still has 15 instances, all named Notification Indicator inside Badge frames, mostly on the Navigation Rail page; its small and large variants have none."

@@ -12,8 +12,8 @@ export default css`
     align-items: center;
     justify-content: center;
     gap: var(--space-sm);
-    height: 72px;
-    padding: var(--space-sm) var(--space-lg);
+    /* Height hugs: icon, gap, label and space/md above and below (spec, updated 2026-11-29). */
+    padding: var(--space-md) var(--space-lg);
     cursor: pointer;
     color: var(--foreground-primary);
     -webkit-tap-highlight-color: transparent;

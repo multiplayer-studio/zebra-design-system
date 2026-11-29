@@ -11,7 +11,7 @@
       "metadataFrameId": "6116:9977",
       "url": "https://www.figma.com/design/IIMfLwyDF9xnwmpKpy8Kj7/switch?node-id=5655-893",
       "extractedAt": "2026-10-13",
-      "revision": "Re-extracted 2026-10-13. Changes since the previous extraction: the thumb is now a rectangle bound to radius/pill (was an ellipse), and the Motion row was rewritten (the width-stretch line was added; the layout-driven/RTL line and the focus-ring line were removed).",
+      "revision": "Updated 2026-11-29 from Figma: width and height hug (no longer fixed); the thumb is control/xs with a locked aspect ratio; a Figma-only Thumb Placeholder sets the hugged width; Layout & Theming rows now name tokens. Re-extracted 2026-10-13. Changes since the previous extraction: the thumb is now a rectangle bound to radius/pill (was an ellipse), and the Motion row was rewritten (the width-stretch line was added; the layout-driven/RTL line and the focus-ring line were removed).",
       "variantCount": 6,
       "defaultVariant": "State=enabled, Switch=off",
       "extractionNote": "All 6 variants (3 State x 2 Switch) were extracted in full. The structure walk does not enter instances, so icon glyph colours were read in a second pass from the vector-network region fills inside each icon slot, across all 6 variants.",
@@ -51,7 +51,7 @@
       ],
       "intent": {
         "off": "The track sits on interactive/selection/background/default and the thumb sits at the left. The icon slot nearest the thumb is covered.",
-        "on": "The track switches to interactive/selection/background/pressed and the thumb slides 32px to the right. The thumb colour itself does not change between on and off."
+        "on": "The track switches to interactive/selection/background/pressed and the thumb slides to the right end. The thumb colour itself does not change between on and off."
       }
     },
     "hasIcons": {
@@ -98,16 +98,13 @@
       "layout": {
         "direction": "horizontal",
         "gap": "space/sm",
-        "padding": "space/xxs",
-        "mainAxisAlign": {
-          "switch=off": "start",
-          "switch=on": "end"
-        },
+        "padding": "space/2xs",
+        "mainAxisAlign": "start (the thumb and its placeholder swap order between off and on)",
         "crossAxisAlign": "center"
       },
       "sizing": {
-        "h": "fixed",
-        "v": "fixed"
+        "h": "hug",
+        "v": "hug"
       },
       "measuredSizePx": {
         "w": 64,
@@ -131,7 +128,7 @@
           }
         }
       },
-      "_note": "Track and icons are absolutely positioned, so the thumb is the only in-flow child: the root's main-axis alignment is what moves it, and the gap has no visible effect."
+      "_note": "Track and icons are absolutely positioned. The thumb and a Figma-only Thumb Placeholder of the same size are the two in-flow children, so the root hugs two thumb widths, the gap and the padding. Swapping their order moves the thumb. Code needs no placeholder; it sets the width to match."
     },
     {
       "id": "track",
@@ -160,7 +157,7 @@
       },
       "layout": {
         "direction": "horizontal",
-        "padding": "space/xxs",
+        "padding": "space/2xs",
         "mainAxisAlign": "space-between",
         "crossAxisAlign": "center"
       },
@@ -218,7 +215,7 @@
       "number": 4,
       "kind": "shape",
       "shape": "rectangle",
-      "role": "A circle that slides 32px between the two ends. Its own colour does not change between on and off, only between enabled and disabled.",
+      "role": "A circle that slides between the two ends. Its own colour does not change between on and off, only between enabled and disabled.",
       "sizing": {
         "h": "fixed",
         "v": "fixed"
@@ -360,12 +357,13 @@
       "foreground/disabled"
     ],
     "dimension": [
-      "space/xxs",
+      "space/2xs",
       "space/sm",
       "radius/pill",
       "stroke/base",
       "stroke/thick",
-      "control/xs"
+      "control/xs",
+      "control/icon-md"
     ],
     "typography": [],
     "effect": [],
@@ -446,28 +444,28 @@
   "layoutTheming": [
     {
       "Property": "Width",
-      "Type": "Fixed",
-      "Description": "64px, held fixed rather than hugging its content."
+      "Type": "Hug",
+      "Description": "Hugs its content: two thumb widths, a space/sm gap and space/2xs padding each side, 64px as drawn."
     },
     {
       "Property": "Height",
-      "Type": "Fixed",
-      "Description": "32px, held fixed."
+      "Type": "Hug",
+      "Description": "Hugs the thumb plus space/2xs padding above and below, 32px as drawn."
     },
     {
       "Property": "Padding",
-      "Type": "Fixed",
-      "Description": "4px on every side of the track."
+      "Type": "Token",
+      "Description": "space/2xs on every side of the track."
     },
     {
       "Property": "Thumb",
-      "Type": "Fixed size, fixed travel",
-      "Description": "24px across. Slides between x=4 at off and x=36 at on, 32px of travel."
+      "Type": "Token size",
+      "Description": "control/xs across, 24px as drawn. It travels one thumb width plus the space/sm gap, 32px as drawn."
     },
     {
       "Property": "Icon size",
-      "Type": "Fixed",
-      "Description": "20px square at each end, inside the same 4px padding as the thumb."
+      "Type": "Token",
+      "Description": "control/icon-md at each end, 20px as drawn, inset space/sm from the sides."
     },
     {
       "Property": "Border",
@@ -528,7 +526,7 @@
     {
       "severity": "warn",
       "source": "gaps",
-      "detail": "Thumb width is raw (24) while its height is bound to control/xs. If control/xs ever differs from 24 in a size mode, the thumb stops being a circle. The new width-stretch motion animates this same unbound width. Bind the width too, or size the thumb from one token."
+      "detail": "Resolved 2026-11-29: the thumb's aspect ratio is locked, so the control/xs height sets the width too. Was: Thumb width is raw (24) while its height is bound to control/xs. If control/xs ever differs from 24 in a size mode, the thumb stops being a circle. The new width-stretch motion animates this same unbound width. Bind the width too, or size the thumb from one token."
     },
     {
       "severity": "warn",
@@ -553,7 +551,7 @@
     {
       "severity": "warn",
       "source": "gaps",
-      "detail": "The root's width and height (64x32) are fixed raw values with no token. The metadata states them as fixed measurements, so the spec records them as measuredSizePx. The thumb travel (32) follows from width, padding and thumb size."
+      "detail": "Resolved 2026-11-29: the root now hugs: two thumb widths (control/xs), a space/sm gap and space/2xs padding. Was: The root's width and height (64x32) are fixed raw values with no token. The metadata states them as fixed measurements, so the spec records them as measuredSizePx. The thumb travel (32) follows from width, padding and thumb size."
     },
     {
       "severity": "warn",
@@ -578,12 +576,12 @@
     {
       "severity": "note",
       "source": "structure",
-      "detail": "The root binds a gap (space/sm), but only the thumb is in flow (track and icons are absolute), so the gap has no visible effect."
+      "detail": "Resolved 2026-11-29: the gap now separates the thumb from its Figma-only placeholder, which sets the hugged width. Was: The root binds a gap (space/sm), but only the thumb is in flow (track and icons are absolute), so the gap has no visible effect."
     },
     {
       "severity": "note",
       "source": "descriptionDrift",
-      "detail": "space/sm, space/xxs and stroke/thick name a stale source scale step in their descriptions (scale/4, scale/2, scale/1); they alias scale/5, scale/3 and scale/2. The stated px values still match."
+      "detail": "space/sm, space/2xs and stroke/thick name a stale source scale step in their descriptions (scale/4, scale/2, scale/1); they alias scale/5, scale/3 and scale/2. The stated px values still match."
     },
     {
       "severity": "note",

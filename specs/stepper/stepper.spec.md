@@ -4,6 +4,8 @@ Shows where a person is in a fixed sequence of steps, marking what is finished, 
 
 Source: [Stepper page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=7357-18457) · extracted 2026-11-03
 
+**Updated 2026-11-29 from Figma:** the step metadata now names control/icon-lg for the indicator and head and space/sm for the gap; the fixed Horizontal widths are Figma only.
+
 The page has two public components: **Horizontal Stepper** and **Vertical Stepper**. They share four step parts: Step / Horizontal, Step / Vertical, Step Card (Round and Sharp) and Step Segment. The steppers paint nothing themselves. Every colour comes from the step parts.
 
 Values anywhere in this document are token names. The only literals are inside verbatim metadata quotes and inside issues. Measurements end in Px.
@@ -298,9 +300,9 @@ Behavior rows for the steps:
 
 The full rows for all four frames are in `stepper.spec.json` under `layoutTheming`, verbatim. The stepper rows:
 
-- Size (Hug): "Horizontal Stepper default hugs its steps and compact the width of its bar; Vertical Stepper hugs its column."
+- Size (Hug): "Horizontal Stepper default hugs its steps and compact the width of its bar; Vertical Stepper hugs its column. Figma only: the fixed widths drawn on both Horizontal sizes."
 - Direction (Per Orientation and Layout): "The horizontal rail lays steps in a row, the vertical rail and cards in a column. Mobile is a column holding the summary above the bar."
-- Padding and gap (Mixed): "8px between the step indicator and text group, with 2px between the label and subtitle."
+- Padding and gap (Mixed): "space/sm between the step indicator and text group, with 2px between the label and subtitle."
 - Step /Vertical (Hug): "Each step takes the height of the content it hugs."
 - Step / Horizontal (Fill): "Each step takes an equal share of the total component’s width"
 - Segments (Fill): "Each segment takes an equal share of the bar's width."
@@ -318,14 +320,14 @@ No blockers.
 4. The summary says every variant except compact names only the current step above a segmented bar. Only compact does that.
 5. The metadata calls the steps slot Slot. In Figma it is Steps.
 6. Horizontal Stepper Show Subtitle controls only the compact subtitle, but its true row talks about subtitles on default.
-7. The metadata says both steppers hug. In Figma, Horizontal Stepper has a fixed width in both sizes, and Vertical Stepper has a fixed width, plus a fixed height when Card is true.
+7. (Updated 2026-11-29: the metadata now marks the fixed Horizontal widths as Figma only.) The metadata says both steppers hug. In Figma, Horizontal Stepper has a fixed width in both sizes, and Vertical Stepper has a fixed width, plus a fixed height when Card is true.
 8. The metadata says horizontal steps share the width equally. In Figma each step hugs a fixed-width track, so the last step, with no line, is much narrower.
-9. The metadata gives 8px between indicator and text. That is true for Step / Horizontal (`space/sm`), but Step / Vertical uses `space/xl`.
+9. (Updated 2026-11-29: the metadata now names space/sm for Step / Horizontal. Step / Vertical still uses space/xl.) The metadata gives 8px between indicator and text. That is true for Step / Horizontal (`space/sm`), but Step / Vertical uses `space/xl`.
 10. The metadata gives 2px between label and subtitle. In Figma the 2px is padding above the label (`space/3xs`), and the gap between label and subtitle is `space/none`.
 11. The step metadata says `space/2xs` above the text block. Figma binds `space/3xs`.
 12. The metadata says subtitles fill their text block. In all three step sets the subtitle has a fixed size, and in Step Card it is wider than its text block, so it overflows.
 13. The Step Card metadata says the card is fixed in both directions and does not grow. In the stepper, cards fill the width and hug their height.
-14. The Step Segment description and its layout row say `space/xxs`. That token is now `space/2xs`, which is what Figma binds.
+14. The Step Segment description and its layout row say `space/2xs`. That token is now `space/2xs`, which is what Figma binds.
 15. Step Card labels now use `foreground/secondary` on default, complete and partial, but the card's Label colour row still says `foreground/tertiary`. Rail steps keep `foreground/tertiary`.
 16. The partial state draws its dashed indicator border and connector with a raw dash pattern. No token exists for it.
 

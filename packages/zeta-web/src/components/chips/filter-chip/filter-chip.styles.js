@@ -11,7 +11,9 @@ export default css`
   }
 
   .chip {
-    height: 32px;
+    /* Height is the hug the spec describes (updated 2026-11-29): space/sm above and below a label row that stands at
+       control/icon-sm. Set from the tokens so it holds in every state and follows the size mode. */
+    height: calc(var(--control-icon-sm) + var(--space-sm) * 2);
     gap: var(--space-2xs);
     padding: var(--space-sm) var(--space-md);
     cursor: pointer;
@@ -39,7 +41,6 @@ export default css`
 
   :host([active]:not([disabled])) .chip {
     gap: var(--space-sm);
-    padding-block: var(--space-2xs);
     --_bg: var(--interactive-inverse-background-selected);
     --_border: var(--interactive-inverse-border-pressed);
     --_fg: var(--interactive-inverse-foreground-default);

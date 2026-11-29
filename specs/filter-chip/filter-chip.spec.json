@@ -12,6 +12,7 @@
       "metadataFrameId": "5689:430",
       "url": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=5126-3677",
       "extractedAt": "2026-10-26",
+      "revision": "Updated 2026-11-29 from Figma: height hugs (was fixed 32); padding is space/sm top and bottom on every variant; width and the label frame hug; disabled keeps a transparent border; the focus size difference is Figma only.",
       "variantCount": 16,
       "extractionNote": "One of four independent components on the Chip page, each with its own board and its own metadata frame; this spec covers Filter Chip only. All 16 variants extracted to full depth and diffed against the default. The check mark exists only in active=true variants (an added node, not a hidden one). No on-page private subcomponents."
     }
@@ -64,9 +65,9 @@
   "anatomy": [
     {
       "id": "root", "kind": "container", "number": 1,
-      "role": "The component frame. A horizontal auto-layout hugging its content at a fixed height.",
-      "layout": { "direction": "horizontal", "gap": "space/xxs (active=false) | space/sm (active=true)", "padding": { "top": "space/sm (active=false) | space/xxs (active=true)", "bottom": "space/sm (active=false) | space/xxs (active=true)", "left": "space/md", "right": "space/md" }, "align": "start", "crossAlign": "center" },
-      "sizing": { "h": "hug", "v": "fixed", "height": "unbound (gap; measured 32Px)" },
+      "role": "The component frame. A horizontal auto-layout whose height hugs its content.",
+      "layout": { "direction": "horizontal", "gap": "space/2xs (active=false) | space/sm (active=true)", "padding": { "top": "space/sm", "bottom": "space/sm", "left": "space/md", "right": "space/md" }, "align": "start", "crossAlign": "center" },
+      "sizing": { "h": "hug", "v": "hug", "height": "hugs; the label row is control/icon-sm (measured 34Px at rest)" },
       "radius": "radius/pill (rounded=true) | radius/none (rounded=false)",
       "paint": {
         "fill": "interactive/neutral/background/default",
@@ -103,8 +104,8 @@
       { "active": false, "state": "selected", "disabled": false, "root.fill": "interactive/neutral/background/selected", "root.stroke": "interactive/neutral/border/default @ stroke/thin, inside", "label.color": "interactive/neutral/foreground/default", "measuredWidthPx": 56, "figmaNode": "5161:4401" },
       { "active": false, "state": "dragged", "disabled": false, "root.fill": "interactive/neutral/background/pressed", "root.stroke": "interactive/neutral/border/default @ stroke/thin, inside", "label.color": "interactive/neutral/foreground/default", "measuredWidthPx": 56, "figmaNode": "5161:4412" },
       { "active": false, "state": "default", "disabled": true, "root.fill": "interactive/neutral/background/disabled", "root.stroke": "none", "label.color": "interactive/neutral/foreground/disabled", "measuredWidthPx": 54, "figmaNode": "5126:3686" },
-      { "active": true, "state": "default", "disabled": false, "root.fill": "interactive/inverse/background/selected", "root.stroke": "interactive/inverse/border/pressed @ stroke/thin, inside", "label.color": "interactive/inverse/foreground/default", "check": "shown", "root.gap": "space/sm", "root.paddingY": "space/xxs", "measuredWidthPx": 80, "figmaNode": "5161:4390" },
-      { "active": true, "state": "focus", "disabled": false, "root.fill": "interactive/inverse/background/selected", "root.stroke": "focus/outline @ stroke/thick, outside", "label.color": "interactive/inverse/foreground/default", "check": "shown", "root.gap": "space/sm", "root.paddingY": "space/xxs", "measuredWidthPx": 78, "figmaNode": "5161:4380" }
+      { "active": true, "state": "default", "disabled": false, "root.fill": "interactive/inverse/background/selected", "root.stroke": "interactive/inverse/border/pressed @ stroke/thin, inside", "label.color": "interactive/inverse/foreground/default", "check": "shown", "root.gap": "space/sm", "root.paddingY": "space/2xs", "measuredWidthPx": 80, "figmaNode": "5161:4390" },
+      { "active": true, "state": "focus", "disabled": false, "root.fill": "interactive/inverse/background/selected", "root.stroke": "focus/outline @ stroke/thick, outside", "label.color": "interactive/inverse/foreground/default", "check": "shown", "root.gap": "space/sm", "root.paddingY": "space/2xs", "measuredWidthPx": 78, "figmaNode": "5161:4380" }
     ],
     "rounded": [
       { "rounded": true, "root.radius": "radius/pill", "figmaNode": "5126:3678" },
@@ -125,7 +126,7 @@
       "interactive/inverse/background/selected", "interactive/inverse/border/pressed", "interactive/inverse/foreground/default",
       "focus/outline"
     ],
-    "dimension": ["space/xxs", "space/sm", "space/md", "radius/pill", "radius/none", "stroke/thin", "stroke/thick"],
+    "dimension": ["space/2xs", "space/sm", "space/md", "radius/pill", "radius/none", "stroke/thin", "stroke/thick"],
     "typography": ["indicator/medium"],
     "glyphs": ["check-mark"],
     "themeAxes": {
@@ -140,15 +141,15 @@
   "states": [
     { "state": "default", "trigger": "—", "duration": "—", "whatChanges": "interactive/neutral/background/default behind a 1px inside border in interactive/neutral/border/default." },
     { "state": "hover", "trigger": "Pointer over the chip", "duration": "—", "whatChanges": "Background moves to interactive/neutral/background/hover. Nothing else changes." },
-    { "state": "focus", "trigger": "Keyboard focus", "duration": "—", "whatChanges": "Background moves to interactive/neutral/background/focused and the border becomes 2px focus/outline drawn outside the chip." },
+    { "state": "focus", "trigger": "Keyboard focus", "duration": "—", "whatChanges": "Background moves to interactive/neutral/background/focused and the border becomes 2px focus/outline drawn outside the chip. In code it does not change the chip's height." },
     { "state": "selected", "trigger": "State set to selected", "duration": "—", "whatChanges": "Background moves to interactive/neutral/background/selected. Border and label are unchanged and no check mark appears." },
     { "state": "dragged", "trigger": "Chip being reordered", "duration": "—", "whatChanges": "Background moves to interactive/neutral/background/pressed, the same token a pressed state would use." },
-    { "state": "disabled", "trigger": "disabled set to true", "duration": "—", "whatChanges": "Background becomes interactive/neutral/background/disabled, the label drops to the disabled foreground, and the border is removed." }
+    { "state": "disabled", "trigger": "disabled set to true", "duration": "—", "whatChanges": "Background becomes interactive/neutral/background/disabled, the label drops to the disabled foreground, and the border turns to border/transparent, so the height holds." }
   ],
 
   "behavior": [
     { "type": "Motion", "description": "Figma stores no timing and no transition is authored. Turning a filter on is a flat swap of fill, text colour and the presence of the check mark." },
-    { "type": "Turning on", "description": "active is what switches the filter. It replaces the neutral palette with interactive/inverse and inserts a leading check mark, which also changes the chip's vertical padding and its gap." },
+    { "type": "Turning on", "description": "active is what switches the filter. It replaces the neutral palette with interactive/inverse and inserts a leading check mark, which also changes the chip's gap." },
     { "type": "Coverage", "description": "Sixteen of the forty possible combinations are built. active=true exists only with State=default and State=focus, so hovering or dragging an active chip is not drawn." }
   ],
 
@@ -178,12 +179,12 @@
   ],
 
   "layoutTheming": [
-    { "property": "Size", "type": "Hug width, fixed height", "description": "32 tall across all sixteen variants. Width hugs the label, plus the check mark when active." },
-    { "property": "Padding", "type": "Per active", "description": "space/md left and right throughout. Vertically space/sm when active is false and space/xs when it is true, because the 16px check is taller than the label." },
-    { "property": "Gap", "type": "Per active", "description": "space/xs when active is false, space/sm when true." },
+    { "property": "Size", "type": "Hug", "description": "Height hugs the label row, which stands at control/icon-sm, plus the padding. Figma only: focus measures 2px shorter, because its outline sits outside the chip. In code the height is the same in every state, and the focus outline is drawn around the chip without changing it. Width hugs the label, plus the check mark when active." },
+    { "property": "Padding", "type": "Fixed", "description": "space/md left and right, space/sm top and bottom, on every variant." },
+    { "property": "Gap", "type": "Per active", "description": "space/2xs when active is false, space/sm when true." },
     { "property": "Radius", "type": "Per Rounded", "description": "radius/pill when true and radius/none when false." },
     { "property": "Fill", "type": "Per state", "description": "interactive/neutral/background at default, hover, focused, selected and disabled, with pressed reused for dragged. active=true overrides all of it with interactive/inverse/background/selected." },
-    { "property": "Border", "type": "Per state", "description": "1px inside interactive/neutral/border/default at rest. Focus swaps to 2px focus/outline drawn outside. active=true uses interactive/inverse/border/pressed. Disabled carries none." },
+    { "property": "Border", "type": "Per state", "description": "1px inside interactive/neutral/border/default at rest. Focus swaps to 2px focus/outline drawn outside. active=true uses interactive/inverse/border/pressed. Disabled keeps the border on border/transparent." },
     { "property": "Label", "type": "Theming", "description": "indicator/medium, IBM Plex Sans Medium 12 over a 14px line, in interactive/neutral/foreground/default, dropping to the disabled token and flipping to interactive/inverse/foreground/default when active." }
   ],
 
@@ -205,11 +206,11 @@
   },
 
   "issues": [
-    { "severity": "warn", "source": "metadata vs extracted (spacing)", "detail": "Metadata says space/xs for the active vertical padding and the inactive gap. The bindings are space/xxs, the old 4px space/xs after the rename." },
+    { "severity": "warn", "source": "metadata vs extracted (spacing)", "detail": "Resolved 2026-11-29: padding is space/sm top and bottom on every variant, and the metadata now says so. The inactive gap is space/2xs. Was: Metadata says space/xs for the active vertical padding and the inactive gap. The bindings are space/2xs, the old 4px space/xs after the rename." },
     { "severity": "warn", "source": "api (selected vs active)", "detail": "Two ways to look chosen: State=selected (fill only, no check) and active=true (inverse palette plus check). The metadata itself says to prefer active. Recommend modelling only active (as a pressed/checked toggle) in code and leaving selected out until design resolves the overlap." },
     { "severity": "warn", "source": "coverage", "detail": "active=true has no hover, dragged or disabled variant; disabled has no hover/focus. Code needs a decision for hovering an active chip (e.g. keep the active fill) and for an active chip that is disabled." },
-    { "severity": "warn", "source": "gaps", "detail": "Root height is a fixed 32px with no token, in all 16 variants. Input Chip binds its height to control/target-min; this one is raw. Hug the content in code (padding plus the 16px icon gives the same height when active) or add a control token." },
-    { "severity": "note", "source": "layout", "detail": "The 1px inside border is included in layout and the 2px outside focus border is not, so focused and disabled chips are 2px narrower (measured 56 → 54) and content shifts 1px horizontally. Height is fixed, so only width moves. In code keep borders out of layout." },
+    { "severity": "warn", "source": "gaps", "detail": "Resolved 2026-11-29: the root now hugs its height; the label row is bound to control/icon-sm. Was: Root height is a fixed 32px with no token, in all 16 variants. Input Chip binds its height to control/target-min; this one is raw. Hug the content in code (padding plus the 16px icon gives the same height when active) or add a control token." },
+    { "severity": "note", "source": "layout", "detail": "Updated 2026-11-29: disabled now keeps a border on border/transparent and holds its size. Only focus measures 2px smaller, and the metadata marks that Figma only: in code the outline does not change the height. Was: The 1px inside border is included in layout and the 2px outside focus border is not, so focused and disabled chips are 2px narrower (measured 56 → 54) and content shifts 1px horizontally. Height is fixed, so only width moves. In code keep borders out of layout." },
     { "severity": "note", "source": "text", "detail": "The label uses cap-height leading trim (text box measured 8px tall against a 14px line). That is why padding space/sm plus the label lands inside 32px. Without trim, content is taller; the fixed height still holds." },
     { "severity": "note", "source": "bindingDrift", "detail": "Stroke-weight bindings are absent in the two disabled variants only because the stroke is removed there (and strokeAlign is left at CENTER). Expected." },
     { "severity": "note", "source": "content", "detail": "No trailing slot (no count, no remove) and no leading slot other than the fixed check mark." },

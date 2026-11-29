@@ -1,8 +1,10 @@
 # Navigation Rail Item
 
-A single destination in a Navigation Rail, shown as a glyph in a square target or, in the wide form, a glyph and label on one row. It is the content the rail's Menu and Footer slots are built around, and the rail sets nothing on it beyond visibility, so every property here is yours per instance. Selection recolours the glyph and label rather than laying a scrim behind them, which is what keeps it distinct from hover and press.
+A single destination in a Navigation Rail, shown as a glyph in a compact target or, in the wide form, a glyph and label on one row. It is the content the rail's Menu and Footer slots are built around, and the rail sets nothing on it beyond visibility, so every property here is yours per instance. Selection recolours the glyph and label rather than laying a scrim behind them, which is what keeps it distinct from hover and press.
 
 Source: [Navigation Rail Item set](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=3453-54230) on the Navigation Rail page · extracted 2026-10-21
+
+**Updated 2026-11-29 from Figma:** padding is space/lg top and bottom in both forms; the narrow gap is space/3xs; height hugs (52 measured) and the control/lg minimum is on width only. In code the wide item fills the rail.
 
 > **Re-extracted 2026-10-21: no change in Figma.** Same set, variants, properties, tokens and metadata text as 2026-10-20. The only new context is the rail's code-only `shape` property, which should drive this item's corner radius when it sits in a rail (see Issues).
 
@@ -33,7 +35,7 @@ In code, hover and active are interaction states and selected is a prop.
 
 **disabled**: false: "The destination can be selected." · true: "The destination is unavailable, and nothing on the item explains why. Offered on the resting state only, so an item cannot be shown selected and disabled at once."
 
-**expanded**: false: "The narrow form, a glyph in a square target with the caption hidden unless Show Label is on." · true: "The wide form, glyph and label side by side on a single row. This should match the rail the item sits in, since the rail sets its own width independently."
+**expanded**: false: "The narrow form, a glyph in a compact target with the caption hidden unless Show Label is on." · true: "The wide form, glyph and label side by side on a single row. This should match the rail the item sits in, since the rail sets its own width independently."
 
 **label**: "The destination's name. It always shows in the wide form, and in the narrow form only when Show Label is on, where the column is too narrow for anything but a very short word."
 
@@ -54,7 +56,7 @@ Values anywhere in this document are token names. The only literals are inside v
 
 ## Anatomy
 
-1. **Item** (root): "The outer frame. Vertical and hugging in the narrow form, horizontal and fixed-width in the wide one, with a minimum on both axes so the target never shrinks below it." Min width and height are `control/lg`, and the radius is `radius/sm`.
+1. **Item** (root): "The outer frame. Vertical and hugging in the narrow form, horizontal and fixed-width in the wide one, with a control/lg minimum width so the target never shrinks below it." Min width is `control/lg`; height hugs (52Px measured), and the radius is `radius/sm`.
    - Narrow: vertical and centred, gap `space/none`, padding `space/sm` top/bottom and `space/2xs` left/right. Hugs (48×48Px).
    - Wide: horizontal, gap `space/lg`, padding `space/sm` top/bottom and `space/lg` left/right. Fixed width (176×48Px), and fills inside the wide rail.
 2. **Icon box** (visible when `showIcon`): "The box holding the glyph, and the anchor the badge is positioned against. It does not clip, which is what lets the badge overhang its corner." Hugs (16×16Px). It holds:
@@ -139,10 +141,10 @@ All 14 names resolve in `tokens/`, and `star` is in the font. The badge's own to
 
 | Property | Type | Description |
 |---|---|---|
-| Width | Hug in the narrow form, fixed in the wide one | "48px collapsed, growing only if a caption is wider. 176px expanded, fixed regardless of label length." |
-| Height | Hug with a floor | "48px in both forms, held up by a control/lg minimum on both axes so the target never drops below it." |
-| Padding | Fixed per form | "space/sm top and bottom in both. space/2xs left and right collapsed, space/lg expanded." |
-| Gap | Fixed per form | "None collapsed, where the caption sits directly under the glyph. space/lg expanded, between glyph and label." |
+| Width | Hug in the narrow form, fixed in the wide one | "48px collapsed, growing only if a caption is wider. 176px expanded in Figma. In code the item fills the rail, and the rail hugs its widest item or takes a defined width." |
+| Height | Hug | "Hugs its content in both forms: space/lg above and below a row at least control/icon-md tall, 52px as drawn. The control/lg minimum is on width only." |
+| Padding | Fixed per form | "space/lg top and bottom in both. space/2xs left and right collapsed, space/lg expanded." |
+| Gap | Fixed per form | "space/3xs collapsed, between the glyph and the caption. space/lg expanded, between glyph and label." |
 | Radius | Fixed | "radius/sm on every variant." |
 | Icon | Fixed | "A 16px Icon at Size=small with Framed off, in a 16px box that does not clip its content." |
 | Badge | Absolute | "An 8px Notification Indicator at Size=small, placed at 12,-4 against the 16px glyph box so it overhangs the top-right corner, outside the layout flow." |

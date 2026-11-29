@@ -30,20 +30,20 @@ export default css`
 
   /* small: a plain 8 dot with no count. The 8 and 16 squares have no size tokens (spec issue). */
   :host([type="notification"]) .container.small {
-    width: 8px;
-    height: 8px;
+    width: var(--control-icon-xxs);
+    height: var(--control-icon-xxs);
   }
 
   /* medium: a fixed 16 square holding a single digit. */
   :host([type="notification"]) .container.medium {
-    width: 16px;
-    height: 16px;
+    width: var(--control-icon-sm);
+    height: var(--control-icon-sm);
   }
 
   /* large: hugs the count from a control/icon-lg minimum, 20 tall with the count centred. */
   :host([type="notification"]) .container.large {
     min-width: var(--control-icon-lg);
-    height: 20px;
+    height: var(--control-icon-md);
     padding: 0 var(--space-2xs);
     white-space: nowrap;
   }

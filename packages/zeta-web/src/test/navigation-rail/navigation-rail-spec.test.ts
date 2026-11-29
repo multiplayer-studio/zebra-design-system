@@ -183,12 +183,14 @@ describe("zeta-navigation-rail (spec)", () => {
       expect(x()).to.equal(start);
     });
 
-    it("sizes the rail item to control/lg narrow and a full row wide", async () => {
+    it("hugs the rail item around a control/icon-md row narrow and a full row wide", async () => {
       const el = await fixture<ZetaNavigationRailItem>(
         html`<zeta-navigation-rail-item><zeta-icon slot="icon">star</zeta-icon>Home</zeta-navigation-rail-item>`
       );
       const item = inner(el, ".item");
-      await expect(`${item.getBoundingClientRect().height}px`).to.equal(v(el, "--control-lg"));
+      const hugged = parseFloat(v(el, "--space-lg")) * 2 + parseFloat(v(el, "--control-icon-md"));
+      await expect(item.getBoundingClientRect().height).to.equal(hugged);
+      await expect(getComputedStyle(item).paddingTop).to.equal(v(el, "--space-lg"));
       await expect(getComputedStyle(item).paddingLeft).to.equal(v(el, "--space-2xs"));
       el.expanded = true;
       await elementUpdated(el);
@@ -196,12 +198,12 @@ describe("zeta-navigation-rail (spec)", () => {
       await expect(getComputedStyle(item).columnGap).to.equal(v(el, "--space-lg"));
     });
 
-    it("holds the rail at 72px narrow and 200px wide, capped by railMaxWidth", async () => {
+    it("holds the rail at 72px narrow and 208px wide, capped by railMaxWidth", async () => {
       const rail = await fixture<ZetaNavigationRail>(html`<zeta-navigation-rail></zeta-navigation-rail>`);
       await expect(inner(rail, ".rail").getBoundingClientRect().width).to.equal(72);
       rail.expanded = true;
       await elementUpdated(rail);
-      await expect(inner(rail, ".rail").getBoundingClientRect().width).to.equal(200);
+      await expect(inner(rail, ".rail").getBoundingClientRect().width).to.equal(208);
       rail.railMaxWidth = 160;
       await elementUpdated(rail);
       await expect(inner(rail, ".rail").getBoundingClientRect().width).to.equal(160);

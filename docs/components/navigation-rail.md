@@ -19,8 +19,8 @@
 | `shape` | enum | `rounded` | `rounded` `sharp` |  |
 | `inverse` | boolean | `false` |  |  |
 | `locked` | boolean | `false` |  |  |
-| `railWidth` | length or fill | `200px` |  |  |
-| `railMaxWidth` | length | `null` |  |  |
+| `railWidth` | length or fill | `hug` |  |  |
+| `railMaxWidth` | length | `320px` |  |  |
 | `subMenuMaxWidth` | length | `null` |  |  |
 | `menuSlot` | slot |  |  |  |
 | `footerSlot` | slot |  |  |  |
@@ -50,7 +50,7 @@
 ## Behaviour
 
 - **Motion** — Collapse / expand, sub menu open / close and group open / close all use animations/smooth (ease-in-out, 250ms), the caret's turn included. Turn motion off under prefers-reduced-motion.
-- **Width change** — Expanded and Show Sub menu both change the component's overall width. Whatever sits beside the rail has to absorb the difference, so plan the page for every width you intend to ship.
+- **Width change** — Expanded and Show Sub menu both change the component's overall width. Whatever sits beside the rail has to absorb the difference, so plan the page for every width you intend to ship. The hugged width is measured when the items change, never on hover, selection or a badge.
 - **Truncated labels** — Sub menu labels that don't fit end in an ellipsis. Hovering a cut-off label for 3 seconds shows it in full in a tooltip; keyboard focus shows it at once. Labels that fit show no tooltip, and the tooltip is not announced a second time to screen readers.
 - **Caret** — Carets turn a single glyph rather than swapping between two. Figma shows each end state with its own glyph; build one glyph that rotates, on animations/smooth inside the rail.
 - **Vertical fill** — The menu list takes whatever height is left between the header block and the footer, so the footer stays pinned to the bottom however many items sit above it.
@@ -69,7 +69,7 @@
 
 | Property | Sizing | Guidance |
 |---|---|---|
-| Width | Hug | The narrow rail is 72px and the wide rail 200px; Rail Max Width can cap the wide rail. The sub menu sizes to its content: as wide as its widest top-level row or its header, never narrower than 240px, and all rows share that width. A Collapsible Menu Item never makes it wider. Sub Menu Max Width can cap it. Figma draws the sub menu at a fixed 240px; build it to size to its content. |
+| Width | Hug | The narrow rail hugs its collapsed items: control/lg plus space/md each side. The wide rail hugs its widest item between a 208px minimum and Rail Max Width, 320px by default, or takes the width Rail Width defines. Both figures are literals: no width token exists yet. Figma can't show this yet: it draws the wide rail at 208px around fixed-width items. The sub menu sizes to its content: as wide as its widest top-level row or its header, never narrower than 240px, and all rows share that width. A Collapsible Menu Item never makes it wider. Sub Menu Max Width can cap it. Figma draws the sub menu at a fixed 240px; build it to size to its content. |
 | Height | Fill | Fills its parent, drawn at 991px. The icon rail and the panel both fill it, and the menu list absorbs the space left between the header block and the footer. |
 | Rail padding | Fixed | 12px on all four sides of the icon rail, space/md left and right and space/card top and bottom, with a 12px (space/md) gap between the header, the action, the menu list and the footer. |
 | Item spacing | Fixed | space/2xs between items in both the menu list and the footer. The Menu Slot adds space/2xs of horizontal padding of its own. |

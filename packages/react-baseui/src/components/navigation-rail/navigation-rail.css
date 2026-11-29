@@ -28,8 +28,14 @@
   /* railMaxWidth / subMenuMaxWidth set --zds-navigation-rail-max-width and
      --zds-navigation-rail-sub-menu-max-width; unset, there is no cap. A cap
      below a minimum lowers the minimum, so the cap always applies. */
-  /* railWidth sets --zds-navigation-rail-width (Figma's 200px by default). */
-  --zds-navigation-rail-wide-width: min(var(--zds-navigation-rail-width, 200px), var(--zds-navigation-rail-max-width, calc(infinity * 1px)));
+  /* Wide rail (spec, updated 2026-11-29): with no railWidth it hugs its
+     widest item, never narrower than the floor and never wider than the cap.
+     Both are literals; no width token exists yet. railMaxWidth replaces the
+     cap. A set railWidth is used as given, and only an explicit railMaxWidth
+     caps it. */
+  --zds-navigation-rail-cap: var(--zds-navigation-rail-max-width, 320px);
+  --zds-navigation-rail-floor: min(208px, var(--zds-navigation-rail-cap));
+  --zds-navigation-rail-wide-width: min(var(--zds-navigation-rail-width, var(--zds-navigation-rail-floor)), var(--zds-navigation-rail-max-width, calc(infinity * 1px)));
   --zds-navigation-rail-panel-max-width: var(--zds-navigation-rail-sub-menu-max-width, calc(infinity * 1px));
   --zds-navigation-rail-panel-min-width: min(240px, var(--zds-navigation-rail-panel-max-width));
   /* Lets the panel animate to and from its content width (width: max-content). */
@@ -73,8 +79,19 @@
   overflow: clip;
   overflow-clip-margin: content-box;
 }
+/* Hug: the content's own width, between the floor and the cap. The width
+   follows the items, so it changes when they do and never on hover or
+   selection. interpolate-size (on the root) lets it animate. */
 .zds-navigation-rail[data-expanded] .zds-navigation-rail__rail {
+  width: max-content;
+  min-width: var(--zds-navigation-rail-floor);
+  max-width: var(--zds-navigation-rail-cap);
+}
+/* railWidth set to a length: that width, capped only by railMaxWidth. */
+.zds-navigation-rail[data-rail-width][data-expanded] .zds-navigation-rail__rail {
   width: var(--zds-navigation-rail-wide-width);
+  min-width: 0;
+  max-width: none;
 }
 
 .zds-navigation-rail__header {
@@ -140,6 +157,7 @@
   flex: 1 1 auto;
   width: auto;
   min-width: 0;
+  max-width: var(--zds-navigation-rail-max-width, none);
 }
 .zds-navigation-rail[data-fill][data-wide] :is(.zds-navigation-rail__header, .zds-navigation-rail__menu, .zds-navigation-rail__footer) {
   min-width: 0;

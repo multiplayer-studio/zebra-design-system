@@ -12,12 +12,13 @@
       "metadataFrameId": "4762:6735",
       "url": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=3453-54230",
       "extractedAt": "2026-10-21",
+      "revision": "Updated 2026-11-29 from Figma: padding is space/lg top and bottom in both forms; the narrow gap is space/3xs; height hugs (52 measured) and the control/lg minimum is on width only. In code the wide item fills the rail.",
       "variantCount": 10,
       "defaultVariant": "State=default, Disabled=false, Expanded=false",
       "extractionNote": "Re-extracted 2026-10-21 after designer updates to the page. Same set (3453:54230, same key), same 10 variants, same property ids and defaults, and the same metadata frame (4762:6735) with identical text; every variant re-read to depth 12 and diffed: no structural, token or copy change. Specced on its own, not as a subcomponent of Navigation Rail (specs/navigation-rail): it is public with its own key, it has its own Navigation Rail Item Metadata frame, and the rail's metadata defers to that frame for the item. The Tab Bar page's set of the same name was not re-read; duplicateCheck carries over from 2026-10-20."
     }
   },
-  "summary": "A single destination in a Navigation Rail, shown as a glyph in a square target or, in the wide form, a glyph and label on one row. It is the content the rail's Menu and Footer slots are built around, and the rail sets nothing on it beyond visibility, so every property here is yours per instance. Selection recolours the glyph and label rather than laying a scrim behind them, which is what keeps it distinct from hover and press.",
+  "summary": "A single destination in a Navigation Rail, shown as a glyph in a compact target or, in the wide form, a glyph and label on one row. It is the content the rail's Menu and Footer slots are built around, and the rail sets nothing on it beyond visibility, so every property here is yours per instance. Selection recolours the glyph and label rather than laying a scrim behind them, which is what keeps it distinct from hover and press.",
   "api": {
     "state": {
       "type": "enum",
@@ -69,7 +70,7 @@
         "variant"
       ],
       "intent": {
-        "false": "The narrow form, a glyph in a square target with the caption hidden unless Show Label is on.",
+        "false": "The narrow form, a glyph in a compact target with the caption hidden unless Show Label is on.",
         "true": "The wide form, glyph and label side by side on a single row. This should match the rail the item sits in, since the rail sets its own width independently."
       }
     },
@@ -149,16 +150,16 @@
       "id": "root",
       "kind": "container",
       "number": 1,
-      "role": "Item — The outer frame. Vertical and hugging in the narrow form, horizontal and fixed-width in the wide one, with a minimum on both axes so the target never shrinks below it.",
+      "role": "Item — The outer frame. Vertical and hugging in the narrow form, horizontal and fixed-width in the wide one, with a control/lg minimum width so the target never shrinks below it.",
       "layout": {
         "narrow": {
           "direction": "vertical",
-          "gap": "space/none",
+          "gap": "space/3xs",
           "padding": {
-            "top": "space/sm",
-            "bottom": "space/sm",
-            "left": "space/xxs",
-            "right": "space/xxs"
+            "top": "space/lg",
+            "bottom": "space/lg",
+            "left": "space/2xs",
+            "right": "space/2xs"
           },
           "align": "centre"
         },
@@ -166,8 +167,8 @@
           "direction": "horizontal",
           "gap": "space/lg",
           "padding": {
-            "top": "space/sm",
-            "bottom": "space/sm",
+            "top": "space/lg",
+            "bottom": "space/lg",
             "left": "space/lg",
             "right": "space/lg"
           },
@@ -357,7 +358,7 @@
     "dimension": [
       "control/lg",
       "space/none",
-      "space/xxs",
+      "space/2xs",
       "space/sm",
       "space/lg",
       "radius/sm"
@@ -489,22 +490,22 @@
     {
       "property": "Width",
       "type": "Hug in the narrow form, fixed in the wide one",
-      "description": "48px collapsed, growing only if a caption is wider. 176px expanded, fixed regardless of label length."
+      "description": "48px collapsed, growing only if a caption is wider. 176px expanded in Figma. In code the item fills the rail, and the rail hugs its widest item or takes a defined width."
     },
     {
       "property": "Height",
-      "type": "Hug with a floor",
-      "description": "48px in both forms, held up by a control/lg minimum on both axes so the target never drops below it."
+      "type": "Hug",
+      "description": "Hugs its content in both forms: space/lg above and below a row at least control/icon-md tall, 52px as drawn. The control/lg minimum is on width only."
     },
     {
       "property": "Padding",
       "type": "Fixed per form",
-      "description": "8px (space/sm) top and bottom in both. 4px (space/xxs) left and right collapsed, 16px (space/lg) expanded."
+      "description": "space/lg top and bottom in both. space/2xs left and right collapsed, space/lg expanded."
     },
     {
       "property": "Gap",
       "type": "Fixed per form",
-      "description": "None collapsed, where the caption sits directly under the glyph. 16px (space/lg) expanded, between glyph and label."
+      "description": "space/3xs collapsed, between the glyph and the caption. space/lg expanded, between glyph and label."
     },
     {
       "property": "Radius",
@@ -592,7 +593,7 @@
       },
       {
         "what": "Layout",
-        "thisPage": "vertical 48×48Px square (narrow) or 176Px row (wide), gap space/none / space/lg, padding space/sm × space/xxs / space/lg",
+        "thisPage": "vertical 48×48Px square (narrow) or 176Px row (wide), gap space/none / space/lg, padding space/sm × space/2xs / space/lg",
         "tabBar": "horizontal row, fill width (152×48Px drawn), gap space/sm, padding space/md × space/gutter"
       },
       {

@@ -4,6 +4,8 @@ Marks that something is waiting on whatever it is pinned to, optionally with a c
 
 Source: [Badges page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=3719-6256) · component set `3719:6256` · extracted 2026-10-31 · 3 variants · default `Size=large`
 
+**Updated 2026-11-29 from Figma:** all three sizes are bound to control/icon tokens; large takes its height from control/icon-md with no vertical padding.
+
 > **No blockers, 2 warnings.** See [Issues](#issues).
 
 ## API
@@ -88,7 +90,7 @@ Every token resolves in the export.
 
 | Property | Type | Description |
 |---|---|---|
-| Size | Fixed per Size | 28 by 20 at large, a 16 square at medium and an 8 dot at small. |
+| Size | Token per Size | large is control/icon-md tall with a control/icon-lg minimum width (28 by 20). medium is a control/icon-sm square (16). small is a control/icon-xxs dot (8). |
 | Padding | Per Size | space/2xs left and right at large. medium and small carry none, because their content is centred inside a fixed square. |
 | Radius | Fixed | radius/pill at all three sizes, so every form is fully round whether or not it holds a number. |
 | Fill | Fixed | interactive/destructive/background/default at every size. One colour throughout, which does not vary with the count. |
@@ -104,7 +106,7 @@ Every token resolves in the export.
 
 ### Warn
 
-- *structure vs metadata*: The large variant still carries a raw 3 top and bottom, but the metadata has none. It renders the same, because the height is fixed and the count is centred.
+- (Resolved 2026-11-29: every size is token bound: small is control/icon-xxs, medium control/icon-sm, large control/icon-md tall with a control/icon-lg minimum width. Large has no top or bottom padding.) *structure vs metadata*: The large variant still carries a raw 3 top and bottom, but the metadata has none. It renders the same, because the height is fixed and the count is centred.
 - *structure (gaps)*: The 20 height of large and the 16 and 8 squares have no size tokens.
 
 ### Note

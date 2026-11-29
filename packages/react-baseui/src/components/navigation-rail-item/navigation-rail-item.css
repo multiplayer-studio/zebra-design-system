@@ -24,10 +24,12 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-none);
-  padding: var(--space-sm) var(--space-2xs);
+  gap: var(--space-3xs);
+  padding: var(--space-lg) var(--space-2xs);
   min-width: var(--control-lg);
-  min-height: var(--control-lg);
+  /* Height hugs: space/lg above and below a row at least control/icon-md
+     tall (spec, updated 2026-11-29). The control/lg floor is on width only. */
+  min-height: calc(2 * var(--space-lg) + var(--control-icon-md));
   max-width: 100%;
   /* Shape=rounded (the default): radius/sm. Placed in the rail Figma
      rebinds it to radius/element-sm (spec warn "Radius rebound"); same value
@@ -51,7 +53,7 @@
   flex-direction: row;
   justify-content: flex-start;
   gap: var(--space-lg);
-  padding: var(--space-sm) var(--space-lg);
+  padding: var(--space-lg);
   /* Figma fixes it at 176px and fills it inside the wide rail; no width
      token exists, so it fills whatever the rail gives it. */
   width: 100%;

@@ -13,9 +13,9 @@
       "extractedAt": "2026-10-15",
       "variantCount": 189,
       "defaultVariant": "Shape=sharp, State=enabled, Size=large, Flavour=default",
-      "extractionNote": "189 variants = 3 Shape x 7 State x 3 Size x 3 Flavour. All 189 were walked. A dependence check over all of them confirmed that colour depends only on Flavour x State, and geometry on Size x Shape, except stroke weight and alignment, which follow Flavour x State, plus two binding slips listed in issues. So the variant tables below are a Size x Shape geometry table (at Flavour=default, State=enabled) and a Flavour x State colour/stroke table (at Size=large, Shape=sharp), and between them they cover every variant. The on-page subcomponent Trailing (3 variants) was extracted in full. Updated 2026-10-15: all 189 variants re-read as per-part token signatures and diffed against this spec, and the metadata re-read (unchanged). Changes: the resting icons (magnifier, trailing control) now bind foreground/primary in every flavour; the typing group's icons and every disabled icon are unchanged; the Input Text frame now carries space/xxs inline padding. Everything else matches.",
+      "extractionNote": "189 variants = 3 Shape x 7 State x 3 Size x 3 Flavour. All 189 were walked. A dependence check over all of them confirmed that colour depends only on Flavour x State, and geometry on Size x Shape, except stroke weight and alignment, which follow Flavour x State, plus two binding slips listed in issues. So the variant tables below are a Size x Shape geometry table (at Flavour=default, State=enabled) and a Flavour x State colour/stroke table (at Size=large, Shape=sharp), and between them they cover every variant. The on-page subcomponent Trailing (3 variants) was extracted in full. Updated 2026-10-15: all 189 variants re-read as per-part token signatures and diffed against this spec, and the metadata re-read (unchanged). Changes: the resting icons (magnifier, trailing control) now bind foreground/primary in every flavour; the typing group's icons and every disabled icon are unchanged; the Input Text frame now carries space/2xs inline padding. Everything else matches.",
       "tokenSource": "tokens/",
-      "revision": "Updated 2026-10-14 with a designer clarification on text padding (designerClarifications); the icon-colour correction is recorded in issues."
+      "revision": "Updated 2026-11-29 from Figma: block padding is space/sm on every variant; the rounded ghost typing variants use radius/sm; every small variant draws body/small text; Layout & Theming names control/lg, control/md and control/sm for height; the 280 width is Figma only. Updated 2026-10-14 with a designer clarification on text padding (designerClarifications); the icon-colour correction is recorded in issues."
     }
   },
   "summary": "A single-line input for typing a query, with a magnifier leading it and a trailing control that takes whatever icon and function the implementation passes. State covers the whole typing lifecycle from empty through focus to a committed query, and Flavour decides how much the field asserts itself against the surface behind it. Size and Shape match it to the controls around it.",
@@ -176,7 +176,7 @@
       "figmaLayer": "Shape=…, State=…, Size=…, Flavour=…",
       "layout": {
         "direction": "horizontal",
-        "gap": "space/xxs",
+        "gap": "space/2xs",
         "padding": {
           "block": "space/sm",
           "inline": "space/md"
@@ -184,7 +184,7 @@
         "crossAxisAlign": "center"
       },
       "sizing": {
-        "h": "fixed",
+        "h": "fill (drawn fixed at 280Px in Figma; 280 is the minimum)",
         "v": "fixed"
       },
       "measuredWidthPx": 280,
@@ -233,10 +233,10 @@
         "v": "hug"
       },
       "padding": {
-        "inline": "space/xxs",
+        "inline": "space/2xs",
         "block": "space/none"
       },
-      "_note": "The text carries space/xxs on both sides (designer clarification 2026-10-14), now built in Figma too. Next to an icon it adds to the root's space/xxs gap, so icon to text is space/xxs + space/xxs; with no icon on that side it adds to the root's space/md padding."
+      "_note": "The text carries space/2xs on both sides (designer clarification 2026-10-14), now built in Figma too. Next to an icon it adds to the root's space/2xs gap, so icon to text is space/2xs + space/2xs; with no icon on that side it adds to the root's space/md padding."
     },
     {
       "id": "text",
@@ -324,7 +324,7 @@
           "rootMeasuredHeightPx": 48
         }
       ],
-      "_note": "Padding (space/sm block, space/md inline) and gap (space/xxs) hold at every size, except two binding slips (see issues). The input adds space/xxs inline padding of its own (designerClarifications)."
+      "_note": "Padding (space/sm block, space/md inline) and gap (space/2xs) hold at every size, except two binding slips (see issues). The input adds space/2xs inline padding of its own (designerClarifications)."
     },
     "shape": {
       "axis": "shape",
@@ -774,12 +774,12 @@
     {
       "Property": "Size",
       "Type": "Fixed",
-      "Description": "280 wide at every size. 48 tall at large, 40 at medium and 36 at small."
+      "Description": "Figma only: the fixed 280 width. A component in Figma can't default to fill, so it is drawn at a set width. 280 is the minimum. Height is control/lg at large, control/md at medium and control/sm at small, 48, 40 and 36 as drawn."
     },
     {
       "Property": "Padding and gap",
       "Type": "Fixed",
-      "Description": "space/sm top and bottom, space/md left and right, with a space/xxs gap between the icons and the input. These hold at every size."
+      "Description": "space/sm top and bottom, space/md left and right, with a space/2xs gap between the icons and the input. These hold at every size."
     },
     {
       "Property": "Radius",
@@ -794,7 +794,7 @@
     {
       "Property": "Border",
       "Type": "Per Flavour",
-      "Description": "Default draws at 1px and focus at 2px. Gradient keeps those weights with foreground/gradient/start. Ghost holds every weight at zero, and its focus outline is optional so the container can carry focus instead."
+      "Description": "Default draws at stroke/thin and focus at stroke/thick. Gradient keeps those weights with foreground/gradient/start. Ghost holds every weight at zero, and its focus outline is optional so the container can carry focus instead."
     },
     {
       "Property": "Text",
@@ -804,7 +804,7 @@
     {
       "Property": "Icons and trailing group",
       "Type": "Fixed",
-      "Description": "Icons at Size=medium, 20 square. The trailing group hugs both controls or one, separated by a divider. Each control takes a target of roughly 36 square, the 20 glyph plus about 8 all round, which the 8 gap either side of the divider already leaves room for without the two targets meeting."
+      "Description": "Icons at Size=medium (control/icon-md), and Size=small in the small field. The trailing group hugs both controls or one, separated by a divider. Each control takes a target of roughly 36 square, the 20 glyph plus about 8 all round, which the 8 gap either side of the divider already leaves room for without the two targets meeting."
     }
   ],
   "designerClarifications": [
@@ -812,7 +812,7 @@
       "date": "2026-10-14",
       "topic": "text padding",
       "statement": "The text within the input should have a padding left right of 4px. such that the icon to text end up at 8px but when no icon that extra 4 is included in the gap between the outline and text.",
-      "resolved": "The input carries space/xxs inline padding on both sides. Icon to text = the root gap (space/xxs) + space/xxs; border to text with no icon on that side = the root padding (space/md) + space/xxs. Applies to Search and Input alike."
+      "resolved": "The input carries space/2xs inline padding on both sides. Icon to text = the root gap (space/2xs) + space/2xs; border to text with no icon on that side = the root padding (space/md) + space/2xs. Applies to Search and Input alike."
     }
   ],
   "visualReference": {
@@ -867,7 +867,7 @@
     {
       "severity": "warn",
       "source": "bindingDrift",
-      "detail": "At Size=medium, Shape=rounded, the block padding is space/2xs in the default/enabled and gradient/enabled variants and space/sm in the other 19. The metadata says space/sm 'hold at every size'. Use space/sm."
+      "detail": "Resolved 2026-11-29: both rounded medium variants now use space/sm block padding like the rest. Was: At Size=medium, Shape=rounded, the block padding is space/2xs in the default/enabled and gradient/enabled variants and space/sm in the other 19. The metadata says space/sm 'hold at every size'. Use space/sm."
     },
     {
       "severity": "warn",
@@ -917,7 +917,7 @@
     {
       "severity": "note",
       "source": "structure",
-      "detail": "The width (280) is fixed in every variant; the metadata calls it fixed. In use the field normally fills its container, so treat 280 as the sample width rather than a requirement."
+      "detail": "Updated 2026-11-29: the metadata now marks the fixed 280 width as Figma only; 280 stays as the minimum. Was: The width (280) is fixed in every variant; the metadata calls it fixed. In use the field normally fills its container, so treat 280 as the sample width rather than a requirement."
     },
     {
       "severity": "note",
@@ -942,7 +942,7 @@
     {
       "severity": "note",
       "source": "resolved since 2026-10-14",
-      "detail": "Figma's Input Text frame now carries space/xxs inline padding, as the designer clarification asked; the warning about the missing padding is closed. The metadata's Layout row still describes only the gap."
+      "detail": "Figma's Input Text frame now carries space/2xs inline padding, as the designer clarification asked; the warning about the missing padding is closed. The metadata's Layout row still describes only the gap."
     }
   ]
 }

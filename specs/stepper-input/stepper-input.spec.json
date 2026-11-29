@@ -11,6 +11,7 @@
       "metadataFrameId": "6102:10988",
       "url": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=5595-122",
       "extractedAt": "2026-10-20",
+      "revision": "Updated 2026-11-29 from Figma: width is fill or inline (the fixed width is Figma only); the value field fills between the buttons; Layout & Theming rows now name tokens.",
       "variantCount": { "Stepper Input": 8, "_Hint text": 2 },
       "extractionNote": "Both sets extracted in full (all 8 master variants, both _Hint text variants). Nested instances (Icon Button, Input / Text, Icon) were then read per variant for their pinned variant properties, glyph swaps, value text, and alignment overrides, since variant deltas don't look inside nested instances. Size × Rounded × Disabled is complete (2 × 2 × 2)."
     }
@@ -65,7 +66,7 @@
 
   "anatomy": [
     { "id": "root", "kind": "container", "layout": { "direction": "vertical", "gap": "space/sm", "padding": "space/none", "align": "start" },
-      "sizing": { "h": "fixed", "v": "hug" }, "measured": { "widthPx": { "medium": 168, "large": 184 }, "heightPx": { "medium": 40, "large": 48 } } },
+      "sizing": { "h": "fill as a block, or inline at the drawn width (fixed in Figma only)", "v": "hug" }, "measured": { "widthPx": { "medium": 168, "large": 184 }, "heightPx": { "medium": 40, "large": 48 } } },
     { "id": "control", "kind": "container", "figmaName": "Stepper Input Container",
       "layout": { "direction": "horizontal", "gap": "space/sm", "padding": "space/none", "align": "center" }, "sizing": { "h": "fill", "v": "hug" } },
     { "id": "decrement", "kind": "instance", "ref": "Icon Button", "glyph": "remove", "number": 1,
@@ -120,7 +121,7 @@
         "message": { "type": "enum", "figmaName": "Message", "values": ["hint", "error"], "default": "hint" }
       },
       "anatomy": [
-        { "id": "root", "kind": "container", "layout": { "direction": "horizontal", "gap": "space/xxs", "padding": "space/none", "align": "center" }, "sizing": "hug", "measured": { "heightPx": 16 } },
+        { "id": "root", "kind": "container", "layout": { "direction": "horizontal", "gap": "space/2xs", "padding": "space/none", "align": "center" }, "sizing": "hug", "measured": { "heightPx": 16 } },
         { "id": "icon", "kind": "instance", "ref": "Icon", "size": "Icon Size=small", "family": "rounded",
           "glyph": { "hint": "info", "error": "error" }, "color": "unbound in Figma; currentColor in code (see issues)" },
         { "id": "message", "kind": "text", "text": { "style": "body/xsmall", "color": { "hint": "foreground/secondary", "error": "foreground/error" } },
@@ -162,7 +163,7 @@
     ],
     "dimension": [
       "control/md", "control/lg",
-      "space/none", "space/xxs", "space/sm", "space/md",
+      "space/none", "space/2xs", "space/sm", "space/md",
       "radius/none", "radius/sm", "radius/element-sm",
       "stroke/thin", "stroke/base"
     ],
@@ -207,12 +208,12 @@
   ],
 
   "layoutTheming": [
-    { "property": "Width", "type": "Fixed per Size", "description": "168px at medium, 184px at large. Grows by exactly the amount the two buttons grow, the value area stays the same width." },
-    { "property": "Height", "type": "Fixed per Size, hug for Hint", "description": "40px at medium, 48px at large, plus 24px and an 8px gap when Hint is on." },
-    { "property": "Gap", "type": "Fixed", "description": "8px between the step control and the hint text when both are present." },
-    { "property": "Value width", "type": "Fixed", "description": "72px at both sizes, with 12px padding on the left and the top only." },
+    { "property": "Width", "type": "Fill or inline", "description": "Not fixed. Figma only: the fixed width on the component. A component in Figma can't default to fill, so it is drawn at a set width. As a block it fills the space it is given. Inline it sits at its drawn width, 168px at medium and 184px at large. The two buttons keep their size and the value area takes the rest." },
+    { "property": "Height", "type": "Token per Size, hug for Hint", "description": "control/md at medium and control/lg at large, 40 and 48px as drawn, plus the hint line and a space/sm gap when Hint is on." },
+    { "property": "Gap", "type": "Fixed", "description": "space/sm between the step control and the hint text when both are present." },
+    { "property": "Value width", "type": "Fill", "description": "Fills the space between the two buttons, 72px as drawn, a space/sm gap from each. It is an Input / Text, padded space/sm top and bottom and space/md at the sides." },
     { "property": "Value type", "type": "Fixed", "description": "16px IBM Plex Sans Regular, 24px line height. Unchanged between medium and large." },
-    { "property": "Button radius", "type": "Fixed per Rounded", "description": "0 square for false, 4px for true. Set on the two step buttons only, not on the control’s outer edge." }
+    { "property": "Button radius", "type": "Fixed per Rounded", "description": "radius/none for false. For true, radius/element-sm on the two step buttons and radius/sm on the value field." }
   ],
 
   "visualReference": {
@@ -237,12 +238,12 @@
   },
 
   "issues": [
-    { "severity": "warn", "source": "metadata vs extracted", "detail": "Rounded: metadata says the value \"stays square either way\" and the radius is \"Set on the two step buttons only\". Extracted: at Rounded=true the value field is Input / Text Shape=rounded with radius/sm, so it rounds too (buttons radius/element-sm). Both tokens resolve to the same scale step today. Decide which is intended; this spec records what the file does." },
-    { "severity": "warn", "source": "metadata vs extracted", "detail": "Value width row says \"12px padding on the left and the top only\". Extracted: the field's padding is space/sm on top and bottom, space/md on left and right, and the value text is centred horizontally and vertically (inner frame alignment overridden to centre)." },
-    { "severity": "warn", "source": "metadata vs extracted", "detail": "Height row says \"plus 24px and an 8px gap when Hint is on\". Measured: the hint line is 16Px high and the gap space/sm, so Hint adds 24Px in total (64Px at medium, 72Px at large), not 24 plus 8." },
+    { "severity": "warn", "source": "metadata vs extracted", "detail": "Resolved 2026-11-29: the metadata now gives radius/element-sm on the buttons and radius/sm on the value field. Was: Rounded: metadata says the value \"stays square either way\" and the radius is \"Set on the two step buttons only\". Extracted: at Rounded=true the value field is Input / Text Shape=rounded with radius/sm, so it rounds too (buttons radius/element-sm). Both tokens resolve to the same scale step today. Decide which is intended; this spec records what the file does." },
+    { "severity": "warn", "source": "metadata vs extracted", "detail": "Resolved 2026-11-29: the metadata now gives space/sm top and bottom and space/md at the sides. Was: Value width row says \"12px padding on the left and the top only\". Extracted: the field's padding is space/sm on top and bottom, space/md on left and right, and the value text is centred horizontally and vertically (inner frame alignment overridden to centre)." },
+    { "severity": "warn", "source": "metadata vs extracted", "detail": "Resolved 2026-11-29: the metadata now says the hint line and a space/sm gap. Was: Height row says \"plus 24px and an 8px gap when Hint is on\". Measured: the hint line is 16Px high and the gap space/sm, so Hint adds 24Px in total (64Px at medium, 72Px at large), not 24 plus 8." },
     { "severity": "warn", "source": "behavior", "detail": "No value model: there is no value, min, max or step property, and nothing says what happens at a bound (e.g. whether the decrement button disables at the minimum), whether the value is typeable or only steppable, or how long-press repeats. Decide in code." },
     { "severity": "warn", "source": "gaps", "detail": "Value field width is a raw fixed 72px override on the Input / Text instance; no token." },
-    { "severity": "note", "source": "metadata vs extracted", "detail": "Gap rows say \"Fixed\" and \"8px\"; both gaps (control-to-hint, and between the buttons and the value) are bound to space/sm, so they follow the size theme axis." },
+    { "severity": "note", "source": "metadata vs extracted", "detail": "Resolved 2026-11-29: the metadata now names space/sm for both gaps. Was: Gap rows say \"Fixed\" and \"8px\"; both gaps (control-to-hint, and between the buttons and the value) are bound to space/sm, so they follow the size theme axis." },
     { "severity": "note", "source": "internalVariations", "detail": "No invalid/error state. _Hint text has Message=error but it is never placed, and the value field is pinned to filled/disabled (Input / Text's invalid state is unused). Whether code adds one is a product decision." },
     { "severity": "note", "source": "disabled", "detail": "Hint is removed from disabled variants rather than hidden, so showHint controls nothing when disabled is true. In code: render the hint only when showHint && !disabled." },
     { "severity": "note", "source": "disabled", "detail": "Disabled step buttons switch flavour to primary (interactive/primary/background/disabled fill, interactive/primary/border/disabled at stroke/base, i.e. no visible border), while enabled ones are outline-subtle. The value field stays on the neutral disabled tokens." },

@@ -146,15 +146,17 @@ export class ZdsNavigationRail extends LitElement {
   @property({ type: Boolean, reflect: true }) locked = false;
 
   /**
-   * The wide rail's width. 200px by default (Figma's measure); the project
-   * sets its own as a CSS length or a number in px, or `fill` to take the
-   * width of the rail's container. The narrow icon rail is unaffected.
+   * The wide rail's width. Unset, it hugs its widest item, never narrower
+   * than 208px and never wider than `railMaxWidth`. The project sets its own
+   * as a CSS length or a number in px, or `fill` to take the width of the
+   * rail's container. The narrow icon rail is unaffected.
    */
   @property({ attribute: "rail-width", reflect: true }) railWidth: string | number | null = null;
 
   /**
    * Caps the wide rail's width; the narrow icon rail is unaffected. A CSS
-   * length, or a number in px. Wide labels truncate.
+   * length, or a number in px. Unset, a hugging rail stops at 320px. Wide
+   * labels truncate.
    */
   @property({ attribute: "rail-max-width" }) railMaxWidth: string | number | null = null;
 

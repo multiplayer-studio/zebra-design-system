@@ -59,9 +59,9 @@
 | Property | Sizing | Guidance |
 |---|---|---|
 | Width | Fill | Fills the slot it sits in, drawn at 184px. It does not hug its label, so rows in a list are all the same width. |
-| Height | Hug with a floor | 48px, held up by a control/lg minimum so the target never drops below it. |
-| Padding | Fixed per Nested | 4px (space/xxs) top and bottom throughout. 12px (space/md) left and right unnested, with the left edge stepping to 24px when nested. |
-| Gap | Fixed | 8px (space/sm) between the icon, the label, the badge and the caret. |
+| Height | Hug | Hugs its content: 48px unnested and 44px nested as drawn. No minimum height is set. |
+| Padding | Fixed per Nested | space/md on all four sides unnested. Nested, the left edge steps to space/xl. |
+| Gap | Fixed | space/md between the icon and the label. space/sm between that pair, the badge and the caret. |
 | Radius | Fixed | radius/sm on every variant. |
 | Icon and caret | Fixed | Both 16px, the icon an Icon at Size=small and the caret a Caret Indicator in its horizontal direction. |
 | Badge | In flow | A 16px Notification Indicator at Size=medium, sitting between the label and the caret rather than overhanging the row. |

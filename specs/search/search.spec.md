@@ -4,6 +4,8 @@ A single-line input for typing a query, with a magnifier leading it and a traili
 
 Source: [Search page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2114-8976) · component set `2152:8811` · extracted 2026-10-14, updated 2026-10-15 (icon colours, text padding) · 189 variants (3 Shape × 7 State × 3 Size × 3 Flavour)
 
+**Updated 2026-11-29 from Figma:** block padding is space/sm on every variant; the rounded ghost typing variants use radius/sm; every small variant draws body/small text; Layout & Theming names control/lg, control/md and control/sm for height; the 280 width is Figma only.
+
 All 189 variants were walked. Colour depends only on Flavour × State. Geometry depends only on Size × Shape, apart from stroke weight and alignment (which follow Flavour × State) and the binding slips listed in [Issues](#issues). So the two tables below cover every variant.
 
 ## API
@@ -204,13 +206,13 @@ Theme axes, from `tokens/manifest.json`:
 
 | Property | Type | Description |
 |---|---|---|
-| Size | Start width | Starts 280 wide and narrows to fit its container, and block fills it. 48 tall at large, 40 at medium and 36 at small. |
+| Size | Fixed | Figma only: the fixed 280 width. A component in Figma can't default to fill, so it is drawn at a set width. 280 is the minimum. Height is control/lg at large, control/md at medium and control/sm at small, 48, 40 and 36 as drawn. |
 | Padding and gap | Fixed | space/sm top and bottom, space/md left and right, with a space/2xs gap between the icons and the input. These hold at every size. |
 | Radius | Per Shape | radius/none when sharp, radius/sm when rounded and radius/pill when full. |
 | Surface | Per Flavour | interactive/neutral/background/default on default and gradient, interactive/ghost/background/default on ghost. Disabled moves each to its own disabled token. |
-| Border | Per Flavour | Default draws at 1px and focus at 2px. Gradient keeps those weights with foreground/gradient/start. Ghost holds every weight at zero, and its focus outline is optional so the container can carry focus instead. |
+| Border | Per Flavour | Default draws at stroke/thin and focus at stroke/thick. Gradient keeps those weights with foreground/gradient/start. Ghost holds every weight at zero, and its focus outline is optional so the container can carry focus instead. |
 | Text | Theming | 16px at large and medium, 14px at small. The colour changes with state, which States and Triggers sets out. |
-| Icons and trailing group | Fixed | Icons at Size=medium, 20 square. The trailing group hugs both controls or one, separated by a divider. Each control takes a target of roughly 36 square, the 20 glyph plus about 8 all round, which the 8 gap either side of the divider already leaves room for without the two targets meeting. |
+| Icons and trailing group | Fixed | Icons at Size=medium (control/icon-md), and Size=small in the small field. The trailing group hugs both controls or one, separated by a divider. Each control takes a target of roughly 36 square, the 20 glyph plus about 8 all round, which the 8 gap either side of the divider already leaves room for without the two targets meeting. |
 
 ## Designer clarifications
 
@@ -246,7 +248,7 @@ No blockers.
 - **The placeholder fails text contrast in Light:** 3.02:1 on the field and 2.78:1 behind ghost, against 4.5:1. Dark is 4.97:1 and 4.25:1.
 - **The resting border is close to invisible:** 1.40:1 against the page in Light and 2.37:1 in Dark, against 3:1 for an input boundary. The focus border passes at 3.22:1 and 3.58:1.
 - **Height is unbound on the default variant.** Large + sharp + default + enabled has no height token; every other large variant binds `control/lg`.
-- **Padding drift at medium + rounded.** It uses `space/3xs` block padding in two variants (default + enabled, gradient + enabled) and `space/sm` in the other 19. The metadata says `space/sm`.
+- (Resolved 2026-11-29: both rounded medium variants now use space/sm block padding like the rest.) **Padding drift at medium + rounded.** It uses `space/3xs` block padding in two variants (default + enabled, gradient + enabled) and `space/sm` in the other 19. The metadata says `space/sm`.
 - **Radius drift on rounded + typing + ghost.** These 3 variants bind `radius/element-sm` rather than `radius/sm`. The values are the same today, but the two will drift.
 - **The small typing group's icons render 20.** At small, the resting icons are 16, but the typing group's icons are set to small and still render 20.
 - **Ghost hover, selected and typing are invisible.** They set a border colour at zero weight, so hover on ghost shows no response at all.
@@ -265,7 +267,7 @@ No blockers.
 - **Resolved since 2026-10-14:** Figma's Input Text frame now carries `space/2xs` inline padding, as the designer clarification asked. The metadata's Layout row still describes only the gap.
 
 - Focus draws `stroke/thick` outside the field; every other border is inside. Selected returns to `stroke/thin` inside.
-- The width (280) is fixed in every variant in Figma. In code it is a start width, and block fills the container.
+- (Updated 2026-11-29: the metadata now marks the fixed 280 width as Figma only; 280 stays as the minimum.) The width (280) is fixed in every variant in Figma. In code it is a start width, and block fills the container.
 - State mixes interaction, content (filled) and settable (disabled) states. There's no read-only, error or loading state.
 - Trailing's `hasIcon` and `hasCancel` are string variants. It's public by name but used only here.
 - `control/md`'s description says 48px; it resolves to 40.

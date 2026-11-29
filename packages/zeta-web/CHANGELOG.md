@@ -1,5 +1,28 @@
 # @zebra-design-system/zeta-web
 
+## 0.10.0
+
+### Minor Changes
+
+- Sizing follows the updated specs (Figma, 29 Nov 2026), so components scale with the size tokens.
+  
+  - **Navigation Rail:** with no `railWidth` the wide rail now hugs its widest item, between a 208px floor and a
+    320px cap (`railMaxWidth` replaces the cap). It was a fixed 200px. In Zeta Web the default is 208px; it does not
+    hug, because that rail is a size container.
+  - **Navigation Rail Item:** `space/lg` above and below, a `space/3xs` gap when narrow, and the height hugs (52px).
+    The `control/lg` minimum is on width only.
+  - **Sub Menu Item:** `space/md` padding on all sides and no minimum height (48px, 44px nested).
+  - **Navigation Item:** the height hugs, with `space/md` above and below. Zeta Web's grid menu item drops its fixed
+    72px.
+  - **Filter Chip:** the height hugs a `control/icon-sm` label row plus `space/sm` padding (32px, was 36px in the web
+    components and React).
+  - **Notification Indicator:** every size is token bound (`control/icon-xxs`, `-sm`, `-md`).
+  - **Breadcrumb:** every crumb stands at `control/sm`.
+  - **Stepper Input:** the value fills the space between the buttons when the component is given a width; inline, it
+    keeps its own width.
+  - **Icon:** new `custom` size, with no token. It takes `--zds-icon-size` (`--icon-size` in Zeta Web) or the
+    inherited font size.
+
 ## 0.9.1
 
 ### Patch Changes

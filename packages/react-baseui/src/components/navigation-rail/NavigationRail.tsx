@@ -64,14 +64,16 @@ export interface NavigationRailProps
    */
   locked?: boolean;
   /**
-   * The wide rail's width. 200px by default (Figma's measure); the project
-   * sets its own as a CSS length or a number in px, or `"fill"` to take the
-   * width of the rail's container. The narrow icon rail is unaffected.
+   * The wide rail's width. Unset, it hugs its widest item, never narrower
+   * than 208px and never wider than `railMaxWidth`. The project sets its own
+   * as a CSS length or a number in px, or `"fill"` to take the width of the
+   * rail's container. The narrow icon rail is unaffected.
    */
   railWidth?: number | string;
   /**
    * Caps the wide rail's width; the narrow icon rail is unaffected. A CSS
-   * length, or a number in px. Wide labels truncate.
+   * length, or a number in px. Unset, a hugging rail stops at 320px. Wide
+   * labels truncate.
    */
   railMaxWidth?: number | string;
   /**
@@ -281,6 +283,7 @@ export const NavigationRail = React.forwardRef<HTMLElement, NavigationRailProps>
       data-mode={dark === null ? undefined : dark ? "dark" : "light"}
       data-divider={showDivider ? "" : undefined}
       data-fill={railWidth === "fill" ? "" : undefined}
+      data-rail-width={railWidth !== undefined && railWidth !== "fill" ? "" : undefined}
       style={{
         ...style,
         // Unset, the variables stay undeclared and the CSS falls back to no cap.

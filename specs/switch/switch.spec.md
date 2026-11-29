@@ -4,6 +4,8 @@ A single on or off toggle, a track with a thumb slider that switches between its
 
 Source: [Switch page](https://www.figma.com/design/IIMfLwyDF9xnwmpKpy8Kj7/switch?node-id=5655-893) · component set `5804:156` · extracted 2026-10-13 (re-extracted) · 6 variants
 
+**Updated 2026-11-29 from Figma:** width and height hug (no longer fixed); the thumb is control/xs with a locked aspect ratio; a Figma-only Thumb Placeholder sets the hugged width; Layout & Theming rows now name tokens.
+
 **Changed since the previous extraction:** the thumb is now a rectangle bound to `radius/pill` (it was an ellipse), and the Motion row was rewritten. A width-stretch line was added, and the lines about layout-driven/RTL movement and the focus ring were removed.
 
 ## API
@@ -21,7 +23,7 @@ Source: [Switch page](https://www.figma.com/design/IIMfLwyDF9xnwmpKpy8Kj7/switch
 
 **switch**
 - `off`: The track sits on interactive/selection/background/default and the thumb sits at the left. The icon slot nearest the thumb is covered.
-- `on`: The track switches to interactive/selection/background/pressed and the thumb slides 32px to the right. The thumb colour itself does not change between on and off.
+- `on`: The track switches to interactive/selection/background/pressed and the thumb slides to the right end. The thumb colour itself does not change between on and off.
 
 **hasIcons**
 - `true`: Shows both icon slots at the ends of the track.
@@ -37,12 +39,12 @@ No content inputs.
 
 ## Anatomy
 
-0. **root**: a fixed-size container (`measuredSizePx` 64 × 32) with radius `radius/pill` that clips its content. It uses horizontal layout with padding `space/2xs`, gap `space/sm` and cross-axis centred alignment. The main-axis alignment is `start` when off and `end` when on, and this is what moves the thumb. Border: `border/default` at `stroke/base`, inside, at rest; `border/focus` at `stroke/thick`, outside, when focused (see issues).
+0. **root**: a container that hugs its content (`measuredSizePx` 64 × 32) with radius `radius/pill` that clips its content. It uses horizontal layout with padding `space/2xs`, gap `space/sm` and cross-axis centred alignment. The thumb and a Figma-only Thumb Placeholder of the same size sit in flow and swap order between off and on, which is what moves the thumb. Border: `border/default` at `stroke/base`, inside, at rest; `border/focus` at `stroke/thick`, outside, when focused (see issues).
 1. **track**: "A rectangle sitting behind everything else. Its own colour depends on both State and Switch." Absolutely positioned and fills the root, with radius `radius/pill`.
    - **icons** (unnumbered wrapper): absolutely positioned and fills the root. Horizontal layout with padding `space/2xs`, space-between, centred. Visible when `hasIcons`. It sits above the track and below the thumb.
 2. **startIcon** (Figma "On Icon", left): "An instance swap slot, covered by the thumb when Switch is on." This is an Icon pinned to `Size=medium, Framed=false` (`renderedSizePx` 20), Rounded family. Colour is `foreground/inverse`, or `foreground/disabled` when disabled. *In the geometry it is covered when off and visible when on.*
 3. **endIcon** (Figma "Off Icon", right): "An instance swap slot, covered by the thumb when Switch is off." Same Icon setup and colour as startIcon. *In the geometry it is visible when off and covered when on.*
-4. **thumb**: "A circle that slides 32px between the two ends. Its own colour does not change between on and off, only between enabled and disabled." A rectangle with radius `radius/pill`, so it reads as a circle at rest and as a pill while it stretches. Its height is `control/xs` and its width is unbound (`measuredSizePx` 24 × 24). It is the only in-flow child, at `measuredOffsetPx` 4 when off and 36 when on.
+4. **thumb**: "A circle that slides between the two ends. Its own colour does not change between on and off, only between enabled and disabled." A rectangle with radius `radius/pill`, so it reads as a circle at rest and as a pill while it stretches. Its height is `control/xs` and its width is unbound (`measuredSizePx` 24 × 24). It is the only in-flow child, at `measuredOffsetPx` 4 when off and 36 when on.
 
 ## Variants
 
@@ -105,7 +107,7 @@ Theme axes, taken from `tokens/manifest.json`:
 
 **Don't**
 - Don't expect the thumb to change colour between on and off, only the track does. Rely on the track colour and the thumb's position together to show state.
-- Don't expect this component's own focus border to extend past its bounds, it is drawn inside the 64x32 footprint rather than around it.
+- Don't expect this component's own focus border to extend past its bounds, it is drawn inside the control's footprint rather than around it.
 
 ## Accessibility
 
@@ -120,11 +122,11 @@ Theme axes, taken from `tokens/manifest.json`:
 
 | Property | Type | Description |
 |---|---|---|
-| Width | Fixed | 64px, held fixed rather than hugging its content. |
-| Height | Fixed | 32px, held fixed. |
-| Padding | Fixed | 4px on every side of the track. |
-| Thumb | Fixed size, fixed travel | 24px across. Slides between x=4 at off and x=36 at on, 32px of travel. |
-| Icon size | Fixed | 20px square at each end, inside the same 4px padding as the thumb. |
+| Width | Hug | Hugs its content: two thumb widths, a space/sm gap and space/2xs padding each side, 64px as drawn. |
+| Height | Hug | Hugs the thumb plus space/2xs padding above and below, 32px as drawn. |
+| Padding | Token | space/2xs on every side of the track. |
+| Thumb | Token size | control/xs across, 24px as drawn. It travels one thumb width plus the space/sm gap, 32px as drawn. |
+| Icon size | Token | control/icon-md at each end, 20px as drawn, inset space/sm from the sides. |
 | Border | Fixed per State | 0 weight bound to border/default at rest, 2px bound to border/focus when focused, drawn inside the control’s own bounds so the overall size does not change. |
 
 ## Visual reference
@@ -149,10 +151,10 @@ No images are stored. Pull a fresh shot from these links:
 - **The Anatomy annotations swap the icon slots.** They say the left slot is covered when on and the right when off. The geometry, the Property Breakdown and Content & Slot all say the opposite. Trust the geometry.
 - **`control/xs` description drift.** Its description says "= 40px, source: scale/12", but it aliases scale/9, which resolves to 24px. The thumb height uses it.
 - **`stroke/base` description drift.** Its description says "= 1px", but it resolves to 0. That is why the rest border is invisible, which matches the metadata, but the name invites misuse.
-- **The thumb width is unbound** while its height is `control/xs`. If that token changes in some size mode, the thumb stops being a circle. The new stretch motion animates this same unbound width.
+- (Resolved 2026-11-29: the thumb's aspect ratio is locked, so the control/xs height sets the width too.) **The thumb width is unbound** while its height is `control/xs`. If that token changes in some size mode, the thumb stops being a circle. The new stretch motion animates this same unbound width.
 - **The stretch motion is underspecified.** The line "increases it’s width to 1.3" doesn't say whether 1.3 is a multiplier, when the peak happens within the 250ms, which edge stays anchored (or whether that mirrors in RTL), or which curve it uses. No stretched frame is modelled on the canvas.
 - **Two Motion intents were removed.** The lines saying the thumb moves by layout alignment (so it works at any size and in RTL) and that the focus ring doesn't animate are gone. The file still moves the thumb by alignment. Confirm the removals were deliberate.
-- **The root size (64 × 32) is raw**, with no token. It is recorded as a measurement.
+- (Resolved 2026-11-29: the root now hugs: two thumb widths (control/xs), a space/sm gap and space/2xs padding.) **The root size (64 × 32) is raw**, with no token. It is recorded as a measurement.
 - **The icon colour is undocumented.** It is set per state as a fill override on the nested glyph (`foreground/inverse` or `foreground/disabled`), and no metadata section mentions it.
 
 ### Note
@@ -163,7 +165,7 @@ No images are stored. Pull a fresh shot from these links:
 - The icon slots are swap-only, with no exposed property. Whether code exposes them as props is your call.
 - `switch` is naturally a boolean (`checked`) in code. `focus` should come from keyboard focus, not a prop. Hover, pressed and focus+disabled are not modeled anywhere. Figma's State order (disabled, enabled, focus) differs from the metadata's.
 - The on track uses an interaction-state token (`…/pressed`) to mean "selected". The thumb and track draw from different token families.
-- The root's gap (`space/sm`) has no visible effect, because only the thumb is in flow.
+- (Resolved 2026-11-29: the gap now separates the thumb from its Figma-only placeholder, which sets the hugged width.) The root's gap (`space/sm`) has no visible effect, because only the thumb is in flow.
 - `space/sm`, `space/2xs` and `stroke/thick` name stale source scale steps in their descriptions. Their px values still match.
 - The motion curve and duration are literals in the metadata. They now have a token: `animations/spring` (size collection, `250ms cubic-bezier(0.34, 1.36, 0.64, 1)`), shared with Segmented Control. The stretch's trailing curve has no token.
 - The accessibility text refers to a "[label]", but Switch has no label part, so the name must come from an external label.

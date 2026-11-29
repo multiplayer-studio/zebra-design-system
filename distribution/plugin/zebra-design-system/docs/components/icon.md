@@ -1,6 +1,6 @@
 # Icon
 
-> Wraps a single glyph from the icon library so it can be sized consistently and embedded in other components. Three sizes, plus an optional box that pads the glyph to a 40px touch target. Button, Icon Button, Dropdown, Search, Avatar, Top App Bar, Navigation Bar and Navigation Rail all embed it, and almost every one of them locks Size and Framed, leaving the glyph as the only decision. On its own it is decorative, the meaning has to come from somewhere else.
+> Wraps a single glyph from the icon library so it can be sized consistently and embedded in other components. Four token sizes and one custom size, plus an optional box that pads the glyph to a touch target. Button, Icon Button, Dropdown, Search, Avatar, Top App Bar, Navigation Bar and Navigation Rail all embed it, and almost every one of them locks Size and Framed, leaving the glyph as the only decision. On its own it is decorative, the meaning has to come from somewhere else.
 
 **Implementations:** `@zebra-design-system/react-baseui` · `@zebra-design-system/web-components` · `@zebra-design-system/zeta-web` (`<zeta-icon>`)
 
@@ -9,7 +9,7 @@
 | Prop | Type | Default | Values | Notes |
 |---|---|---|---|---|
 | `name` | slot | `verified` |  |  |
-| `size` | enum | `small` | `xsmall` `small` `medium` `large` |  |
+| `size` | enum | `small` | `xsmall` `small` `medium` `large` `custom` |  |
 | `framed` | boolean | `false` |  |  |
 
 ## When and how to use
@@ -46,8 +46,8 @@
 
 | Property | Sizing | Guidance |
 |---|---|---|
-| Size | Fixed per Size | 16px at small, 20px at medium, 28px at large, always square. |
-| Framed box | Fixed | 40px square when Framed is true, bound to control/target-min, at every Size. The glyph keeps its own size and is centred inside. |
+| Size | Token per Size | control/icon-xs, -sm, -md and -lg (12, 16, 20 and 28px), always square. The icon keeps its aspect ratio, so binding the width to the token sets the height too. Custom has no token and takes the size you give it. |
+| Framed box | Fixed | 40px square when Framed is true, bound to control/target-min. 24px at xsmall, bound to control/xs. Custom has no framed variant. The glyph keeps its own size and is centred inside. |
 | Padding | None | Zero on every variant. With Framed off the frame hugs the glyph, with Framed on the space comes from centring inside the fixed box rather than from padding. |
 | Fill and radius | None | The framed box has no fill and no corner radius, so Framed adds room and nothing visible. |
 | Colour | Inherited | Not bound on this component. The glyph takes the foreground token of whatever embeds it. |

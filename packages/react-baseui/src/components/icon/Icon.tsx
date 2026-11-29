@@ -3,13 +3,15 @@ import { iconGlyphs, iconFamily, type IconStyle } from "@zebra-design-system/ico
 import type { IconName } from "@zebra-design-system/icons/names";
 
 export type { IconName, IconStyle };
-export type IconSize = "xsmall" | "small" | "medium" | "large";
+export type IconSize = "xsmall" | "small" | "medium" | "large" | "custom";
 
 const BOX: Record<IconSize, string> = {
   xsmall: "var(--control-icon-xs)",
   small: "var(--control-icon-sm)",
   medium: "var(--control-icon-md)",
   large: "var(--control-icon-lg)",
+  // custom: no token (spec, Size=custom). Takes --zds-icon-size, or the inherited font-size.
+  custom: "var(--zds-icon-size, 1em)",
 };
 
 // The framed box: a 40px touch target, except xsmall's 24px (control/xs), as Figma draws it.
@@ -18,6 +20,8 @@ const FRAME: Record<IconSize, string> = {
   small: "var(--control-target-min)",
   medium: "var(--control-target-min)",
   large: "var(--control-target-min)",
+  // custom has no framed variant (spec); the box stays the glyph's own.
+  custom: "var(--zds-icon-size, 1em)",
 };
 
 export interface IconProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "children"> {

@@ -59,14 +59,14 @@ describe("zeta-chips (spec)", () => {
       await expect(`${(el.shadowRoot?.querySelector(".icon") as HTMLElement).getBoundingClientRect().width}px`).to.equal(v(el, "--control-icon-xs"));
     });
 
-    it("holds the filter chip at 32px, switching padding and gap when active", async () => {
+    it("hugs the filter chip around a control/icon-sm row, switching only the gap when active", async () => {
       const el = await fixture<ZetaFilterChip>(html`<zeta-filter-chip>Stock</zeta-filter-chip>`);
       await expect(chipOf(el).getBoundingClientRect().height).to.equal(32);
       await expect(getComputedStyle(chipOf(el)).paddingTop).to.equal(v(el, "--space-sm"));
       el.active = true;
       await elementUpdated(el);
       await expect(chipOf(el).getBoundingClientRect().height).to.equal(32);
-      await expect(getComputedStyle(chipOf(el)).paddingTop).to.equal(v(el, "--space-2xs"));
+      await expect(getComputedStyle(chipOf(el)).paddingTop).to.equal(v(el, "--space-sm"));
       await expect(getComputedStyle(chipOf(el)).columnGap).to.equal(v(el, "--space-sm"));
     });
 

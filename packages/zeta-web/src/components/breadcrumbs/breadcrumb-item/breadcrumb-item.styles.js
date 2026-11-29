@@ -7,6 +7,8 @@ export default css`
     display: flex;
     align-items: center;
     gap: var(--space-md);
+    /* Every crumb stands at control/sm, so a full trail and a collapsed one are the same height (spec). */
+    min-height: var(--control-sm);
     -webkit-tap-highlight-color: transparent;
   }
 

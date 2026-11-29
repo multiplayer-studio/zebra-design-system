@@ -22,7 +22,7 @@ Never edit these files by hand — CI diffs them against the specs.
 - [File Upload](./file-upload.md) — A drop zone with a Select files button, and the list of chosen files beneath it. The component never uploads anything. I
 - [Filter Chip](./filter-chip.md) — Lets someone narrow a set of content by switching criteria on and off, such as categories in a list of results. Use them
 - [Global Header](./global-header.md) — The bar across the top of an application, carrying the product’s identity at the leading edge, navigation and search in 
-- [Icon](./icon.md) — Wraps a single glyph from the icon library so it can be sized consistently and embedded in other components. Three sizes
+- [Icon](./icon.md) — Wraps a single glyph from the icon library so it can be sized consistently and embedded in other components. Four token 
 - [Icon Button](./icon-button.md) — Triggers an action from a single glyph, with no text label. Square at every size, and it carries the same eleven flavour
 - [Inline Banner](./inline-banner.md) — A status message placed inside the content it is about: a form, a card, a panel. It sits in the flow at its container's 
 - [Input](./input.md) — The full field assembly, a label above, the field itself and a hint below, stacked and spaced as one unit. Type chooses 
@@ -33,7 +33,7 @@ Never edit these files by hand — CI diffs them against the specs.
 - [Navigation Drawer](./navigation-drawer.md) — The app's destinations in a tall panel at the edge of the screen, opened from a menu button. Modal slides over the page 
 - [Navigation Item](./navigation-item.md) — A single destination inside a Navigation Bar, shown as an icon above a label with an optional badge. It is the content t
 - [Navigation Rail](./navigation-rail.md) — A vertical navigation column for the edge of a desktop view, made of a narrow icon rail and a sub menu panel beside it. 
-- [Navigation Rail Item](./navigation-rail-item.md) — A single destination in a Navigation Rail, shown as a glyph in a square target or, in the wide form, a glyph and label o
+- [Navigation Rail Item](./navigation-rail-item.md) — A single destination in a Navigation Rail, shown as a glyph in a compact target or, in the wide form, a glyph and label 
 - [Notification Indicator](./notification-indicator.md) — Marks that something is waiting on whatever it is pinned to, optionally with a count. Size decides whether that count is
 - [Notification Item](./notification-item.md) — A single entry in a notification list, carrying who or what it came from, a title and message, an optional attachment, a
 - [Pagination](./pagination.md) — A horizontal bar of page controls, first/previous/next/last jump buttons, a row of page number indicators, and an option

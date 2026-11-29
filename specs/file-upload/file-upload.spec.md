@@ -4,6 +4,8 @@ A drop zone with a Select files button, and the list of chosen files beneath it.
 
 Source: https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=8286-923 (page "File Upload") · extracted 2026-11-17
 
+**Updated 2026-11-29 from Figma:** File Upload Item hugs its height in every variant; the 480 width is Figma only.
+
 Values are token names; they resolve in [tokens/](../../tokens/). Literals are measurements (suffixed Px) and the exceptions in Issues.
 
 ## API
@@ -155,7 +157,7 @@ Status changes are announced politely as the name and the status, never each per
 
 | Property | Type | Description |
 |---|---|---|
-| Size | Fills width, fixed height | The row takes the list's width and the name truncates. A ring row stands 74 tall at every status, while a bar row grows to 98, and to 112 on error. |
+| Size | Fills width, hugs height | The row takes the list's width and the name truncates. Height hugs the content. As drawn, a ring row stands 74 tall at every status, while a bar row grows to 98, and to 112 on error. |
 | Padding | Fixed | space/md around the row and between the indicator, the body and the controls. space/xs between the name and the meta line. |
 | Radius | Per Shape | radius/md on the row when rounded and radius/none when sharp. The file indicator stays radius/sm and its badge radius/xs in both. |
 | Border | Per Status | 1 wide on border/subtle, turning border/error when the row has failed. |
@@ -229,7 +231,7 @@ The Select files button is the keyboard path. It is described by the headline an
 
 | Property | Type | Description |
 |---|---|---|
-| Width | Fills container | The zone and the rows take the container's width. The zone centres its content. |
+| Width | Fills container | The zone and the rows take the container's width. Figma only: the fixed 480 width. A component in Figma can't default to fill, so it is drawn at a set width. The zone centres its content. |
 | Padding | Fixed | space/xl above and below and space/lg at the sides inside the zone, with space/sm between its parts. space/md between the zone and the list. |
 | Radius | Per Shape | radius/md on the zone and the file rows when rounded, radius/none when sharp. The Select files button carries Button's own radius/element-sm. |
 | Border | Per State | 1 wide, dashed on border/default. It turns solid border/focus while dragging, and dashed border/error on error. |
@@ -266,4 +268,4 @@ The Select files button is the keyboard path. It is described by the headline an
 - File Indicator has no description or metadata frame.
 - File Indicator's unknown type shows a fixed "?", not bound to Extension.
 - Status and error glyphs carry their status colour in Figma. As font glyphs they take currentColor from the label beside them.
-- Both components are 480Px wide in Figma. The metadata says they fill their container.
+- (Updated 2026-11-29: the metadata now marks the 480 width as Figma only.) Both components are 480Px wide in Figma. The metadata says they fill their container.

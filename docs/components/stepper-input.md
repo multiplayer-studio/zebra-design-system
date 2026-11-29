@@ -42,12 +42,12 @@
 
 | Property | Sizing | Guidance |
 |---|---|---|
-| Width | Fixed per Size | 168px at medium, 184px at large. Grows by exactly the amount the two buttons grow, the value area stays the same width. |
-| Height | Fixed per Size, hug for Hint | 40px at medium, 48px at large, plus 24px and an 8px gap when Hint is on. |
-| Gap | Fixed | 8px between the step control and the hint text when both are present. |
-| Value width | Fixed | 72px at both sizes, with 12px padding on the left and the top only. |
+| Width | Fill or inline | Not fixed. Figma only: the fixed width on the component. A component in Figma can't default to fill, so it is drawn at a set width. As a block it fills the space it is given. Inline it sits at its drawn width, 168px at medium and 184px at large. The two buttons keep their size and the value area takes the rest. |
+| Height | Token per Size, hug for Hint | control/md at medium and control/lg at large, 40 and 48px as drawn, plus the hint line and a space/sm gap when Hint is on. |
+| Gap | Fixed | space/sm between the step control and the hint text when both are present. |
+| Value width | Fill | Fills the space between the two buttons, 72px as drawn, a space/sm gap from each. It is an Input / Text, padded space/sm top and bottom and space/md at the sides. |
 | Value type | Fixed | 16px IBM Plex Sans Regular, 24px line height. Unchanged between medium and large. |
-| Button radius | Fixed per Rounded | 0 square for false, 4px for true. Set on the two step buttons only, not on the control’s outer edge. |
+| Button radius | Fixed per Rounded | radius/none for false. For true, radius/element-sm on the two step buttons and radius/sm on the value field. |
 
 ## Accessibility
 

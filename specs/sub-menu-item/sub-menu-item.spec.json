@@ -12,6 +12,7 @@
       "metadataFrameId": "4762:6931",
       "url": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=3453-54275",
       "extractedAt": "2026-10-21",
+      "revision": "Updated 2026-11-29 from Figma: padding is space/md on all sides (space/xl on the left when nested); height hugs with no minimum (48 unnested, 44 nested as drawn).",
       "variantCount": 10,
       "defaultVariant": "State=default, Disabled=false, Nested=false",
       "extractionNote": "Re-extracted 2026-10-21 after designer updates to the page. Same set (3453:54275, same key), same 10 variants, same property ids, defaults and component description, and the same metadata frame (4762:6931) with identical text; every variant re-read to depth 12 and diffed: no structural, token or copy change. Specced on its own, not as a subcomponent of Navigation Rail (specs/navigation-rail): it is public with its own key, it has its own Sub Menu Item Metadata frame, and the rail's metadata defers to that frame. The nested Icon, Notification Indicator and Caret Indicator read through their own sets."
@@ -151,13 +152,13 @@
       "id": "root",
       "kind": "container",
       "number": 1,
-      "role": "Row — The outer frame. Fills the width of the slot it sits in and holds a minimum height, so rows in a list line up whatever they contain.",
+      "role": "Row — The outer frame. Fills the width of the slot it sits in and hugs its height.",
       "layout": {
         "direction": "horizontal",
         "gap": "space/sm",
         "padding": {
-          "top": "space/xxs",
-          "bottom": "space/xxs",
+          "top": "space/md",
+          "bottom": "space/md",
           "left": "space/md (nested: space/xl)",
           "right": "space/md"
         },
@@ -368,7 +369,7 @@
     "dimension": [
       "control/lg",
       "space/none",
-      "space/xxs",
+      "space/2xs",
       "space/sm",
       "space/md",
       "space/xl",
@@ -512,18 +513,18 @@
     },
     {
       "property": "Height",
-      "type": "Hug with a floor",
-      "description": "48px, held up by a control/lg minimum so the target never drops below it."
+      "type": "Hug",
+      "description": "Hugs its content: 48px unnested and 44px nested as drawn. No minimum height is set."
     },
     {
       "property": "Padding",
       "type": "Fixed per Nested",
-      "description": "4px (space/xxs) top and bottom throughout. 12px (space/md) left and right unnested, with the left edge stepping to 24px when nested."
+      "description": "space/md on all four sides unnested. Nested, the left edge steps to space/xl."
     },
     {
       "property": "Gap",
       "type": "Fixed",
-      "description": "8px (space/sm) between the icon, the label, the badge and the caret."
+      "description": "space/md between the icon and the label. space/sm between that pair, the badge and the caret."
     },
     {
       "property": "Radius",
@@ -612,7 +613,7 @@
     {
       "severity": "warn",
       "source": "metadata vs extracted",
-      "detail": "Layout & Theming says the gap is space/sm between icon, label, badge and caret. The icon and label sit in their own group with gap space/md; space/sm applies between that group, the badge and the caret."
+      "detail": "Resolved 2026-11-29: the metadata now says space/md between the icon and the label, and space/sm between that pair, the badge and the caret. Was: Layout & Theming says the gap is space/sm between icon, label, badge and caret. The icon and label sit in their own group with gap space/md; space/sm applies between that group, the badge and the caret."
     },
     {
       "severity": "warn",

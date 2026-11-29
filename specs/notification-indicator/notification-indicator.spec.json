@@ -11,6 +11,7 @@
       "metadataFrameId": "6413:741",
       "url": "https://www.figma.com/design/ygOr6iyTBCNEMI62lqKDp1/Message-prompt?node-id=3719-6256",
       "extractedAt": "2026-10-22",
+      "revision": "Updated 2026-11-29 from Figma: all three sizes are bound to control/icon tokens; large takes its height from control/icon-md with no vertical padding.",
       "variantCount": 3,
       "defaultVariant": "Size=large",
       "extractionNote": "Re-extracted 2026-10-15 (first extraction 2026-09-23, when the page had no metadata frame). The Badges page now holds five independent components with their own metadata frames; the other four are specced under specs/badges/. All 3 variants read in-file as token signatures; the text node's line height probed separately. Since the first extraction: a metadata frame now exists, the large radius is now bound (radius/pill), and the count's colour is foreground/on-strong. Re-verified against ygOr6iyTBCNEMI62lqKDp1 on 2026-10-22: properties, padding and token bindings unchanged."
@@ -112,7 +113,7 @@
           "size": "large",
           "surround.size": "min width control/icon-lg, hugs the value",
           "measuredPx": "28 x 20",
-          "padding": "3 (raw) top and bottom, space/xxs left and right",
+          "padding": "3 (raw) top and bottom, space/2xs left and right",
           "value": "shown",
           "figmaNode": "3719:6260"
         }
@@ -130,10 +131,13 @@
       "foreground/on-strong"
     ],
     "dimension": [
-      "space/{none,xxs}",
+      "space/{none,2xs}",
       "radius/pill",
       "stroke/base",
-      "control/icon-lg"
+      "control/icon-lg",
+      "control/icon-xxs",
+      "control/icon-sm",
+      "control/icon-md"
     ],
     "typography": [
       "indicator/medium"
@@ -210,13 +214,13 @@
   "layoutTheming": [
     {
       "property": "Size",
-      "type": "Fixed per Size",
-      "description": "28 by 20 at large, a 16 square at medium and an 8 dot at small."
+      "type": "Token per Size",
+      "description": "large is control/icon-md tall with a control/icon-lg minimum width (28 by 20). medium is a control/icon-sm square (16). small is a control/icon-xxs dot (8)."
     },
     {
       "property": "Padding",
       "type": "Per Size",
-      "description": "space/xxs left and right at large with 3 above and below. medium and small carry none, because their content is centred inside a fixed square."
+      "description": "space/2xs left and right at large with 3 above and below. medium and small carry none, because their content is centred inside a fixed square."
     },
     {
       "property": "Radius",
@@ -258,7 +262,7 @@
     {
       "severity": "warn",
       "source": "structure (gaps)",
-      "detail": "The large size's top and bottom padding is a raw 3 with no token (the metadata states 3 as intended), and the medium (16) and small (8) squares have no size tokens. Large binds its minimum width to control/icon-lg."
+      "detail": "Resolved 2026-11-29: every size is token bound: small is control/icon-xxs, medium control/icon-sm, large control/icon-md tall with a control/icon-lg minimum width. Large has no top or bottom padding. Was: The large size's top and bottom padding is a raw 3 with no token (the metadata states 3 as intended), and the medium (16) and small (8) squares have no size tokens. Large binds its minimum width to control/icon-lg."
     },
     {
       "severity": "warn",

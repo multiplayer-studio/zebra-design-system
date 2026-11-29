@@ -4,6 +4,8 @@ A vertical navigation column for the edge of a desktop view, made of a narrow ic
 
 Source: [Navigation Rail page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=3182-237) · set 3453:54061 · extracted 2026-10-21, updated 2026-11-20 for Show Divider, and for modes no longer locked by default
 
+**Updated 2026-11-29 from Figma:** the main rail hugs its items: control/lg plus space/md each side when narrow, and its expanded items or a defined Rail Width when wide. railWidth's default is now hug, between a 208px minimum and railMaxWidth, which now defaults to 320px (code change needed; the hugged width is measured when items change). Figma still draws the wide rail fixed.
+
 The page has seven public components (43 variants) and three metadata frames, the same sets, node ids and frames as on 2026-10-20 (none added or removed). They are split like this:
 
 > **Changed in Figma since 2026-10-20:** the metadata adds a code-only `shape` property and says the Sub Menu Header's sub elements inherit the rail's shape; Sub Menu Header's `sub page` variant now uses an Icon Button for its back arrow, with a `space/sm` gap to the title. Everything else on the page is structurally unchanged.
@@ -33,8 +35,8 @@ The page has seven public components (43 variants) and three metadata frames, th
 | `shape` | enum (code only, not in Figma) | rounded, sharp | `rounded` | corner shape of every nested component (`radius/sm` / `radius/none`) |
 | `inverse` | boolean (code only, not in Figma) | false, true | `false` | the rail's shade: the page's mode, or the opposite shade when true |
 | `locked` | boolean (code only, not in Figma) | false, true | `false` | keeps the default or set mode, whatever the page's mode |
-| `railWidth` | length or `fill` (code only) | CSS length, px number, or `fill` | `200px` | sets the wide rail's width, or fills its container |
-| `railMaxWidth` | length (code only, not in Figma) | CSS length or px number | unset | caps the wide rail (Figma's 200px); the narrow rail is unaffected |
+| `railWidth` | length or `fill` (code only) | CSS length, px number, or `fill` | hug | sets the wide rail's width, or fills its container |
+| `railMaxWidth` | length (code only, not in Figma) | CSS length or px number | `320px` | caps the wide rail; the narrow rail is unaffected |
 | `subMenuMaxWidth` | length (code only, not in Figma) | CSS length or px number | unset | caps the hugged sub menu; a cap below 240px lowers the minimum |
 | `menuSlot` | slot | Navigation Rail Item, Divider | — | menuSlot |
 | `footerSlot` | slot | Navigation Rail Item, Divider | — | footerSlot |
@@ -62,9 +64,9 @@ The page has seven public components (43 variants) and three metadata frames, th
 
 **locked** (code only): false: "Adapts the mode to the page’s mode" · true: "Locks the rail mode to the default or set theme-mode on the component, irrespective of the page mode (AAA-AA still propagates)"
 
-**railWidth** (code only): The wide rail's width is tentative; the project sets it, or `fill` takes its container's width. 200px is the default.
+**railWidth** (code only): The wide rail's width is tentative; the project sets it, or `fill` takes its container's width. By default it hugs its widest item, never narrower than 208px and never wider than Rail Max Width.
 
-**railMaxWidth** (code only): none: "Code only. The wide rail is 200px." · length: "Caps the wide rail's width. Labels that no longer fit end in an ellipsis. The narrow rail is not affected."
+**railMaxWidth** (code only): 320px (default): "Code only. The default cap. A hugging rail never grows past it." · length: "Caps the wide rail's width. Labels that no longer fit end in an ellipsis. The narrow rail is not affected."
 
 **subMenuMaxWidth** (code only): none: "Code only. The sub menu sizes to its content, never narrower than 240px." · length: "Caps the sub menu's width. Rows that no longer fit end in an ellipsis. A cap below 240px also lowers the 240px minimum."
 
@@ -90,7 +92,7 @@ Values anywhere in this document are token names. The only literals are inside v
 
 Root: horizontal, gap `space/none`, padding `space/none`, fill `surface/section`. Hugs its width (313Px narrow, 441Px wide with the divider, min-width 72Px). Its height is drawn fixed at 991Px and should fill in use.
 
-1. **Main Rail**: "The icon column, holding the header, the action, the menu list and the footer. Its width is what changes between the two Expanded variants." Vertical, gap `space/md`, padding `space/card` top/bottom and `space/md` left/right. Fixed width × fill height; clips. It measures 72Px narrow and 200Px wide; the wide width is a default that railWidth changes.
+1. **Main Rail**: "The icon column, holding the header, the action, the menu list and the footer. It hugs its items, so its width changes between the two Expanded variants." Vertical, gap `space/md`, padding `space/card` top/bottom and `space/md` left/right. Fixed width × fill height; clips. It measures 72Px narrow and 200Px wide; the wide width is a default that railWidth changes.
    - **header**: Navigation Header, Type=avatar, Expanded matching the rail.
    - **headerAction** (visible when `showHeaderAction`): glyph `add-circle-outline`.
      - Narrow: an Icon Button (Size=large, Shape=rounded, Flavour=primary), square at `control/lg`.
@@ -264,7 +266,7 @@ All three use `animations/smooth` (ease-in-out, 250ms). Turn motion off under pr
 
 - **Motion**: every opening and closing uses `animations/smooth`, the caret's turn included. **In code:** width (rail, panel) and height (group rows) transition once per change, never on first render. Labels and panel content keep their final layout and are clipped by the moving edge, so text never reflows or wraps mid-animation. The Caret Indicator takes smooth inside the rail through its `--zds-caret-indicator-motion` hook and keeps its spring elsewhere.
 - **Collapse / expand layout**: glyphs stay in place while the rail widens or narrows; only the edge moves, clipping the labels. **In code:** the narrow layout takes over only after the width has finished narrowing. The wide item's glyph starts where the narrow item centres it, which is `space/lg` on desktop. The header action is one Button in both forms, and its label shrinks first so the glyph stays centred.
-- **Width change**: "Expanded and Show Sub menu both change the component's overall width. Whatever sits beside the rail has to absorb the difference, so plan the page for every width you intend to ship."
+- **Width change**: "Expanded and Show Sub menu both change the component's overall width. Whatever sits beside the rail has to absorb the difference, so plan the page for every width you intend to ship. The hugged width is measured when the items change, never on hover, selection or a badge."
 - **Truncated labels**: "Sub menu labels that don't fit end in an ellipsis. Hovering a cut-off label for 3 seconds shows it in full in a tooltip; keyboard focus shows it at once. Labels that fit show no tooltip, and the tooltip is not announced a second time to screen readers."
 - **Caret**: "Carets turn a single glyph rather than swapping between two. Figma shows each end state with its own glyph; build one glyph that rotates, on animations/smooth inside the rail."
 - **Vertical fill**: "The menu list takes whatever height is left between the header block and the footer, so the footer stays pinned to the bottom however many items sit above it."
@@ -299,7 +301,7 @@ All three use `animations/smooth` (ease-in-out, 250ms). Turn motion off under pr
 
 | Property | Type | Description |
 |---|---|---|
-| Width | Hug | "The narrow rail is 72px and the wide rail 200px; Rail Max Width can cap the wide rail. The sub menu sizes to its content: as wide as its widest top-level row or its header, never narrower than 240px, and all rows share that width. A Collapsible Menu Item never makes it wider. Sub Menu Max Width can cap it. Figma draws the sub menu at a fixed 240px; build it to size to its content." |
+| Width | Hug | "The narrow rail hugs its collapsed items: control/lg plus space/md each side. The wide rail hugs its widest item between a 208px minimum and Rail Max Width, 320px by default, or takes the width Rail Width defines. Both figures are literals: no width token exists yet. Figma can't show this yet: it draws the wide rail at 208px around fixed-width items. The sub menu sizes to its content: as wide as its widest top-level row or its header, never narrower than 240px, and all rows share that width. A Collapsible Menu Item never makes it wider. Sub Menu Max Width can cap it. Figma draws the sub menu at a fixed 240px; build it to size to its content." |
 | Height | Fill | "Fills its parent, drawn at 991px. The icon rail and the panel both fill it, and the menu list absorbs the space left between the header block and the footer." |
 | Rail padding | Fixed | "12px on all four sides of the icon rail, space/md left and right and space/card top and bottom, with a space/md gap between the header, the action, the menu list and the footer." |
 | Item spacing | Fixed | "space/2xs between items in both the menu list and the footer. The Menu Slot adds space/2xs of horizontal padding of its own." |
@@ -319,8 +321,8 @@ Owner decisions made after the Figma extraction. Each one overrides or adds to w
 | `shape` / `shape` | `rounded`, `sharp` | `rounded` | Sets the corners of everything inside the rail: rail items, sub menu rows, Collapsible Menu Items, the header action, and the buttons in both headers (including the back button). Rounded uses `radius/sm`, sharp uses `radius/none`. The rail's own edges never change. |
 | `inverse` / `inverse` | true, false | false | The rail follows the page's mode. `inverse` shows the opposite shade instead: dark on a light page, light on a dark one. AA or AAA still follows the page, and everything inside the rail follows the rail. |
 | `locked` / `locked` | true, false | false | Keeps the rail dark, or light with `inverse`, whatever the page's mode. AA or AAA still follows the page. The metadata doesn't name the default mode or this combination; this is the code's choice, to confirm. |
-| `railWidth` / `rail-width` | a CSS length, a number in px, or `fill` | 200px | Sets the width of the wide rail, or fills its container. The narrow rail is not affected. |
-| `railMaxWidth` / `rail-max-width` | a CSS length, or a number in px | none | Caps the width of the wide rail (normally 200px). The narrow rail is not affected. Labels that no longer fit end in an ellipsis. |
+| `railWidth` / `rail-width` | a CSS length, a number in px, or `fill` | hug | Sets the width of the wide rail, or fills its container. The narrow rail is not affected. |
+| `railMaxWidth` / `rail-max-width` | a CSS length, or a number in px | 320px | Caps the width of the wide rail. The narrow rail is not affected. Labels that no longer fit end in an ellipsis. |
 | `subMenuMaxWidth` / `sub-menu-max-width` | a CSS length, or a number in px | none | Caps the width of the sub menu. Rows that no longer fit end in an ellipsis. A cap below 240px also lowers the 240px minimum. |
 
 ### Sub menu width

@@ -4,6 +4,8 @@ A row in the Navigation Rail's sub menu panel, with a leading glyph, a label, an
 
 Source: [Sub Menu Item set](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=3453-54275) on the Navigation Rail page · extracted 2026-10-21
 
+**Updated 2026-11-29 from Figma:** padding is space/md on all sides (space/xl on the left when nested); height hugs with no minimum (48 unnested, 44 nested as drawn).
+
 > **Re-extracted 2026-10-21: no change in Figma.** Same set, variants, properties, description, tokens and metadata text as 2026-10-20. Two things carry over or are new from the rail: the owner decision that the caret rotates one glyph on `animations/spring`, and the rail's code-only `shape` property, which should drive this row's corner radius (see Issues).
 
 This is a separate spec, not a subcomponent of [Navigation Rail](../navigation-rail/navigation-rail.spec.md), for three reasons:
@@ -53,7 +55,7 @@ Values anywhere in this document are token names. The only literals are inside v
 
 ## Anatomy
 
-1. **Row** (root): "The outer frame. Fills the width of the slot it sits in and holds a minimum height, so rows in a list line up whatever they contain."
+1. **Row** (root): "The outer frame. Fills the width of the slot it sits in and hugs its height."
    - Horizontal, gap `space/sm`, radius `radius/sm`.
    - Padding: `space/2xs` top and bottom, `space/md` on the right, and `space/md` on the left (`space/xl` when nested).
    - Min height `control/lg`. The min width is unbound.
@@ -143,9 +145,9 @@ All 17 names resolve in `tokens/`, and both glyphs are in the font.
 | Property | Type | Description |
 |---|---|---|
 | Width | Fill | "Fills the slot it sits in, drawn at 184px. It does not hug its label, so rows in a list are all the same width." |
-| Height | Hug with a floor | "48px, held up by a control/lg minimum so the target never drops below it." |
-| Padding | Fixed per Nested | "space/xs top and bottom throughout. space/md left and right unnested, with the left edge stepping to 24px when nested." |
-| Gap | Fixed | "space/sm between the icon, the label, the badge and the caret." |
+| Height | Hug | "Hugs its content: 48px unnested and 44px nested as drawn. No minimum height is set." |
+| Padding | Fixed per Nested | "space/md on all four sides unnested. Nested, the left edge steps to space/xl." |
+| Gap | Fixed | "space/md between the icon and the label. space/sm between that pair, the badge and the caret." |
 | Radius | Fixed | "radius/sm on every variant." |
 | Icon and caret | Fixed | "Both 16px, the icon an Icon at Size=small and the caret a Caret Indicator in its horizontal direction." |
 | Badge | In flow | "A 16px Notification Indicator at Size=medium, sitting between the label and the caret rather than overhanging the row." |
@@ -174,7 +176,7 @@ It shares this set's property ids but has only four variants (State hover/select
 **Warn**
 - **The badge is the drifted Notification Indicator copy.** All 10 variants use 2837:1489 at Size=medium, not the specced set 3719:6256. The copy has a `stroke/thin` ring and a `foreground/inverse` count, among other differences ([navigation-bar duplicateCheck](../navigation-bar/navigation-bar.spec.md)). Build the badge from specs/notification-indicator.
 - **Badge visibility is double-bound.** The Badge frame follows Show Badge, but the indicator inside it follows Show Leading Icon. So the badge shows only when both are on, and hiding the icon hides the badge. In code, bind it to `showBadge` alone.
-- **Gap.** The metadata says `space/sm` sits between the icon, label, badge and caret. In fact the icon and label are grouped with `space/md` between them; `space/sm` separates that group, the badge and the caret.
+- (Resolved 2026-11-29: the metadata now says space/md between the icon and the label, and space/sm between that pair, the badge and the caret.) **Gap.** The metadata says `space/sm` sits between the icon, label, badge and caret. In fact the icon and label are grouped with `space/md` between them; `space/sm` separates that group, the badge and the caret.
 - **Double alpha.** The hover, pressed and selected tokens already resolve to translucent primitives (alpha 5, 10 and 5), and Figma adds a paint opacity of 0.05, 0.1 and 0.1 on top. Use the tokens alone in code.
 - **Padding text (2026-11-06).** The metadata now says space/xs, but the rows bind `space/2xs`, the real 4px. The build follows the binding.
 - **Orphaned older set.** The Sub Menu Item set 3404:28070 is still referenced. See above.

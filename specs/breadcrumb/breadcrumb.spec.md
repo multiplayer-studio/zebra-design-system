@@ -4,6 +4,8 @@ Shows where a page sits in the hierarchy, as a trail of links ending on the curr
 
 Source: [Breadcrump page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=7662-814) · component set `7667:447` · extracted 2026-11-01 · 10 variants · default `Collapsed=false, Shape=rounded, Flavour=default, Open=false`
 
+**Updated 2026-11-29 from Figma:** every crumb stands at control/sm, so a full trail and a collapsed one are the same height.
+
 > **No blockers, 6 warnings.** See [Issues](#issues).
 
 ## API
@@ -210,7 +212,7 @@ Every token resolves in the export, and glyphs `chevron-right`, `more-horizontal
 
 | Property | Type | Description |
 |---|---|---|
-| Size | Hug | Hugs the trail. A collapsed trail stands at control/sm, because of the overflow control, so it is taller than a full one. |
+| Size | Hug | Hugs the trail. Every crumb stands at control/sm, so a full trail and a collapsed one are the same height. |
 | Direction | Row, wrapping | Crumbs and separators in a row, space/md apart. Wrapped lines sit space/2xs apart. |
 | Crumb | Tokenised | body/medium, with space/sm between icon and label. foreground/secondary, foreground/link on hover, foreground/primary when current. |
 | Icon | Set to small | foreground/primary in every state. foreground/link on an accent current page. |
@@ -239,7 +241,7 @@ Every token resolves in the export, and glyphs `chevron-right`, `more-horizontal
 - *structure vs metadata*: Direction says wrapping, but the set does not wrap. The metadata states this, so it is intended. space/2xs is bound for the wrapped lines.
 - *structure*: Collapsed=false repeats across both shapes with no visible change, because there is no overflow control to reach.
 - *metadata*: items, maxItems, label, overflowLabel and portalContainer exist in the Property Breakdown only. Figma has nothing to bind them to.
-- *metadata*: control/sm, space/xs and surface/overlay are named by the metadata and belong to nested components, so this page binds none of them directly.
+- (Updated 2026-11-29: _Breadcrumb Item now binds its height to control/sm, so a full trail and a collapsed one are the same height.) *metadata*: control/sm, space/xs and surface/overlay are named by the metadata and belong to nested components, so this page binds none of them directly.
 - *metadata*: No Theming row exists in Layout & Theming Intents. The Do and Don't picture areas are empty.
 - *metadata*: No motion, by the metadata's own statement.
 - *structure*: The page is named Breadcrump. The component and boards are Breadcrumb.

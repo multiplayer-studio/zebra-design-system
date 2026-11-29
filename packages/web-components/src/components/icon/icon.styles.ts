@@ -34,6 +34,11 @@ export default css`
   :host([size="large"]) {
     --zds-icon-box: var(--control-icon-lg);
   }
+  /* custom: no token (spec, Size=custom). The glyph takes --zds-icon-size,
+     or the host's own font-size when that is not set. */
+  :host([size="custom"]) {
+    --zds-icon-box: var(--zds-icon-size, 1em);
+  }
 
   /* ---- framed: fixed 40px touch target, glyph keeps its own size ---- */
   :host([framed]) {

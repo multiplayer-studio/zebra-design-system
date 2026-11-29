@@ -4,6 +4,8 @@ Offers a contextual action, or stands for an item someone can discard, such as a
 
 Source: [Chip page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=5122-2783) · component set `5161:4423` · extracted 2026-10-26 · 52 variants · default `State=default, disabled=false, Rounded=true, active=false, Color=neutral`
 
+**Updated 2026-11-29 from Figma:** no structural change; the metadata now matches the padding, gap and xsmall leading icon, and marks the focus and disabled size difference as Figma only.
+
 > **No blockers, 6 warnings.** See [Issues](#issues). One of three chips on the Chip page, each with its own board and metadata frame (see also [input-chip](../input-chip/input-chip.spec.md), [filter-chip](../filter-chip/filter-chip.spec.md)).
 
 ## API
@@ -47,7 +49,7 @@ Values anywhere in this document are token names. The only literals are inside v
 
 ## Internal variations & content inputs
 
-**Leading glyph** (via the nested Icon's Name swap): any glyph in `packages/icons`, default `star`. "An Icon at Size=small, shipped swapped to Star. The swap runs through the Icon's own Name property, so the glyph can be changed per instance, while visibility is the one thing the chip itself surfaces." Not a chip property in Figma; an `icon` glyph-name input is the natural shape in code.
+**Leading glyph** (via the nested Icon's Name swap): any glyph in `packages/icons`, default `star`. "An Icon at Size=xsmall, shipped swapped to Star. The swap runs through the Icon's own Name property, so the glyph can be changed per instance, while visibility is the one thing the chip itself surfaces." Not a chip property in Figma; an `icon` glyph-name input is the natural shape in code.
 
 ## Anatomy
 
@@ -102,10 +104,10 @@ Theme axes (from tokens/manifest.json): palette Light / Dark; size Desktop / Mob
 |---|---|---|---|
 | default | — | — | interactive/neutral/background/default behind a 1px inside border, interactive/neutral/border/default on neutral and per Color otherwise. |
 | hover | Pointer over the chip | — | Background moves to interactive/neutral/background/hover. Nothing else changes. |
-| focus | Keyboard focus | — | Background moves to interactive/neutral/background/focused and the border becomes 2px focus/outline drawn outside. The chip is also 2px shorter than at rest, which looks like a drafting slip rather than an intended change. |
+| focus | Keyboard focus | — | Background moves to interactive/neutral/background/focused and the border becomes 2px focus/outline drawn outside. Figma only: the chip measures 2px shorter than at rest. In code the outline does not change the height. |
 | selected | State set to selected | — | Background moves to interactive/neutral/background/selected. Border, icon and label are unchanged. |
 | dragged | Chip being reordered | — | Background moves to interactive/neutral/background/pressed. |
-| disabled | disabled set to true | — | Background becomes interactive/neutral/background/disabled, the label drops to the disabled foreground, the border is removed, and the chip is 2px shorter than at rest. |
+| disabled | disabled set to true | — | Background becomes interactive/neutral/background/disabled, the label drops to the disabled foreground, the border is removed, and in Figma only the chip measures 2px shorter than at rest. |
 
 - **Motion:** "Figma stores no timing and no transition is authored. Every state change is a flat swap of fill, border or text colour."
 - **Action:** "Nothing in the set records what the chip does or what happens afterwards. An assist chip is a trigger, and the result belongs entirely to the implementation."
@@ -116,7 +118,7 @@ Theme axes (from tokens/manifest.json): palette Light / Dark; size Desktop / Mob
 | Property | Type | Description |
 |---|---|---|
 | Label | text property | Plain text set per instance, defaulting to Label. Phrase it as the action itself. |
-| Leading Icon | nested Icon, toggled by Show Leading Icon | An Icon at Size=small, shipped swapped to Star. The swap runs through the Icon's own Name property, so the glyph can be changed per instance, while visibility is the one thing the chip itself surfaces. |
+| Leading Icon | nested Icon, toggled by Show Leading Icon | An Icon at Size=xsmall, shipped swapped to Star. The swap runs through the Icon's own Name property, so the glyph can be changed per instance, while visibility is the one thing the chip itself surfaces. |
 | Remove control | nested Icon, toggled by Discardable | A Close icon after the label, shown when Discardable is on. It takes the label colour. |
 
 ## Usage
@@ -143,13 +145,13 @@ Theme axes (from tokens/manifest.json): palette Light / Dark; size Desktop / Mob
 
 | Property | Type | Description |
 |---|---|---|
-| Size | Hug width, fixed height | 30 tall at rest and 28 at focus and disabled. The width hugs the label and icons. |
-| Padding and gap | Fixed | space/xs on all sides and no gap. The label sits in its own frame padded space/2xs left and right, which spaces it from the icon and the remove control. |
+| Size | Hug | Hugs its content. Figma only: focus measures 2px shorter, because its outline sits outside the chip, and disabled does too, because it has no border. In code the height is the same in every state, and the focus outline is drawn around the chip without changing it. |
+| Padding and gap | Fixed | space/xs top and bottom, space/sm left and right, with a space/3xs gap. The label sits in its own frame padded space/2xs left and right, which spaces it from the icon and the remove control. |
 | Radius | Per Rounded | "radius/pill when true and radius/none when false." |
 | Fill | Per state | "interactive/neutral/background at default, hover, focused, selected and disabled, with pressed reused for dragged." |
 | Border | Per state | "1px inside at rest, interactive/neutral/border/default on neutral and border/success, warning, info or error per Color. Focus swaps to 2px focus/outline drawn outside. Disabled carries none." |
 | Label | Theming | "indicator/medium. interactive/neutral/foreground/default on neutral, feedback/success, warning, info or error foreground per Color, and the disabled token when disabled." |
-| Leading icon | Fixed | "Icon at Size=small, 16 square." |
+| Leading icon | Fixed | "Icon at Size=xsmall, bound to control/icon-xs. The remove control stays at Size=small." |
 | Colour overrides | Per Color, or per instance in code | "Color sets the border and the label. In code, foreground, background and border each accept a colour token on top, so one kind of item can hold one colour across a view." |
 
 Visual reference: [component set](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=5161-4423) · [metadata](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=5689-822) · [default](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=5161-4424) · [focus](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=5161-4436) · [disabled](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=5161-4433) · [green](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=7074-1278) · [orange](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=7074-1359) · [blue](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=7074-1440) · [red](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=7074-1521)
@@ -157,9 +159,9 @@ Visual reference: [component set](https://www.figma.com/design/hvRmnZZOZrmTW0wf8
 ## Issues
 
 **Warn**
-- **Leading icon size.** Metadata says Icon Size=small, 16 square. The set uses Icon Size=xsmall at `control/icon-xs`.
-- **Padding and gap.** Metadata says space/xs on all sides and no gap. The root has `space/sm` left and right and a `space/3xs` gap.
-- **Height jumps between states.** 30px at rest, 28px at focus and disabled. The 1px inside border counts in layout; the outside focus border and the missing disabled border don't. Build one height with the border kept out of layout.
+- (Resolved 2026-11-29: the metadata now says Size=xsmall on control/icon-xs.) **Leading icon size.** Metadata says Icon Size=small, 16 square. The set uses Icon Size=xsmall at `control/icon-xs`.
+- (Resolved 2026-11-29: the metadata now says space/xs top and bottom, space/sm left and right and a space/3xs gap.) **Padding and gap.** Metadata says space/xs on all sides and no gap. The root has `space/sm` left and right and a `space/3xs` gap.
+- (Updated 2026-11-29: the metadata marks the 2px difference Figma only: in code the height is the same in every state.) **Height jumps between states.** 30px at rest, 28px at focus and disabled. The 1px inside border counts in layout; the outside focus border and the missing disabled border don't. Build one height with the border kept out of layout.
 - **Colour overrides are code only.** Figma has no matching property, so designers get the five Color presets only, and no preset changes the fill.
 - **active has one value.** Copied from Filter Chip and unfinished; omitted from the API.
 - **selected on an action chip.** The metadata questions it; leave it out of code until design confirms a use.

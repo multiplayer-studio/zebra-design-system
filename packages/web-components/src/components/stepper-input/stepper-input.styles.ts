@@ -27,9 +27,13 @@ export default css`
   }
 
   /* ---- control row: decrement · value · increment, gap space/sm ---------- */
+  /* Fill or inline (spec, updated 2026-11-29): the row takes the host's
+     width and the value takes what the buttons leave. With no width set the
+     host hugs, so the value sits at its own width. */
   .row {
     display: flex;
     align-items: center;
+    align-self: stretch;
     gap: var(--space-sm);
   }
 
@@ -40,7 +44,7 @@ export default css`
      input-field's :host([shape="rounded"]). Same in the React package. */
   .value {
     --zds-input-radius: var(--radius-none);
-    flex: none;
+    flex: 1 0 auto;
     /* Figma's fixed 72px has no token (spec warn): the box fits the widest
        bound (--zds-stepper-input-chars, in ch of the value's own font, plus the
        field's padding and border), never narrower than 2 × control/sm (72px at

@@ -13,6 +13,9 @@ export default css`
     align-items: center;
     gap: var(--space-md);
     min-inline-size: 0;
+    /* Every crumb stands at control/sm, so a full trail and a collapsed one
+       are the same height (spec, updated 2026-11-29). */
+    min-block-size: var(--control-sm);
   }
 
   :host([hidden]) {

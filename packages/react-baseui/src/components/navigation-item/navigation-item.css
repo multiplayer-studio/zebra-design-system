@@ -22,11 +22,9 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-sm);
-  padding: var(--space-sm) var(--space-lg);
-  /* Figma's fixed 72px height is a raw value with no token (spec issue).
-     control-lg is the nearest control token; it is a floor, the icon + gap +
-     label + padding set the real height, and every item shares it. */
-  min-height: var(--control-lg);
+  /* Height hugs: icon, gap, label and space/md above and below (spec,
+     updated 2026-11-29). Nothing fixes it. */
+  padding: var(--space-md) var(--space-lg);
   border-radius: var(--radius-none);
 
   /* --- colour: active x disabled x interaction state ------------------ */
