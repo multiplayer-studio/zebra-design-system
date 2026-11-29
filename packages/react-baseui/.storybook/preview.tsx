@@ -14,7 +14,7 @@ const themed: Decorator = (Story, ctx) => {
   const scope = {
     "data-theme-mode": mode,
     "data-theme-ext": extension,
-    "data-size-mode": breakpoint.replace(/^desktop-/, ""),
+    "data-size-mode": breakpoint,
   };
 
   // Portalled menus mount on <body>, outside this wrapper, so the root carries the scope too, as an app's would.
@@ -46,7 +46,7 @@ const preview: Preview = {
       },
     },
     mode: {
-      description: "Light / dark — sets data-theme-mode",
+      description: "Colour mode — sets data-theme-mode",
       defaultValue: "light",
       toolbar: {
         title: "Mode", icon: "circlehollow", dynamicTitle: true,
@@ -59,13 +59,12 @@ const preview: Preview = {
       },
     },
     breakpoint: {
-      description: "Size/typography mode — sets data-size-mode",
+      description: "Size mode (breakpoint, condensed or gloved) — sets data-size-mode",
       defaultValue: "desktop",
       toolbar: {
-        title: "Breakpoint", icon: "mobile", dynamicTitle: true,
+        title: "Size", icon: "grow", dynamicTitle: true,
         items: [
           { value: "desktop", title: "Desktop" },
-          { value: "desktop-compact", title: "Desktop Compact" },
           { value: "tablet", title: "Tablet" },
           { value: "mobile", title: "Mobile" },
           { value: "condensed", title: "Condensed" },

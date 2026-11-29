@@ -56,7 +56,7 @@ legacy set and the Zebra set ever share another. (Legacy `--radius-xl` is also s
 | Dark from the OS | `@media (prefers-color-scheme: dark) { :root }` |
 | Explicit theme | `[data-theme="light"]`, `[data-theme="dark"]` |
 | Brand extension | `[data-brand="<name>"]`, combined with each theme three ways |
-| Breakpoint | `[data-breakpoint="mobile" \| "tablet" \| "desktop-compact"]` |
+| Breakpoint | `[data-breakpoint="mobile" \| "tablet" \| "condensed" \| "gloved"]` |
 
 Every scope re-declares every token whose value changes in it, dependents
 included, so a nested `data-theme="light"` inside a dark area fully restores
@@ -66,7 +66,7 @@ shows the brand's light values; set `data-theme` explicitly with a brand.
 ## In Storybook
 
 The toolbar has the same menus as `packages/web-components`: **Extension** (Base, Companion), **Mode**
-(Light, Dark) and **Breakpoint** (Desktop, Desktop Compact, Tablet, Mobile). A decorator in
+(Light, Dark) and **Breakpoint** (Desktop, Tablet, Mobile, Condensed, Gloved). A decorator in
 `.storybook/preview.tsx` sets `data-brand`, `data-theme` and `data-breakpoint` on the preview's `<html>`, so check a
 component under each before calling it done. In a URL: `&globals=mode:dark;extension:companion`.
 

@@ -42,7 +42,7 @@ const preview: Preview = {
       },
     },
     mode: {
-      description: "Light / dark — adds a mode-* class",
+      description: "Colour mode — adds a mode-* class",
       defaultValue: "light",
       toolbar: {
         title: "Mode",
@@ -57,14 +57,13 @@ const preview: Preview = {
       },
     },
     breakpoint: {
-      description: "Size/typography mode — adds a bp-* class",
+      description: "Size mode (breakpoint, condensed or gloved) — adds a bp-* class",
       defaultValue: "desktop",
       toolbar: {
-        title: "Breakpoint",
-        icon: "mobile",
+        title: "Size",
+        icon: "grow",
         items: [
           { value: "desktop", title: "Desktop" },
-          { value: "desktop-compact", title: "Desktop Compact" },
           { value: "tablet", title: "Tablet" },
           { value: "mobile", title: "Mobile" },
           { value: "condensed", title: "Condensed" },

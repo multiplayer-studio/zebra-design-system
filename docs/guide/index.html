@@ -349,12 +349,12 @@
         <table class="plain">
           <thead><tr><th>Package</th><th>Version</th><th>Where</th></tr></thead>
           <tbody>
-            <tr><td><code>@zebra-design-system/tokens</code></td><td>0.4.0</td><td rowspan="6">Live on the repo's git distribution branches — <code>npm i "git+https://github.com/multiplayer-studio/zebra-design-system.git#dist/tokens"</code> (latest) or <code>#tokens-v0.3.0</code> (pinned); deployed by <code>scripts/deploy-dist-branches.mjs</code>, rules in <code>DISTRIBUTION.md</code>. The git branches are the only pre-npm source. npm publish still waits on the <code>@zebra-design-system</code> org and <code>NPM_TOKEN</code>.</td></tr>
+            <tr><td><code>@zebra-design-system/tokens</code></td><td>0.4.1</td><td rowspan="6">Live on the repo's git distribution branches — <code>npm i "git+https://github.com/multiplayer-studio/zebra-design-system.git#dist/tokens"</code> (latest) or <code>#tokens-v0.3.0</code> (pinned); deployed by <code>scripts/deploy-dist-branches.mjs</code>, rules in <code>DISTRIBUTION.md</code>. The git branches are the only pre-npm source. npm publish still waits on the <code>@zebra-design-system</code> org and <code>NPM_TOKEN</code>.</td></tr>
             <tr><td><code>@zebra-design-system/icons</code></td><td>0.2.1</td></tr>
             <tr><td><code>@zebra-design-system/patterns</code></td><td>0.5.0</td></tr>
-            <tr><td><code>@zebra-design-system/react-baseui</code></td><td>0.11.0</td></tr>
-            <tr><td><code>@zebra-design-system/web-components</code></td><td>0.11.0</td></tr>
-            <tr><td><code>@zebra-design-system/zeta-web</code></td><td>0.11.0</td></tr>
+            <tr><td><code>@zebra-design-system/react-baseui</code></td><td>0.11.1</td></tr>
+            <tr><td><code>@zebra-design-system/web-components</code></td><td>0.11.1</td></tr>
+            <tr><td><code>@zebra-design-system/zeta-web</code></td><td>0.11.1</td></tr>
           </tbody>
         </table>
       </div>
@@ -378,7 +378,7 @@
           <tbody>
             <tr><td>AAA in <code>web-components</code></td><td>Avatar initials and System Banner fail. React already has both fixes.</td></tr>
             <tr><td>AAA in <code>zeta-web</code></td><td>Same two failures, and legacy components ignore AAA modes until they move to Zebra tokens.</td></tr>
-            <tr><td>Condensed and Gloved are size modes</td><td>Changed 29 November 2026: both moved from extensions to modes of the size and typography collections. Use <code>bp-condensed</code> and <code>bp-gloved</code>; <code>ext-condensed</code> no longer exists. Released in tokens 0.4.0 and libraries 0.11.0, and in the Review example above and the Storybook Breakpoint menus. One size mode applies at a time, so neither combines with Tablet, Mobile or Compact.</td></tr>
+            <tr><td>Condensed and Gloved are size modes</td><td>Changed 29 November 2026: both moved from extensions to modes of the size and typography collections. Use <code>bp-condensed</code> and <code>bp-gloved</code>; <code>ext-condensed</code> no longer exists. Released in tokens 0.4.0 and libraries 0.11.0, and in the Review example above and the Storybook Breakpoint menus. One size mode applies at a time, so neither combines with Tablet or Mobile. The Desktop Compact mode was removed from Figma and is no longer emitted; use Condensed.</td></tr>
             <tr><td>Dark error colour</td><td>Dark <code>status/error/default</code> is now <code>negative/50</code>, following Figma. White text on it is 3.11:1, so eight Zeta Web contrast tests fail for negative buttons, indicators, labels and the urgent pill.</td></tr>
             <tr><td>Target extension</td><td>Removed from Figma on 17 November 2026. It is gone from <code>tokens/</code>, the packages' CSS and the Storybook toolbars as of tokens 0.2.0.</td></tr>
             <tr><td>Stepper</td><td>Built from <code>specs/stepper</code> in all three packages. Grey rail-step labels are below AA contrast, as designed.</td></tr>
@@ -840,12 +840,12 @@
       when: "A designer or developer asks you to check something, or a build is ready for sign-off.",
       steps: [
         { text: "Open the same story in each Storybook. The three should match wherever the spec does." },
-        { text: "Use the toolbar to switch Extension, Mode and Breakpoint. Try Light, Dark and Desktop Compact at the least." },
+        { text: "Use the toolbar to switch Extension, Mode and Size. Try Light, Dark and Condensed at the least." },
         { text: "Hover, focus with the Tab key and press each control. Static screenshots never show these states." },
         { say: "Compare Select across all three Storybooks in light and dark, and list every difference from specs/select." }
       ],
       example: "ex-review",
-      done: ["Matches the spec in Light and Dark", "Hover and focus states checked by hand", "Nothing clipped at Desktop Compact"],
+      done: ["Matches the spec in Light and Dark", "Hover and focus states checked by hand", "Nothing clipped at Condensed"],
       trouble: [
         ["A colour doesn't change with the theme", "The component has a hard-coded value. Send it to Change a component."],
         ["Stories are under Experimental", "They have no spec yet and must not be used in product. See Experimental Figma Build."]
@@ -1007,7 +1007,7 @@
       steps: [
         { say: "Run pnpm check in web-components and react-baseui, and pnpm run check in zeta-web." },
         { say: "Run the AAA contrast sweep on all three Storybooks and report each library's clean stories and root causes." },
-        { say: "Run the Desktop Compact sweep on all three Storybooks and list anything clipped or overflowing." },
+        { say: "Run the Condensed sweep on all three Storybooks and list anything clipped or overflowing." },
         { text: "Treat a sweep as a list of causes. Many failures usually share a few roots." }
       ],
       example: "ex-checks",
@@ -1242,7 +1242,7 @@
     var pick = function (axis) { return function (v) { chosen[axis] = v === "none" ? "" : v; apply(); }; };
     segmented("c-ext", [{ value: "none", label: "Base" }, { value: "ext-companion", label: "Companion" }], "none", pick("ext"));
     segmented("c-mode", [{ value: "mode-light", label: "Light" }, { value: "mode-dark", label: "Dark" }, { value: "mode-aaa-light", label: "AAA Light" }, { value: "mode-aaa-dark", label: "AAA Dark" }], "mode-light", pick("mode"));
-    segmented("c-size", [{ value: "none", label: "Desktop" }, { value: "bp-desktop-compact", label: "Compact" }, { value: "bp-tablet", label: "Tablet" }, { value: "bp-mobile", label: "Mobile" }, { value: "bp-condensed", label: "Condensed" }, { value: "bp-gloved", label: "Gloved" }], "none", pick("size"));
+    segmented("c-size", [{ value: "none", label: "Desktop" }, { value: "bp-tablet", label: "Tablet" }, { value: "bp-mobile", label: "Mobile" }, { value: "bp-condensed", label: "Condensed" }, { value: "bp-gloved", label: "Gloved" }], "none", pick("size"));
     apply();
 
     var modes = [["Light", "mode-light"], ["Dark", "mode-dark"], ["AAA Light", "mode-aaa-light"], ["AAA Dark", "mode-aaa-dark"]];

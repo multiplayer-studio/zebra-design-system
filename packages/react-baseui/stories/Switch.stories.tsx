@@ -135,7 +135,7 @@ export const ThemingCascade: Story = {
     );
     return (
       <div style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))" }}>
-        {["", "mode-dark", "ext-companion", "ext-companion mode-dark", "ext-target", "ext-target mode-dark"].map((c) => (
+        {["", "mode-dark", "ext-companion", "ext-companion mode-dark"].map((c) => (
           <Panel key={c} cls={c} label={c} />
         ))}
       </div>

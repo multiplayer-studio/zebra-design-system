@@ -1,5 +1,15 @@
 # @zebra-design-system/tokens
 
+## 0.4.1
+
+### Patch Changes
+
+- The Desktop Compact mode was removed from Figma, and 0.11.0 already stopped emitting `bp-desktop-compact`
+  (`data-size-mode="compact"`, `data-breakpoint="desktop-compact"`) without saying so. Use `bp-condensed`. This release
+  removes what was left of it: the stale `base/size/desktop-compact.json` and `base/typography/desktop-compact.json`, the
+  Storybook menu entry, and the stale `tokens/extensions.css` in the web components package, which still carried the
+  removed `target` and `condensed` extensions and was not part of `index.css`.
+
 ## 0.4.0
 
 ### Minor Changes

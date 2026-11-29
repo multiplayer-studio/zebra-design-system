@@ -74,7 +74,7 @@ function getActionsForRole(role: string, disabled: boolean): ZetaTableLegacyActi
 function createStatusBadge(text: string, color: string, bg: string): HTMLElement {
   const badge = document.createElement("span");
   badge.textContent = text;
-  badge.style.cssText = `display:inline-flex; align-items:center; padding:var(--spacing-0-5) var(--spacing-small); border-radius:var(--spacing-medium); font:var(--body-x-small); font-weight:var(--medium); color:${color}; background:${bg};`;
+  badge.style.cssText = `display:inline-flex; align-items:center; padding:var(--space-3xs) var(--spacing-small); border-radius:var(--spacing-medium); font:var(--body-x-small); font-weight:var(--medium); color:${color}; background:${bg};`;
   return badge;
 }
 
@@ -105,7 +105,7 @@ const STAR_OUTLINE_PATH =
 function createStarButton(filled: boolean): HTMLElement {
   const btn = document.createElement("button");
   btn.title = filled ? "Unstar" : "Star";
-  btn.style.cssText = "background:none; border:none; cursor:pointer; padding:var(--spacing-0-5); display:inline-flex; align-items:center;";
+  btn.style.cssText = "background:none; border:none; cursor:pointer; padding:var(--space-3xs); display:inline-flex; align-items:center;";
 
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 24 24");

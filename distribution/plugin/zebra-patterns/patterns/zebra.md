@@ -74,7 +74,7 @@ Component names are the names of the Zebra component specs. Tokens are written a
 | compact (width) | `bp-mobile` on an ancestor |
 | medium (width) | `bp-tablet` on an ancestor |
 | expanded (width) | The default. No class. |
-| compact (density) | `bp-desktop-compact` or `bp-condensed` |
+| compact (density) | `bp-condensed` on an ancestor |
 | touch target size | `--control-target-min` |
 | gloved target size | `--control-lg` |
 | contrast floors | Met by the semantic colour pairs. `mode-aaa-light` and `mode-aaa-dark` are the higher-contrast scheme. |

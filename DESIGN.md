@@ -56,8 +56,8 @@ Shape is decided once, at the page, and flows down. This is the rule to internal
 | Primitives | `primitives` | Value | No. Raw scale, hidden. |
 | Palette | `palette` | Light, Dark | No. Theme layer under semantics. |
 | Semantics | `semantics` | Base | **Yes.** Colour roles. |
-| Size | `size` | Desktop, Mobile, Tablet, Desktop Compact, Gloved, Condensed | **Yes.** Space, radius, control, stroke, shadow, motion. |
-| Typography | `typography` | Desktop, Tablet, Mobile, Desktop Compact, Gloved, Condensed | **Yes.** Type steps. |
+| Size | `size` | Desktop, Mobile, Tablet, Gloved, Condensed | **Yes.** Space, radius, control, stroke, shadow, motion. |
+| Typography | `typography` | Desktop, Tablet, Mobile, Gloved, Condensed | **Yes.** Type steps. |
 
 **Extensions** override a parent collection and change nothing else: `companion` (palette), `target` (primitives and palette).
 

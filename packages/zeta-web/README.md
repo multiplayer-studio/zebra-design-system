@@ -23,7 +23,7 @@ Set these on any element, usually `<html>`; everything inside follows:
 | `data-theme` | `light`, `dark` | Colour mode. Without it the OS preference decides. |
 | `data-contrast` | `more`, `less` | Contrast of the legacy tokens. |
 | `data-brand` | `companion`, `target`, `condensed` | A Zebra brand extension. Set `data-theme` with it. |
-| `data-breakpoint` | `mobile`, `tablet`, `desktop-compact` | Size and typography mode. Desktop when absent. |
+| `data-breakpoint` | `mobile`, `tablet`, `condensed`, `gloved` | Size and typography mode. Desktop when absent. |
 
 The Zebra tokens are generated from `tokens/` at the repo root with `pnpm run tokens`. Storybook's toolbar has the same Extension, Mode and Breakpoint menus as `packages/web-components`, setting `data-brand`, `data-theme` and `data-breakpoint`.
 

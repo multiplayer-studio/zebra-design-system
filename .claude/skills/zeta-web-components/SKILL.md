@@ -126,9 +126,9 @@ Zeta Web themes with **attributes**, not classes:
 
 - `data-theme="light" | "dark"` — and the OS dark preference when no
   `data-theme` is set.
-- `data-brand="companion" | "condensed"` — the Zebra brand
+- `data-brand="companion"` — the Zebra brand
   extensions.
-- `data-breakpoint="mobile" | "tablet" | "desktop-compact"`.
+- `data-breakpoint="mobile" | "tablet" | "condensed" | "gloved"`.
 
 A spec that locks a component to one mode (System Banner is locked to Dark)
 sets the attribute on the host in `connectedCallback`

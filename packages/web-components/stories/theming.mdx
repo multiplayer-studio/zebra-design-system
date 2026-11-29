@@ -37,8 +37,6 @@ palette or primitive: that is what breaks theming.
   between the two — 79 of 90. Semantics are mode-free, so they never need a
   second copy.
 - `ext-companion` redeclares the 6 palette entries companion overrides.
-- `ext-target` redeclares 17 palette entries **and** 10 primitives, because
-  that extension overrides both layers. Nothing else has to know.
 
 Because the layers reference each other, overriding `--palette-brand-primary-default`
 alone silently re-themes every semantic token that points at it — background,
@@ -58,18 +56,27 @@ So all of these work:
 
 ```html
 <html class="mode-dark">            <div class="ext-companion">…</div>
-<div class="ext-target">            <section class="mode-dark">…</section>
+<div class="ext-companion">         <section class="mode-dark">…</section>
 <button class="ext-companion mode-dark">Label</button>
 ```
 
 To switch back inside a themed subtree, use the explicit counterpart —
 `mode-light` — rather than relying on removing a class.
 
-## Breakpoints
+## Size modes
 
-`size` and `typography` have four modes (Desktop, Desktop Compact, Tablet,
-Mobile). Almost nothing varies between them: only `container/default` and
-`shape`. They are exposed as `bp-*` classes.
+`size` and `typography` have five modes, exposed as `bp-*` classes. One applies
+at a time.
+
+| Mode | Class | What it is for |
+|---|---|---|
+| Desktop | none (the default) | The base scale. |
+| Tablet | `bp-tablet` | Tablet widths. |
+| Mobile | `bp-mobile` | Phone widths. |
+| Condensed | `bp-condensed` | Dense screens: smaller controls and type. |
+| Gloved | `bp-gloved` | Gloved hands: a 64px minimum target, with larger controls and type. |
+
+In the toolbar they are the **Size** menu.
 
 They are **not** wired to media queries, because the breakpoint widths
 themselves are not in the token file — `scale/container/*` gives the container

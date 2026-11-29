@@ -12,7 +12,7 @@ import { createLitRenderer } from "cem-plugin-better-lit-types/storybook";
 setCustomElementsManifest(customElements);
 
 /**
- * The same three menus as packages/web-components' Storybook (Extension, Mode, Breakpoint), set as the attributes the
+ * The same three menus as packages/web-components' Storybook (Extension, Mode, Size), set as the attributes the
  * token layers select on, on the preview's root element so every story and docs page inherits them. The defaults
  * (Base, Desktop) remove their attribute.
  */
@@ -46,7 +46,7 @@ const preview: Preview = {
       },
     },
     mode: {
-      description: "Light / dark — sets data-theme",
+      description: "Colour mode — sets data-theme",
       defaultValue: "light",
       toolbar: {
         title: "Mode",
@@ -61,14 +61,13 @@ const preview: Preview = {
       },
     },
     breakpoint: {
-      description: "Size/typography mode — sets data-breakpoint",
+      description: "Size mode (breakpoint, condensed or gloved) — sets data-breakpoint",
       defaultValue: "desktop",
       toolbar: {
-        title: "Breakpoint",
-        icon: "mobile",
+        title: "Size",
+        icon: "grow",
         items: [
           { value: "desktop", title: "Desktop" },
-          { value: "desktop-compact", title: "Desktop Compact" },
           { value: "tablet", title: "Tablet" },
           { value: "mobile", title: "Mobile" },
           { value: "condensed", title: "Condensed" },

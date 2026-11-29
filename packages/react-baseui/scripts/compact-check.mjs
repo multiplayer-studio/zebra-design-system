@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * EXPERIMENT: measures Desktop Compact against Desktop on every Storybook story.
+ * EXPERIMENT: measures Condensed against Desktop on every Storybook story.
  *
  *   node scripts/compact-check.mjs [--url=http://localhost:6021] [--filter=button] [--concurrency=6]
  *
@@ -69,7 +69,7 @@ await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
   while (queue.length) {
     const story = queue.shift();
     const desktop = await measure(context, story, "desktop");
-    const compact = await measure(context, story, "desktop-compact");
+    const compact = await measure(context, story, "condensed");
     const before = new Set(desktop.clipped ?? []);
     rows.push({
       id: story.id, title: story.title, desktop: desktop.height, compact: compact.height,

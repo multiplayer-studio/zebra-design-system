@@ -102,7 +102,7 @@ Every toolbar has the same three menus, which is how you compare a component acr
 |---|---|
 | Extension | Base, Companion |
 | Mode | Light, Dark, AAA Light, AAA Dark |
-| Breakpoint | Desktop, Desktop Compact, Tablet, Mobile |
+| Size mode | Desktop, Tablet, Mobile, Condensed, Gloved |
 
 Stories live in `packages/web-components/stories/`, `packages/react-baseui/stories/` and `packages/zeta-web/src/stories/`. Components with no spec yet appear under `Experimental/` and must not be used in product.
 
@@ -114,7 +114,7 @@ Theming is CSS only, with no provider and no re-render. Set it on any ancestor a
 |---|---|---|---|
 | Colour | `.mode-light`, `.mode-dark`, `.mode-aaa-light`, `.mode-aaa-dark` | `data-theme-mode="light"`, `dark`, `aaa-light`, `aaa-dark` | `data-theme="…"`, same values |
 | Brand | `.ext-companion` | `data-theme-ext="…"`, same values | `data-brand="…"`, same values |
-| Size | `.bp-desktop-compact`, `.bp-tablet`, `.bp-mobile`, `.bp-condensed`, `.bp-gloved` | `data-size-mode="compact"`, `tablet`, `mobile`, `condensed`, `gloved` | `data-breakpoint="desktop-compact"`, `tablet`, `mobile`, `condensed`, `gloved` |
+| Size | `.bp-tablet`, `.bp-mobile`, `.bp-condensed`, `.bp-gloved` | `data-size-mode="tablet"`, `mobile`, `condensed`, `gloved` | `data-breakpoint="tablet"`, `mobile`, `condensed`, `gloved` |
 
 ```html
 <div class="ext-companion mode-dark">
@@ -230,7 +230,7 @@ pnpm run storybook --ci -p 6010    # leave running, then in a second terminal:
 node ../../.claude/skills/zeta-web-components/scripts/hover-shot.mjs components-accordion--accordion 300,158
 ```
 
-**AAA contrast and Desktop Compact sweeps.** These visit every story in a running Storybook. They live in `packages/react-baseui` but work on any of the three. Both `react-baseui` and `zeta-web` must be installed, because they borrow axe and Playwright from those packages. Always pass `--url`, because the default is port 6021.
+**AAA contrast and Condensed sweeps.** These visit every story in a running Storybook. They live in `packages/react-baseui` but work on any of the three. Both `react-baseui` and `zeta-web` must be installed, because they borrow axe and Playwright from those packages. Always pass `--url`, because the default is port 6021.
 
 ```bash
 cd packages/react-baseui

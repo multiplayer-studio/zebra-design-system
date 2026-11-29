@@ -92,8 +92,6 @@ export const ThemingCascade: Story = {
       ${panel("mode-dark", "mode-dark")}
       ${panel("ext-companion", "ext-companion")}
       ${panel("ext-companion mode-dark", "ext-companion mode-dark")}
-      ${panel("ext-target", "ext-target")}
-      ${panel("ext-target mode-dark", "ext-target mode-dark")}
     </div>`;
   },
 };
@@ -101,14 +99,14 @@ export const ThemingCascade: Story = {
 /** A theme scope set on an ancestor reaches every descendant, including into shadow roots. */
 export const NestedScopes: Story = {
   render: () => html`
-    <div class="ext-target" style="padding:16px;background:var(--surface-page);color:var(--foreground-primary);border:1px solid var(--border-default);border-radius:8px">
-      <div style="font:500 12px/1.4 system-ui;opacity:.7;margin-bottom:8px">ext-target (outer)</div>
-      <zds-button shape="rounded">Inherits target</zds-button>
+    <div class="ext-companion" style="padding:16px;background:var(--surface-page);color:var(--foreground-primary);border:1px solid var(--border-default);border-radius:8px">
+      <div style="font:500 12px/1.4 system-ui;opacity:.7;margin-bottom:8px">ext-companion (outer)</div>
+      <zds-button shape="rounded">Inherits companion</zds-button>
       <div class="mode-dark" style="margin-top:12px;padding:16px;background:var(--surface-page);color:var(--foreground-primary);border-radius:8px">
         <div style="font:500 12px/1.4 system-ui;opacity:.7;margin-bottom:8px">…mode-dark nested inside it</div>
-        <zds-button shape="rounded">Target, dark</zds-button>
-        <div class="ext-companion mode-light" style="margin-top:12px;padding:16px;background:var(--surface-page);color:var(--foreground-primary);border-radius:8px">
-          <div style="font:500 12px/1.4 system-ui;opacity:.7;margin-bottom:8px">…switched again to ext-companion mode-light</div>
+        <zds-button shape="rounded">Companion, dark</zds-button>
+        <div class="mode-light" style="margin-top:12px;padding:16px;background:var(--surface-page);color:var(--foreground-primary);border-radius:8px">
+          <div style="font:500 12px/1.4 system-ui;opacity:.7;margin-bottom:8px">…switched back to mode-light</div>
           <zds-button shape="rounded">Companion, light</zds-button>
         </div>
       </div>
@@ -135,6 +133,5 @@ export const PlainHtml: Story = {
       <span class="ext-companion mode-dark" style="padding:8px;background:var(--surface-page)">
         <button class="demo-btn ext-companion mode-dark">ext-companion mode-dark</button>
       </span>
-      <button class="demo-btn ext-target">ext-target</button>
     `)}`,
 };

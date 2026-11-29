@@ -101,8 +101,6 @@ export const ThemingCascade: Story = {
         <Panel cls="mode-dark" label="mode-dark" />
         <Panel cls="ext-companion" label="ext-companion" />
         <Panel cls="ext-companion mode-dark" label="ext-companion mode-dark" />
-        <Panel cls="ext-target" label="ext-target" />
-        <Panel cls="ext-target mode-dark" label="ext-target mode-dark" />
       </div>
     );
   },
