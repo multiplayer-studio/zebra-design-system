@@ -1,6 +1,6 @@
 {
   "url": "https://claude.ai/artifact/FB685boKEuodGJj7Xw3ymX",
-  "publishedAt": "2026-11-29T16:02:28.699Z",
+  "publishedAt": "2026-11-29T16:04:30.149Z",
   "areas": {
     "components": "04e488a87fd38cfb9109f904a2668f2400f1bfc99aaf961094200540e59d94bd",
     "tokens": "c2f32e6b45cfc7a7f575321fa71f03417addfd717b326e8aa3085bc9b18ddc74",
@@ -8,6 +8,6 @@
     "specs": "07aa531730d64d16dc731e18ddce5e7cc7d34cf92506a07a5f6d882f674b798c",
     "docs": "fc5e273a718ef4a277d2e6f0fcef37aad980e85fd04ed5d6dd92a6a14c0d6e89",
     "skills": "9f2c9f20d57939ac6e89e70e2766f79bd06b6cdf7382f90beedf48d7a52d0838",
-    "guide": "11d499145938d214f5e9d2e2478ce2131cbe35a9f31ead2fa7a4f61710b62102"
+    "guide": "f2fa30ce9a44f76943de330c1efe444c97198c60f5e56f9333dfb03ee3a49629"
   }
 }
