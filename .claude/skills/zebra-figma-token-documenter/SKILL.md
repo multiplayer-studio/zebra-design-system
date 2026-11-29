@@ -1,6 +1,6 @@
 ---
 name: zebra-figma-token-documenter
-description: Update the token documentation on the Figma Tokens page, one frame per collection and mode, inside the page's fixed section layout. Covers Primitive, Palette, Semantic, Companion, Target, Typography and Sizes, tracks what changed between versions, and reports colour tokens whose descriptions are missing or repeated. Use whenever the user wants to document tokens in Figma, refresh the Tokens page, rebuild colour, typography or size frames, see what tokens changed, or audit token descriptions, including after a token export.
+description: Update the token documentation on the Figma Tokens page, one frame per collection and mode, inside the page's fixed section layout. Covers Primitive, Palette, Semantic, Companion, Typography and Sizes, tracks what changed between versions, and reports colour tokens whose descriptions are missing or repeated. Use whenever the user wants to document tokens in Figma, refresh the Tokens page, rebuild colour, typography or size frames, see what tokens changed, or audit token descriptions, including after a token export.
 ---
 
 # Figma Token Documenter
@@ -22,7 +22,7 @@ The designer owns this layout. Keep it. Left to right, under large headings:
 | | `AA Dark` | `Docs / Palette / Dark`, `Docs / Semantic / Dark` |
 | | `AAA Light` | `Docs / Palette / AAA Light`, `Docs / Semantic / AAA Light` |
 | | `AAA Dark` | `Docs / Palette / AAA Dark`, `Docs / Semantic / AAA Dark` |
-| Extended Collections | `Extensions` | `Extensions Row`: `Docs / Companion`, `Docs / Target`, then "How to use extensions" |
+| Extended Collections | `Extensions` | `Extensions Row`: `Docs / Companion`, then "How to use extensions" |
 
 `Docs / Parts`, below the page, holds `_Token Card` and `_Token Swatch`, the components the frames use.
 
@@ -32,7 +32,7 @@ The designer owns this layout. Keep it. Left to right, under large headings:
 
 - **Only rebuild what's inside a `Docs /` frame.** Headings and section names are written by hand, so never rewrite them.
 - **"How to use extensions" is a guide, not a generated frame.** It's a single column that the designer edits. Leave its wording alone, and don't bring back anything they removed, such as the Modes table. When a theme is added, add it to "Choosing the right collections" and "The same token in each theme".
-- **A brand takes all of its collections.** A palette token inherits any change to its primitive, so Target needs both target collections set, in Figma and on every grid. `applyBrand()` does this. Tokens that change only by inheritance get their own "Inherited in Palette" sections, in every mode.
+- **A brand takes all of its collections.** A palette token inherits any change to its primitive, so a brand that extends both primitives and palette needs both of its collections set, in Figma and on every grid. `applyBrand()` does this. Tokens that change only by inheritance get their own "Inherited in Palette" sections, in every mode.
 - **Everything is internal except the Zebra logo.** Colours, spacing, radius, text styles and components all come from this file. Replace anything external with its local equivalent, and report anything that has none. The page headings are the one literal, at 260: no size token reaches that, so only their colour, family and weight are bound.
 - **New themes expand Extensions.** A brand or theme frame goes in `Extensions Row`, ahead of "How to use extensions", and `fit` widens the section. Don't add a new section or heading for one.
 - **Nothing else is added to the canvas.** Changes and audit results go in `tokens/_docs/` and your report, because the designer removed the panels.
@@ -45,9 +45,9 @@ The designer owns this layout. Keep it. Left to right, under large headings:
 |---|---|
 | `Docs / Primitive` | Colour ramps as swatches |
 | `Docs / Palette / <Mode>`, `Docs / Semantic / <Mode>` | Cards, in that mode |
-| `Docs / Companion`, `Docs / Target` | Only what the brand overrides |
-| `Docs / Typography` | Text styles with Compact and Condensed values |
-| `Docs / Sizes` | Size tokens per breakpoint, plus Condensed and the scale |
+| `Docs / Companion` | Only what the brand overrides |
+| `Docs / Typography` | Text styles with Condensed and Gloved values |
+| `Docs / Sizes` | Size tokens per size mode (Desktop, Tablet, Mobile, Condensed, Gloved), plus the scale |
 
 ## Workflow
 
@@ -83,7 +83,6 @@ primitive
 palette:Light          also Dark, AAA Light, AAA Dark
 semantic:Light         also Dark, AAA Light, AAA Dark
 extension:companion    any brand or theme, by its collection name
-extension:target
 typography
 size
 fit                    always last
@@ -133,7 +132,7 @@ Report these and leave them. Descriptions are design content: only change them i
 
 - **`resolveForConsumer` returns null under an extension mode.** Follow the override's alias chain instead, as `follow()` does.
 - **An alias at an opacity arrives as `{ color: alias, opacity }`,** not as a plain alias. `aliasOf()` handles both.
-- **Setting one brand collection isn't enough.** With only target palette set, Target's cards said `#CC0000` and drew the base indigo, and the text check passed.
+- **Setting one brand collection isn't enough.** With only a brand's palette collection set, its cards said the brand's hex and drew the base colour, and the text check passed.
 - **The mode goes on the card grid, not the section.** On the section, the heading follows the mode and vanishes on a light frame.
 - **A bound paint keeps its base colour on a frame or section.** Bind with `framePaint()`, or it can render black, or light in a dark section.
 - **Frames came from a template on a remote library,** and some of those variables are deleted. `localise()` moves each rebuilt frame onto local tokens by measured value, and leaves library instances alone.

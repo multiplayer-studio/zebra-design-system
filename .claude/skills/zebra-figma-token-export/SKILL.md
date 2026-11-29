@@ -119,16 +119,16 @@ tokens/
 │   ├── primitives/value.json
 │   ├── palette/light.json · dark.json
 │   ├── semantics/base.json
-│   ├── size/desktop.json · mobile.json · tablet.json · desktop-compact.json
+│   ├── size/desktop.json · mobile.json · tablet.json · gloved.json · condensed.json
 │   └── typography/…
 └── extensions/
     ├── companion/
     │   ├── manifest.json
     │   └── palette/light.json · dark.json     ← only what companion overrides
-    └── target/
+    └── <brand>/                 ← a brand that extends two collections
         ├── manifest.json
         ├── primitives/value.json
         └── palette/light.json · dark.json
 ```
 
-Two extensions may share a name while extending different parents (a `target` over `primitives` and a `target` over `palette`). The parent-collection subfolder is what keeps them apart, so never flatten it away.
+Two extensions may share a name while extending different parents (one brand's collection over `primitives` and another of the same name over `palette`). The parent-collection subfolder is what keeps them apart, so never flatten it away.

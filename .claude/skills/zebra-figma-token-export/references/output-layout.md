@@ -19,11 +19,11 @@
             └── <mode-slug>.json   # ONLY the variables this extension overrides
 ```
 
-**Two extensions can share a name.** A `target` extending `primitives` and a `target` extending `palette` are different collections with the same name. The `<parent-collection-slug>` subfolder is what disambiguates them, which is why it is part of the path rather than a field inside the file.
+**Two extensions can share a name.** A brand's collection extending `primitives` and another extending `palette` are different collections with the same name. The `<parent-collection-slug>` subfolder is what disambiguates them, which is why it is part of the path rather than a field inside the file.
 
 **An extension need not override every mode.** If `companion` overrides `brand/primary/default` in Light but not Dark, that token appears in `light.json` and is simply absent from `dark.json` — Dark inherits the parent. Absence is meaningful here, not an omission.
 
-**Slugs** are the Figma name lowercased with spaces and `/` turned into `-`: `Desktop Compact` → `desktop-compact`, `Palette` → `palette`. Slugs are for filenames only; the names inside the JSON stay verbatim.
+**Slugs** are the Figma name lowercased with spaces and `/` turned into `-`: `AAA Light` → `aaa-light`, `Palette` → `palette`. Slugs are for filenames only; the names inside the JSON stay verbatim.
 
 **Why one folder per extension.** An extension is a coherent set of overrides that travels together — a brand, a product surface, a contrast profile. Keeping it in its own folder means a consumer picks base + one extension folder per layer without a build step having to unpick which of a merged file's tokens were really overridden.
 

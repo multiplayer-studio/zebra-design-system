@@ -28,10 +28,10 @@ styles = styles["styles"] if isinstance(styles, dict) else styles
 by_id = {c["id"]: c for c in collections}
 names = {v["i"]: v["n"] for v in variables}
 FRAMES = {"primitives": "primitive", "palette": "palette", "semantics": "semantic", "size": "size", "typography": "typography",
-         "companion": "companion", "target": "target", "condensed": "size"}
+         "companion": "companion"}
 COLOUR = ("primitives", "palette", "semantics")
 # Frames print resolved values, so a change also rebuilds every frame that resolves through it.
-DOWNSTREAM = {"primitive": ["palette", "semantic", "companion", "target", "size", "typography"], "palette": ["semantic", "companion", "target"]}
+DOWNSTREAM = {"primitive": ["palette", "semantic", "companion", "size", "typography"], "palette": ["semantic", "companion"]}
 
 
 def plain(value):

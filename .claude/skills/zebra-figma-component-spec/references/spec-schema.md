@@ -78,7 +78,7 @@ Values below come from a real extraction of The Zebra Design System's Avatar pag
   "tokens": {
     "source": "tokens/ (see tokens/manifest.json)",
     "color": ["border/default"], "dimension": ["space/none", "stroke/thick", "stroke/heavy", "radius/none", "control/lg"],
-    "themeAxes": { "palette": ["Light", "Dark"], "size": ["Desktop", "Mobile", "Tablet", "Desktop Compact"] }
+    "themeAxes": { "palette": ["Light", "Dark"], "size": ["Desktop", "Mobile", "Tablet", "Gloved", "Condensed"] }
   },
   "visualReference": {
     "policy": "No images are stored; every node deep-links into Figma so a shot can be pulled on demand and is never stale.",

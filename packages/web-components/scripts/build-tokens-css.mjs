@@ -20,7 +20,7 @@
  *
  *     {
  *       "themeModes": { "AAA Light": { "extends": "Light", "tokens": { "ink/low": "{primitives.color.neutral.cool.80}" } } },
- *       "values": { "size": { "Desktop Compact": { "control/md": "{primitives.scale.11}" } } }
+ *       "values": { "size": { "Condensed": { "control/md": "{primitives.scale.11}" } } }
  *     }
  *
  * themeModes adds a mode to the theme axis, starting from the mode it extends, or

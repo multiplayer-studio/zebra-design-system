@@ -350,12 +350,6 @@ function probeFor(collection, name) {
   page.appendChild(p);
   return p;
 }
-// Condensed overrides one Desktop value per token, so everything else shows as inherited.
-function condensedFor(parent) {
-  const ext = extensions("condensed").find((e) => e.parentVariableCollectionId === parent.id);
-  const mode = modeId(ext, "Desktop");
-  return { value: async (v) => { const o = ext.variableOverrides[v.id]?.[mode]; return o === undefined ? undefined : follow(o, defaults()); } };
-}
 const px = (x) => (typeof x === "number" ? `${Math.round(x * 100) / 100}px` : String(x).split(" ")[0]);
 async function tableFrame(table, cols) {
   for (const c of [...table.children]) c.remove();
@@ -387,9 +381,9 @@ async function buildTypography() {
   const { f, log } = await chrome("Docs / Typography", "TEXT STYLES", "Typography", [doc("Docs / Typography").findOne((n) => n.name === "Description").characters, "Aug 13, 2026"], 1240, "surface/section");
   await clearLog(log, (c) => c.name === "Frame 101" || c.name === "Text Styles");
   const type = base("typography");
-  const compact = probeFor(type, "Desktop Compact");
-  const condensed = condensedFor(type);
-  const cols = [["Style"], ["Weight", 140], ["Size", 140], ["Line Height", 140], ["Compact", 140], ["Condensed", 140]];
+  // Condensed and Gloved are modes of the typography collection (they were extensions before 29 Nov 2026).
+  const condensed = probeFor(type, "Condensed"), gloved = probeFor(type, "Gloved");
+  const cols = [["Style"], ["Weight", 140], ["Size", 140], ["Line Height", 140], ["Condensed", 140], ["Gloved", 140]];
   const body = await tableFrame(log.findChild((n) => n.name === "Text Styles"), cols);
   const groups = {};
   for (const s of styles) (groups[s.name.split("/")[0]] ??= []).push(s);
@@ -399,12 +393,12 @@ async function buildTypography() {
     for (const s of groups[key]) {
       const size = byId.get(s.boundVariables?.fontSize?.id), line = byId.get(s.boundVariables?.lineHeight?.id);
       const pair = (p) => `${size.resolveForConsumer(p).value}/${line.resolveForConsumer(p).value}`;
-      const brand = [await condensed.value(size), await condensed.value(line)];
       const name = await text(g, title(s.name), s.name, "foreground/primary");
-      await row(g, name, [s.fontName.style, px(s.fontSize), px(s.lineHeight.value), pair(compact), brand[0] === undefined && brand[1] === undefined ? "--" : `${brand[0] ?? s.fontSize}/${brand[1] ?? s.lineHeight.value}`], cols, s.name);
+      await row(g, name, [s.fontName.style, px(s.fontSize), px(s.lineHeight.value), pair(condensed), pair(gloved)], cols, s.name);
     }
   }
-  compact.remove();
+  condensed.remove();
+  gloved.remove();
   return f;
 }
 
@@ -435,10 +429,10 @@ async function buildSize() {
   const size = base("size");
   const table = log.findChild((n) => n.name === "Text Styles");
   await clearLog(log, (c) => c === table);
-  const names = ["Desktop", "Tablet", "Mobile", "Desktop Compact"];
+  // Condensed and Gloved are modes of the size collection (they were extensions before 29 Nov 2026).
+  const names = ["Desktop", "Tablet", "Mobile", "Condensed", "Gloved"];
   const probes = names.map((n) => probeFor(size, n));
-  const condensed = condensedFor(size);
-  const cols = [["Token"], ["Source", 160], ["Desktop", 100], ["Tablet", 100], ["Mobile", 100], ["Compact", 100], ["Condensed", 100]];
+  const cols = [["Token"], ["Source", 160], ...names.map((n) => [n, 100])];
   const body = await tableFrame(table, cols);
   const groups = {};
   for (const v of inCollection(size)) (groups[v.name.split("/")[0]] ??= []).push(v);
@@ -458,8 +452,7 @@ async function buildSize() {
       await text(first, v.name, "label/medium", "foreground/primary");
       const source = await reference(v, modes);
       const values = probes.map((p) => px(v.resolveForConsumer(p).value));
-      const brand = await condensed.value(v);
-      await row(g, first, [source === "(literal)" ? "--" : source.split(" -> ").pop(), ...values, brand === undefined ? "--" : px(brand)], cols, v.name);
+      await row(g, first, [source === "(literal)" ? "--" : source.split(" -> ").pop(), ...values], cols, v.name);
     }
   }
   const g = stack(body, "VERTICAL", "Scale", "space/md");
