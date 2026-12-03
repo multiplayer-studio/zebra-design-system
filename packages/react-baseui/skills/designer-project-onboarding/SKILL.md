@@ -151,6 +151,10 @@ looks like, and nothing else yet.
 - **A Figma design:** read the file's variables and their modes, its text
   styles, the libraries it uses, and the list of frames with their sizes.
   Don't open the frames yet.
+- **Either:** check, without telling the designer, whether the source is
+  built on a sister system that has its own plugin, as
+  `references/OTHER-SYSTEMS.md` step 1 says. Today that is Companion DS.
+  When the source isn't built on one, say and ask nothing about it.
 
 **3b. Ask whether to match its look.** Ask straight after the quick look,
 in its own dialog. Say in the question what you found, in one or two plain
@@ -163,6 +167,13 @@ lines (its colours, its font, what it is built with):
   - **Use the Design System's look:** "Built from the Design System as it
     comes, with your brand colours if you keep them. It will look different
     from <the app / the design> where the two differ."
+
+Only when the check in 3a found the source is built on a sister system, add
+its option to this same question, listed first, as
+`references/OTHER-SYSTEMS.md` step 2 words it (**Build with Companion DS**).
+When its plugin isn't installed, the option says it will be installed, and
+it is installed only if the designer picks it. Never add a dialog for it,
+and never show the option otherwise.
 
 Offer no recommendation: it is the designer's call. Record the answer in
 `PROJECT.md` as `look: match` or `look: design-system`, with a line in
@@ -195,6 +206,10 @@ What the answer to 3b changes:
   against the source and fixed without asking. The style changes it takes
   go in `zebra-context/overrides.css`, so the next prototype starts from the
   same look.
+- **Build with Companion DS:** this was the last question. Skip steps 4 and
+  5 and follow `references/OTHER-SYSTEMS.md` from its step 3: the level is
+  `off-system` with `system: companion-ds`, and prototypes are built from
+  that system's own specs and tokens, read from its plugin.
 - **Design System:** map the parts the reviewed screens use, and read their
   departures from the patterns. The build uses the Design System's parts as
   they come: no style changes, no custom parts made to imitate the source,
@@ -295,7 +310,8 @@ Write the files, following `references/CONTEXT-FILES.md`.
 
 - **Zebra with a project theme:** follow `references/THEME.md` to write the
   theme file and generate its CSS.
-- **Off-system:** follow `references/OFF-SYSTEM.md`.
+- **Off-system:** follow `references/OFF-SYSTEM.md`. With
+  `system: companion-ds`, follow `references/OTHER-SYSTEMS.md` as well.
 
 Tell the designer the context is saved in `zebra-context/` and should be
 committed with their work.

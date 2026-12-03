@@ -66,7 +66,9 @@ are plain and short, and a question's summary sits inside its dialog.
 The context decides how this prototype is built. If its `level` is
 `off-system`, follow `references/OFF-SYSTEM.md` in the
 `designer-project-onboarding` skill instead of the component and token rules
-below. Everything else here still applies.
+below. When it also says `system: companion-ds`, follow
+`references/OTHER-SYSTEMS.md` there too: the parts come from the Companion
+DS plugin's specs and tokens. Everything else here still applies.
 
 ### A source is matched, when the designer chose that
 
@@ -256,6 +258,11 @@ without errors.
 
 With a Figma reference, first compare the page with each frame at the
 frame's width, as `FIDELITY.md` step 5 says, and fix what differs.
+
+A prototype built with a sister system's parts (`system: companion-ds`) is
+checked here all the same: the parity check and this review, as
+`references/OTHER-SYSTEMS.md` step 5 in the `designer-project-onboarding`
+skill says. That system's own checks never stand in for them.
 
 Open the published page (not just the local file): light and dark, phone
 width and desktop, focus order on anything interactive, no console errors —

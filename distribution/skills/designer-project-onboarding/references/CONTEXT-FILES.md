@@ -35,6 +35,7 @@ surfaces: [handheld, desktop]  # form factors, from the patterns' devices.md
 special-treatments: [ai-interactions]
 look: match                    # with a source, asked after a quick look: match (one to one with the source) | design-system
 library: none                  # off-system only: name, exact version, the URL it loads from
+system: none                   # a sister system the prototypes are built with, read from its plugin: companion-ds | none
 handoff:                       # added by designer-handoff at the project's first handoff
   library: react-baseui        # what the app is built with: react-baseui | web-components | zeta-web | none
   app: .                       # the app's codebase: . for this folder, a path, or owner/repo

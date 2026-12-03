@@ -159,6 +159,7 @@ for (const dir of PLUGIN_PATTERNS) {
     ["designer-project-onboarding/scripts/survey-repo.mjs", "builder-start/scripts/survey-repo.mjs"],
     ["designer-project-onboarding/scripts/parity.mjs", "builder-design-check/scripts/parity.mjs"],
     ["designer-project-onboarding/scripts/measure.js", "builder-design-check/scripts/measure.js"],
+    ["designer-project-onboarding/scripts/scan-library.js", "builder-figma-to-code/scripts/scan-library.js"],
   ];
   const differ = pairs.filter(([a, b]) => !existsSync(join(skills, b)) || read(join(skills, a), "utf8") !== read(join(skills, b), "utf8"));
   if (differ.length) {

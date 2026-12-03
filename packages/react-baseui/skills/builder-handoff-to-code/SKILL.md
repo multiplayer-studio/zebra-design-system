@@ -36,6 +36,7 @@ Every part in the spec carries a tag. Each means one thing here:
 | **Existing, changed** | Find it. Change exactly what is listed, nothing else. |
 | **Zebra component: <name>** | Use what `MAP.md` gives for it, with the props listed. |
 | **Not in your library yet: <name>** | Don't build a lookalike in a Zebra case; report it. In `own-library`, follow the record's rule for no match. |
+| **Companion component: <name>** | Use the Companion DS part of that name with the props listed, under the record's Companion rules. |
 | **New** | Build it exactly as specified, from the tokens given, where this repo keeps that kind of code. |
 | **Removed** | Take it out, and close up what the spec says closes up. |
 

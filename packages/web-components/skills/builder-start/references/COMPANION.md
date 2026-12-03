@@ -35,18 +35,32 @@ library a design uses: the scan answers it.
 ## 2. Hand over
 
 1. **Check the plugin is there.** The `companion-zebra-bridge` skill must be
-   available (`companion-ds:companion-zebra-bridge`). If it isn't, stop. Do
-   not build with Zebra components or guess at Companion ones. Tell the
-   developer, in these words or close to them:
+   available (`companion-ds:companion-zebra-bridge`). If it isn't, ask once,
+   with the question prompt, saying what you found ("This is a Companion DS
+   design. Its components and tokens come from the companion-ds plugin,
+   which isn't installed here."):
 
-   > This is a Companion DS design. Its components and tokens come from the
-   > companion-ds plugin, which isn't installed here. Install it, then run
-   > this again:
-   >
-   > `/plugin marketplace add zebratechnologies/Companion-Design-System-Components`
-   > `/plugin install companion-ds@companion-ds`
-   >
-   > You need access to that repository.
+   - **Install it and build with Companion DS**
+   - **Build without it:** "With this repo's own parts only. Companion
+     components are not guessed at; each is reported as no match."
+
+   On a yes, install only this plugin:
+
+   ```bash
+   claude plugin marketplace add zebratechnologies/Companion-Design-System-Components
+   claude plugin install companion-ds@companion-ds
+   ```
+
+   Its skills may not show in this session yet. Then read them as files
+   from the installed plugin's `skills` folder (under
+   `~/.claude/plugins/marketplaces/companion-ds/plugin/companion-ds/`) and
+   go on. If the install fails (no access to the repository, or no `claude`
+   command here), say so with the two commands and stop: do not build with
+   Zebra components or guess at Companion ones.
+
+   On **Build without it**, build as an `own-library` repo, never add a
+   Zebra package, and say in the report that the plugin was declined. Don't
+   ask again for this repo: note the answer in `zebra-build/PROJECT.md`.
 
 2. **Run `companion-zebra-bridge`.** It runs `companion-start` when the repo
    has no `companion-ds/PROJECT.md`, writes or corrects
@@ -76,9 +90,25 @@ plugin's component docs, and don't read this plugin's `DESIGN.md` for it.
 Where the design and a Companion spec disagree on a system component, the
 component is not restyled. Report it as a deviation.
 
-## 4. Report
+## 4. Check the build, always
+
+The hand-over changes where the parts come from, not who checks the result.
+After every build, whatever the Companion plugin's skills already checked:
+
+1. **Run `builder-design-check`** against the frame or the handoff, and fix
+   and rerun until no gap is left that can be closed. A gap in layout,
+   order, spacing between parts, words, pictures, or which component and
+   variant was used is fixed. A gap inside a Companion component (its
+   height, corners, colours, type) is left as its spec says and listed as
+   "differs from the design by spec", with the two values.
+2. **Look once, side by side**, as the `builder-figma-to-code` skill's
+   `references/FIDELITY.md` step 5 says, in light and dark.
+3. **Run the repo's lint and tests** from the record, then the plugin's
+   `companion-audit` when the build added components.
+
+## 5. Report
 
 Add to the builder's report: that the build was handed to Companion DS and
 why (the scan's verdict, or the sign in the repo), what the bridge added to
-`MAP.md`, custom components added, and Companion DS gaps. Run the plugin's
-`companion-audit` when the build added components.
+`MAP.md`, the result of the design check, every gap left by spec, custom
+components added, and Companion DS gaps.

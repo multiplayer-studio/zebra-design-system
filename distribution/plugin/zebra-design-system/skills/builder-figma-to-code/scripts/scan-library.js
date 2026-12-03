@@ -1,4 +1,6 @@
-/* Which design library is a Figma frame built from?
+/* Which design library is a Figma frame built from? For builder-figma-to-code
+ * and builder-start (a developer's build) and designer-project-onboarding (a
+ * designer's setup). The two copies are kept identical.
  *
  * Run it through the Figma MCP's `use_figma` tool, in the file that holds the
  * frame. Paste this whole file as the code and set NODE_ID to the frame's id
@@ -140,9 +142,9 @@ if (known) {
   verdict = smaller >= 0.2 ? "mixed" : totals.companion > totals.zebra ? "companion" : "zebra";
 }
 const note = {
-  companion: "Built from the Companion DS library. Hand over as builder-start's references/COMPANION.md says.",
-  zebra: "Built from the Zebra Design System library. Build as usual.",
-  mixed: "Both libraries are in this frame. Go by the repo, as builder-start's references/COMPANION.md says.",
+  companion: "Built from the Companion DS library. Follow the calling skill's Companion reference.",
+  zebra: "Built from the Zebra Design System library. Carry on as usual.",
+  mixed: "Both libraries are in this frame. Follow the calling skill's Companion reference for a mixed design.",
   other: "Neither library's variables are bound in this frame. Go by the repo and the component names.",
 }[verdict] + (totals.zeta ? " Some layers are still bound to the old Zeta library: report them." : "");
 

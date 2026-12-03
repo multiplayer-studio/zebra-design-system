@@ -83,6 +83,12 @@ elements. Tag each component **Project component: <name>** from
 `COMPONENTS.md`, take values from the project's own, and leave out the
 library question. Everything else applies.
 
+**Built with Companion DS** (`system: companion-ds`): tag each system part
+**Companion component: <name>**, with its Companion code name and props as
+its spec names them, and each token by its Companion name. A part built for
+the project is tagged **New**. Save `handoff.library` as `companion-ds`
+without asking.
+
 ## 2. The prototype and its mark
 
 The prototype is the page the designer has been working on, kept in
