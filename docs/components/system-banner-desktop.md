@@ -60,16 +60,16 @@
 | Gap | Fixed | 8px between the glyph, the content and the dismiss control. space/lg inside the content between the text and the action row. |
 | Radius | None | Square on every corner. The banner spans the full width of the view, so a radius would leave a gap at the sides. |
 | Colour | Theming | The background is feedback/<status>/background/strong, one token per Status. Default resolves to the success token rather than a neutral one. Every variant is locked to the Dark palette mode, whatever mode its container uses. |
-| Typography | Fixed | Title is label/medium, description is body/small and the action label is label/medium. Title and description sit on foreground/on-strong; the action label takes the outline-contrast Button's foreground/primary. The Dark lock keeps that label white beside them. |
+| Typography | Fixed | Title is label/medium, description is body/small and the action label is label/medium. Title and description sit on foreground/primary; the action label takes the outline-contrast Button's foreground/primary. The Dark lock keeps that label white beside them. |
 | Status glyph | Fixed | A medium unframed Icon inside a 36×36px container, held to the top of the message row. |
-| Dismiss control | Fixed | A 36×36px Icon Button with space/2xs around a 20px glyph, at the trailing edge of the row. |
+| Dismiss control | Fixed | A 36×36px Icon Button with space/2xs around a 16px glyph, at the trailing edge of the row. |
 
 ## Accessibility
 
 - A banner appears without being asked for, so it has to announce itself. Nothing in the component does that, and the product has to send the message to the screen reader as it opens.
 - The glyph follows Status here, so colour is not the only carrier. The text should still name what has happened, because the glyph alone is a small difference at this size.
 - The dismiss control is a 36 square Icon Button. Check it still meets your minimum target size, and that it is reachable by keyboard in the same order it appears.
-- Title and description both sit on foreground/on-strong over a strong feedback background. Check the contrast on each Status rather than assuming the pair holds across all four.
+- Title and description both sit on foreground/primary over a strong feedback background. Check the contrast on each Status rather than assuming the pair holds across all four.
 
 ---
 *Generated from `specs/system-banner-desktop` — do not edit by hand. Theming: put `mode-dark`, `ext-companion` or `bp-*` classes on any ancestor (Zeta Web uses `data-theme`/`data-brand` attributes instead).*

@@ -2,7 +2,7 @@
 
 A full-width message pinned to the top of a desktop view, carrying a status colour, a title, an optional description and an optional action. Status sets the background and the glyph together, while Content Type decides whether the message runs to one line or two. It spans the view and stays until something clears it, so it suits news a person has to see before carrying on.
 
-Source: [Zebra Design System › System Banner](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=5255-2146) (set `5406:9998`, 8 variants) · extracted 2026-10-29
+Source: [Zebra Design System › System Banner](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=5255-2146) (set `5406:9998`, 8 variants) · extracted 2026-12-03
 
 > **Values are token names.** The values live in [tokens/](../../tokens/). The only literals are measurements (suffixed Px) and the untokenised values called out in Issues.
 
@@ -68,13 +68,13 @@ Sibling on the same page: [System Banner (Mobile)](../system-banner-mobile/syste
 - **text** (container) 
   mode: `inherits palette=Dark from root`; layout: {single line: {direction: horizontal, gap: space/card, paddingBlock: space/sm}, multiline: {direction: vertical, gap: space/2xs, paddingBlock: space/2xs}}
 - **title** (text) 
-  mode: `inherits palette=Dark from root`; text: {style: label/medium, color: foreground/primary, maxLines: 1, truncation: ending}
+  mode: `inherits palette=Dark from root`; text: {style: label/medium, color: foreground/primary}; single line: maxLines 1, truncation ending, fills; multiline: no truncation, hugs
 - **description** (text) 
   mode: `inherits palette=Dark from root`; text: {style: body/small, color: foreground/primary, maxLines: 1, truncation: ending}; visible when `contentType == multiline`
 - 3. **actions** (slot) — Sits beside the text on single line and beneath it on multiline, holding one small outline-contrast Button by default. 
   mode: `inherits palette=Dark from root`; layout: {direction: horizontal, gap: space/sm, align: center}; visible when `showActions`
 - 4. **dismiss** (instance) — The close control at the trailing edge. Absent on negative, which stays until the condition clears. 
-  mode: `inherits palette=Dark from root`; ref: `Icon Button`; refVariant: `Size=small, Shape=sharp, Flavour=subtle`; glyph: `close`; glyphFamily: `rounded`; colour: `foreground/primary (overridden on the nested glyph)`; visible when `showClose && status != negative`
+  mode: `inherits palette=Dark from root`; ref: `Icon Button`; refVariant: `Size=small, Shape=rounded, Flavour=subtle`; glyph: `close`; glyphSize: `Icon Size=small (control/icon-sm), pinned by the small Icon Button`; glyphFamily: `rounded`; colour: `foreground/primary (overridden on the nested glyph)`; visible when `showClose && status != negative`
 
 ## Variants
 
@@ -95,7 +95,7 @@ The two axes are independent: Status carries colour, glyph and dismiss; Content 
 ## Dependencies
 
 - **Icon** (`2046:15010`, local) at statusIcon
-- **Icon Button** (`2338:1763`, local) at dismiss — `Size=small, Shape=sharp, Flavour=subtle`
+- **Icon Button** (`2338:1763`, local) at dismiss — `Size=small, Shape=rounded, Flavour=subtle`
 - **Button** (`2060:15072`, local) at actions — `Size=small, Shape=rounded, Flavour=outline-contrast`
 
 ## Tokens & theming
@@ -152,7 +152,7 @@ Every variant pins `palette=Dark`, so the banner looks the same whatever mode it
 - A banner appears without being asked for, so it has to announce itself. Nothing in the component does that, and the product has to send the message to the screen reader as it opens.
 - The glyph follows Status here, so colour is not the only carrier. The text should still name what has happened, because the glyph alone is a small difference at this size.
 - The dismiss control is a 36 square Icon Button. Check it still meets your minimum target size, and that it is reachable by keyboard in the same order it appears.
-- Title and description both sit on foreground/on-strong over a strong feedback background. Check the contrast on each Status rather than assuming the pair holds across all four.
+- Title and description both sit on foreground/primary over a strong feedback background. Check the contrast on each Status rather than assuming the pair holds across all four.
 
 ## Layout & theming intents
 
@@ -163,9 +163,9 @@ Every variant pins `palette=Dark`, so the banner looks the same whatever mode it
 | Gap | Fixed | 8px between the glyph, the content and the dismiss control. space/lg inside the content between the text and the action row. |
 | Radius | None | Square on every corner. The banner spans the full width of the view, so a radius would leave a gap at the sides. |
 | Colour | Theming | The background is feedback/<status>/background/strong, one token per Status. Default resolves to the success token rather than a neutral one. Every variant is locked to the Dark palette mode, whatever mode its container uses. |
-| Typography | Fixed | Title is label/medium, description is body/small and the action label is label/medium. Title and description sit on foreground/on-strong; the action label takes the outline-contrast Button's foreground/primary. The Dark lock keeps that label white beside them. |
+| Typography | Fixed | Title is label/medium, description is body/small and the action label is label/medium. Title and description sit on foreground/primary; the action label takes the outline-contrast Button's foreground/primary. The Dark lock keeps that label white beside them. |
 | Status glyph | Fixed | A medium unframed Icon inside a 36×36px container, held to the top of the message row. |
-| Dismiss control | Fixed | A 36×36px Icon Button with space/2xs around a 20px glyph, at the trailing edge of the row. |
+| Dismiss control | Fixed | A 36×36px Icon Button with space/2xs around a 16px glyph, at the trailing edge of the row. |
 
 ## Visual reference
 
@@ -175,11 +175,11 @@ No images are stored. [Page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5
 
 ### Warn
 
-- **structure vs metadata (text colour).** Title, description and glyphs now bind foreground/primary, which reads white only because every variant is locked to Dark. Accessibility and Layout & Theming still say foreground/on-strong. In code the Dark scope is what keeps them white, so it is required, not optional.
+- **structure vs metadata (text colour).** Title, description and glyphs bind foreground/primary, which reads white only because every variant is locked to Dark. In code the Dark scope is what keeps them white, so it is required, not optional. The metadata named foreground/on-strong until 3 December 2026; it now names foreground/primary.
 - **structure (Title property).** The Title text property is bound only on single line. On every multiline variant the binding is gone, so setting Title on an instance does not reach the multiline title. In code title is one prop for both.
-- **structure vs metadata.** Reflow says multiline 'grows with the description', but the description is capped at one line with an ending ellipsis, as is the title. Decide in code whether the description wraps.
+- **structure vs metadata.** Reflow says multiline 'grows with the description', but the description is capped at one line with an ending ellipsis. The title is capped the same way on single line only; on multiline it hugs its text with no limit. Decide in code whether the description wraps.
 - **api (sibling sets).** Mobile and Desktop model the same idea differently. Mobile switches the description with a Show Description boolean and does not expose the title; Desktop uses a Content Type variant and exposes Title. Mobile lets the glyph be swapped per use; Desktop ties it to Status. Decide in code whether this is one component with a layout prop or two.
-- **shape inheritance vs Figma and metadata.** The rule is one shape for every control in the banner, taken from the container, while the banner itself stays square (as Layout & Theming's Radius row says). Figma mixes the controls (the action Button is rounded, the dismiss Icon Button sharp). Build to the rule; Figma needs updating to match.
+- **shape inheritance (resolved 2026-12-03).** The rule is one shape for every control in the banner, taken from the container, while the banner itself stays square (as Layout & Theming's Radius row says). Figma now agrees: on 3 December 2026 the action Button and the dismiss Icon Button are both rounded on every variant (the dismiss was sharp). Build to the rule.
 
 ### Note
 
@@ -196,3 +196,4 @@ No images are stored. [Page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5
 - **layout.** The set is drawn at a fixed 983Px width. The metadata says the banner spans the screen, so in code it fills its container; the width is the preview frame's, not a size to ship.
 - **api.** Status options mix case (Default, negative, warning, Info) and Default is the success colour, as the metadata itself warns. The spec keeps Figma's names; code may lower-case them and decide whether Default ships as 'success'.
 - **metadata (corrected 2026-10-29).** At the author's request the metadata was corrected in Figma before this extraction: the action Button is outline-contrast (it said outline-subtle; the flavour was later renamed from outline-contrast), and the title and description sit on foreground/on-strong (it said foreground/primary). The text in this spec is the corrected version.
+- **metadata (corrected 2026-12-03).** The dismiss glyph is 16Px (it said 20Px), and the title and description are named on foreground/primary (it said foreground/on-strong), matching the bindings.

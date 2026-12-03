@@ -9,10 +9,10 @@
       "page": "System Banner",
       "pageNodeId": "5255:2146",
       "url": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=5255-2146",
-      "extractedAt": "2026-10-29",
+      "extractedAt": "2026-12-03",
       "variantCount": 8,
       "defaultVariant": "Status=Default, Content Type=single line",
-      "extractionNote": "All 8 variants (4 Status x 2 Content Type) extracted in full. Glyph names resolved against packages/icons/codepoints.json.",
+      "extractionNote": "All 8 variants (4 Status x 2 Content Type) re-read in full on 2026-12-03 after the metadata was corrected. Glyph names resolved against packages/icons/codepoints.json.",
       "tokenSource": "tokens/"
     }
   },
@@ -221,8 +221,15 @@
       "text": {
         "style": "label/medium",
         "color": "foreground/primary",
-        "maxLines": 1,
-        "truncation": "ending"
+        "single line": {
+          "maxLines": 1,
+          "truncation": "ending",
+          "sizing": "fill"
+        },
+        "multiline": {
+          "truncation": "none",
+          "sizing": "hug"
+        }
       },
       "boundTo": "title",
       "mode": "inherits palette=Dark from root"
@@ -263,8 +270,9 @@
       "number": 4,
       "kind": "instance",
       "ref": "Icon Button",
-      "refVariant": "Size=small, Shape=sharp, Flavour=subtle",
+      "refVariant": "Size=small, Shape=rounded, Flavour=subtle",
       "glyph": "close",
+      "glyphSize": "Icon Size=small (control/icon-sm), pinned by the small Icon Button",
       "glyphFamily": "rounded",
       "colour": "foreground/primary (overridden on the nested glyph)",
       "visibleWhen": "showClose && status != negative",
@@ -344,7 +352,7 @@
       "usedAt": [
         "dismiss"
       ],
-      "variant": "Size=small, Shape=sharp, Flavour=subtle"
+      "variant": "Size=small, Shape=rounded, Flavour=subtle"
     },
     {
       "name": "Button",
@@ -505,7 +513,7 @@
     "A banner appears without being asked for, so it has to announce itself. Nothing in the component does that, and the product has to send the message to the screen reader as it opens.",
     "The glyph follows Status here, so colour is not the only carrier. The text should still name what has happened, because the glyph alone is a small difference at this size.",
     "The dismiss control is a 36 square Icon Button. Check it still meets your minimum target size, and that it is reachable by keyboard in the same order it appears.",
-    "Title and description both sit on foreground/on-strong over a strong feedback background. Check the contrast on each Status rather than assuming the pair holds across all four."
+    "Title and description both sit on foreground/primary over a strong feedback background. Check the contrast on each Status rather than assuming the pair holds across all four."
   ],
   "layoutTheming": [
     {
@@ -536,7 +544,7 @@
     {
       "property": "Typography",
       "type": "Fixed",
-      "description": "Title is label/medium, description is body/small and the action label is label/medium. Title and description sit on foreground/on-strong; the action label takes the outline-contrast Button's foreground/primary. The Dark lock keeps that label white beside them."
+      "description": "Title is label/medium, description is body/small and the action label is label/medium. Title and description sit on foreground/primary; the action label takes the outline-contrast Button's foreground/primary. The Dark lock keeps that label white beside them."
     },
     {
       "property": "Status glyph",
@@ -546,7 +554,7 @@
     {
       "property": "Dismiss control",
       "type": "Fixed",
-      "description": "A 36×36px Icon Button with space/2xs around a 20px glyph, at the trailing edge of the row."
+      "description": "A 36×36px Icon Button with space/2xs around a 16px glyph, at the trailing edge of the row."
     }
   ],
   "visualReference": {
@@ -568,7 +576,7 @@
     {
       "severity": "warn",
       "source": "structure vs metadata (text colour)",
-      "detail": "Title, description and glyphs now bind foreground/primary, which reads white only because every variant is locked to Dark. Accessibility and Layout & Theming still say foreground/on-strong. In code the Dark scope is what keeps them white, so it is required, not optional."
+      "detail": "Title, description and glyphs bind foreground/primary, which reads white only because every variant is locked to Dark. In code the Dark scope is what keeps them white, so it is required, not optional. The metadata named foreground/on-strong until 3 December 2026; it now names foreground/primary."
     },
     {
       "severity": "warn",
@@ -593,7 +601,7 @@
     {
       "severity": "warn",
       "source": "structure vs metadata",
-      "detail": "Reflow says multiline 'grows with the description', but the description is capped at one line with an ending ellipsis, as is the title. Decide in code whether the description wraps."
+      "detail": "Reflow says multiline 'grows with the description', but the description is capped at one line with an ending ellipsis. The title is capped the same way on single line only; on multiline it hugs its text with no limit. Decide in code whether the description wraps."
     },
     {
       "severity": "warn",
@@ -601,9 +609,9 @@
       "detail": "Mobile and Desktop model the same idea differently. Mobile switches the description with a Show Description boolean and does not expose the title; Desktop uses a Content Type variant and exposes Title. Mobile lets the glyph be swapped per use; Desktop ties it to Status. Decide in code whether this is one component with a layout prop or two."
     },
     {
-      "severity": "warn",
-      "source": "shape inheritance vs Figma and metadata",
-      "detail": "The rule is one shape for every control in the banner, taken from the container, while the banner itself stays square (as Layout & Theming's Radius row says). Figma mixes the controls (the action Button is rounded, the dismiss Icon Button sharp). Build to the rule; Figma needs updating to match."
+      "severity": "note",
+      "source": "shape inheritance (resolved 2026-12-03)",
+      "detail": "The rule is one shape for every control in the banner, taken from the container, while the banner itself stays square (as Layout & Theming's Radius row says). Figma now agrees: on 3 December 2026 the action Button and the dismiss Icon Button are both rounded on every variant (the dismiss was sharp). Build to the rule."
     },
     {
       "severity": "note",
@@ -654,6 +662,11 @@
       "severity": "note",
       "source": "metadata (corrected 2026-10-29)",
       "detail": "At the author's request the metadata was corrected in Figma before this extraction: the action Button is outline-contrast (it said outline-subtle; the flavour was later renamed from outline-contrast), and the title and description sit on foreground/on-strong (it said foreground/primary). The text in this spec is the corrected version."
+    },
+    {
+      "severity": "note",
+      "source": "metadata (corrected 2026-12-03)",
+      "detail": "The dismiss glyph is 16Px (it said 20Px), and the title and description are named on foreground/primary (it said foreground/on-strong), matching the bindings."
     }
   ]
 }
