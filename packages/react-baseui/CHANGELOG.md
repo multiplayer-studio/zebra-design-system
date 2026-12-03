@@ -1,5 +1,12 @@
 # @zebra-design-system/react-baseui
 
+## 0.11.5
+
+### Patch Changes
+
+- Updated dependencies
+  - @zebra-design-system/patterns@0.5.1
+
 ## 0.11.4
 
 ### Patch Changes

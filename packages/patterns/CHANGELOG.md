@@ -1,5 +1,12 @@
 # @zebra-design-system/patterns
 
+## 0.5.1
+
+### Patch Changes
+
+- `zebra.md`: compact density is `bp-condensed` on an ancestor. The line still named `bp-desktop-compact` and the
+  `ext-condensed` extension, both removed in tokens 0.4.0 and 0.4.1.
+
 ## 0.5.0
 
 ### Minor Changes

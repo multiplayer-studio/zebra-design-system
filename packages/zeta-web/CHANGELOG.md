@@ -1,5 +1,11 @@
 # @zebra-design-system/zeta-web
 
+## 0.11.5
+
+### Patch Changes
+
+- Released in step with the other two libraries, which now pin patterns 0.5.1.
+
 ## 0.11.4
 
 ### Patch Changes

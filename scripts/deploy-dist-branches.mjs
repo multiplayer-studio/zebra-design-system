@@ -131,7 +131,22 @@ for (const p of targets) {
     try { git(ROOT, "rev-parse", "--verify", "-q", `refs/tags/${tag}`); tagExists = true; } catch {}
     if (tagExists && !force) {
       const oldTree = git(ROOT, "rev-parse", `${tag}^{tree}`);
-      if (oldTree === newTree) {
+      // `builtFrom` is the main commit a deploy ran at, not package content:
+      // compare with the tag's own stamp, or every later run would call an
+      // unchanged package changed.
+      let sameContent = oldTree === newTree;
+      if (!sameContent) {
+        try {
+          const oldStamp = JSON.parse(git(ROOT, "show", `${tag}:package.json`)).distChannel?.builtFrom;
+          if (oldStamp) {
+            pkg.distChannel.builtFrom = oldStamp;
+            writeFileSync(join(stage, "package.json"), JSON.stringify(pkg, null, 2) + "\n");
+            g("add", "-A");
+            sameContent = g("write-tree") === oldTree;
+          }
+        } catch { /* a tag with no readable manifest: treat as changed */ }
+      }
+      if (sameContent) {
         console.log(`• ${p}: ${tag} already deployed with identical content — skipped`);
         summary.push({ p, tag, status: "unchanged" });
         continue;
