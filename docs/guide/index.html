@@ -349,12 +349,12 @@
         <table class="plain">
           <thead><tr><th>Package</th><th>Version</th><th>Where</th></tr></thead>
           <tbody>
-            <tr><td><code>@zebra-design-system/tokens</code></td><td>0.4.2</td><td rowspan="6">Live on the repo's git distribution branches — <code>npm i "git+https://github.com/multiplayer-studio/zebra-design-system.git#dist/tokens"</code> (latest) or <code>#tokens-v0.3.0</code> (pinned); deployed by <code>scripts/deploy-dist-branches.mjs</code>, rules in <code>DISTRIBUTION.md</code>. The git branches are the only pre-npm source. npm publish still waits on the <code>@zebra-design-system</code> org and <code>NPM_TOKEN</code>.</td></tr>
+            <tr><td><code>@zebra-design-system/tokens</code></td><td>0.4.3</td><td rowspan="6">Live on the repo's git distribution branches — <code>npm i "git+https://github.com/multiplayer-studio/zebra-design-system.git#dist/tokens"</code> (latest) or <code>#tokens-v0.3.0</code> (pinned); deployed by <code>scripts/deploy-dist-branches.mjs</code>, rules in <code>DISTRIBUTION.md</code>. The git branches are the only pre-npm source. npm publish still waits on the <code>@zebra-design-system</code> org and <code>NPM_TOKEN</code>.</td></tr>
             <tr><td><code>@zebra-design-system/icons</code></td><td>0.2.1</td></tr>
             <tr><td><code>@zebra-design-system/patterns</code></td><td>0.5.1</td></tr>
-            <tr><td><code>@zebra-design-system/react-baseui</code></td><td>0.11.5</td></tr>
-            <tr><td><code>@zebra-design-system/web-components</code></td><td>0.11.5</td></tr>
-            <tr><td><code>@zebra-design-system/zeta-web</code></td><td>0.11.5</td></tr>
+            <tr><td><code>@zebra-design-system/react-baseui</code></td><td>0.11.6</td></tr>
+            <tr><td><code>@zebra-design-system/web-components</code></td><td>0.11.6</td></tr>
+            <tr><td><code>@zebra-design-system/zeta-web</code></td><td>0.11.6</td></tr>
           </tbody>
         </table>
       </div>
@@ -380,7 +380,8 @@
             <tr><td>AAA in <code>web-components</code></td><td>Avatar initials and System Banner fail. React already has both fixes.</td></tr>
             <tr><td>AAA in <code>zeta-web</code></td><td>Same two failures, and legacy components ignore AAA modes until they move to Zebra tokens.</td></tr>
             <tr><td>Condensed and Gloved are size modes</td><td>Changed 29 November 2026: both moved from extensions to modes of the size and typography collections. Use <code>bp-condensed</code> and <code>bp-gloved</code>; <code>ext-condensed</code> no longer exists. Released in tokens 0.4.0 and libraries 0.11.0, and in the Review example above and the Storybook Breakpoint menus. One size mode applies at a time, so neither combines with Tablet or Mobile. The Desktop Compact mode was removed from Figma and is no longer emitted; use Condensed.</td></tr>
-            <tr><td>Dark error colour</td><td>Dark <code>status/error/default</code> is now <code>negative/50</code>, following Figma. White text on it is 3.11:1, so eight Zeta Web contrast tests fail for negative buttons, indicators, labels and the urgent pill.</td></tr>
+            <tr><td>Dark error colour</td><td>Changed 3 December 2026: dark <code>status/error/default</code> is back to <code>negative/60</code> in Figma, so white text on an error fill is 5.38:1 and the eight Zeta Web contrast tests pass. Released as tokens 0.4.3 and libraries 0.11.6. What is left: error text and error borders on dark surfaces measure 3.61:1, below 4.5:1 for body text.</td></tr>
+            <tr><td>Navigation Bar item height</td><td>In Zeta Web an item measures 70px where the spec measures 72px, so one size test fails. Open since the spec's 29 November 2026 revision (items hug their height).</td></tr>
             <tr><td>Target extension</td><td>Removed from Figma on 17 November 2026. It is gone from <code>tokens/</code>, the packages' CSS and the Storybook toolbars as of tokens 0.2.0.</td></tr>
             <tr><td>Stepper</td><td>Built from <code>specs/stepper</code> in all three packages. Grey rail-step labels are below AA contrast, as designed.</td></tr>
             <tr><td>Published library</td><td>Behind the Figma file: <code>surface/overlay</code> and <code>surface/shade</code> aren't published yet, so Figma rebuilds still bind <code>surface/dialog</code> for overlays.</td></tr>

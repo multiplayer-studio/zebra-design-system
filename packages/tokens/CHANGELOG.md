@@ -1,5 +1,14 @@
 # @zebra-design-system/tokens
 
+## 0.4.3
+
+### Patch Changes
+
+- Dark mode: `palette/status/error/default` moves from `negative/50` to `negative/60`, so white text on an error fill
+  measures 5.38:1 (was 3.11:1). This fixes the negative Button and Icon Button, the notification Indicator, the bold
+  negative Label and the urgent Priority Pill in dark. Error text and error borders on dark surfaces now measure 3.61:1,
+  below 4.5:1 for body text.
+
 ## 0.4.2
 
 ### Patch Changes

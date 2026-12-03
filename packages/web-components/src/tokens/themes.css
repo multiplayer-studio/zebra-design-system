@@ -764,7 +764,7 @@
   --palette-line-stronger: var(--primitives-color-neutral-cool-30);
   --palette-line-subtle: var(--primitives-color-neutral-cool-80);
   --palette-status-error-deep: var(--primitives-color-system-negative-80);
-  --palette-status-error-default: var(--primitives-color-system-negative-50);
+  --palette-status-error-default: var(--primitives-color-system-negative-60);
   --palette-status-error-faint: var(--primitives-color-system-negative-100);
   --palette-status-error-strong: var(--primitives-color-system-negative-70);
   --palette-status-error-subtle: var(--primitives-color-system-negative-50);
