@@ -1,4 +1,4 @@
-# Token audit, 2026-11-08
+# Token audit, 2026-11-29
 
 ## primitives
 

@@ -79,3 +79,511 @@ Written by zebra-figma-token-documenter. Newest last.
 - removed: `surface/sheet`
 - removed: `surface/popover`
 - removed: `surface/menu`
+
+## v4, 2026-11-29
+
+- override: `ink/brand` companion/AAA Dark: none to color/accent/1/20
+- override: `ink/brand` companion/AAA Light: none to color/accent/1/80
+- override: `ink/brand` companion/Dark: color/accent/1/40 to color/accent/1/50
+- override: `ink/brand` companion/Light: color/accent/1/70 to color/accent/1/60
+- override: `ink/brand` target/Dark: color/extend/4/30 to none
+- override: `ink/brand` target/Light: color/extend/4/70 to none
+- value: `space/lg` Condensed: none to scale/6
+- value: `space/lg` Desktop Compact: scale/6 to none
+- value: `space/lg` Gloved: none to scale/9
+- override: `space/lg` condensed/Desktop: scale/6 to none
+- value: `space/xl` Condensed: none to scale/7
+- value: `space/xl` Desktop Compact: scale/7 to none
+- value: `space/xl` Gloved: none to scale/11
+- override: `space/xl` condensed/Desktop: scale/7 to none
+- value: `space/2xl` Condensed: none to scale/9
+- value: `space/2xl` Desktop Compact: scale/9 to none
+- value: `space/2xl` Gloved: none to scale/13
+- override: `space/2xl` condensed/Desktop: scale/9 to none
+- value: `control/target-min` Condensed: none to scale/11
+- value: `control/target-min` Desktop Compact: scale/11 to none
+- value: `control/target-min` Gloved: none to scale/17
+- override: `control/target-min` condensed/Desktop: scale/11 to none
+- value: `control/sm` Condensed: none to scale/10
+- value: `control/sm` Desktop Compact: scale/10 to none
+- value: `control/sm` Gloved: none to scale/16
+- override: `control/sm` condensed/Desktop: scale/10 to none
+- value: `control/md` Condensed: none to scale/11
+- value: `control/md` Desktop Compact: scale/11 to none
+- value: `control/md` Gloved: none to scale/17
+- override: `control/md` condensed/Desktop: scale/11 to none
+- value: `control/lg` Condensed: none to scale/13
+- value: `control/lg` Desktop Compact: scale/12 to none
+- value: `control/lg` Gloved: none to scale/18
+- override: `control/lg` condensed/Desktop: scale/13 to none
+- value: `control/icon-sm` scale/7 to none
+- value: `control/icon-sm` Condensed: none to scale/5
+- value: `control/icon-sm` Desktop: none to scale/7
+- value: `control/icon-sm` Gloved: none to scale/8
+- value: `control/icon-sm` Mobile: none to scale/7
+- value: `control/icon-sm` Tablet: none to scale/7
+- override: `control/icon-sm` condensed/Desktop: scale/5 to none
+- value: `control/icon-md` Condensed: none to scale/6
+- value: `control/icon-md` Desktop Compact: scale/7 to none
+- value: `control/icon-md` Gloved: none to scale/9
+- override: `control/icon-md` condensed/Desktop: scale/6 to none
+- value: `control/icon-lg` Condensed: none to scale/7
+- value: `control/icon-lg` Desktop Compact: scale/9 to none
+- value: `control/icon-lg` Gloved: none to scale/11
+- override: `control/icon-lg` condensed/Desktop: scale/7 to none
+- value: `space/page` Condensed: none to scale/5
+- value: `space/page` Desktop Compact: scale/6 to none
+- value: `space/page` Gloved: none to scale/9
+- override: `space/page` condensed/Desktop: scale/5 to none
+- value: `container/default` Condensed: none to scale/container/3
+- value: `container/default` Desktop Compact: scale/container/2 to none
+- value: `container/default` Gloved: none to scale/container/3
+- value: `radius/xs` scale/2 to none
+- value: `radius/xs` Condensed: none to scale/1
+- value: `radius/xs` Desktop: none to scale/2
+- value: `radius/xs` Gloved: none to scale/3
+- value: `radius/xs` Mobile: none to scale/2
+- value: `radius/xs` Tablet: none to scale/2
+- override: `radius/xs` condensed/Desktop: scale/1 to none
+- value: `radius/sm` scale/3 to none
+- value: `radius/sm` Condensed: none to scale/2
+- value: `radius/sm` Desktop: none to scale/3
+- value: `radius/sm` Gloved: none to scale/4
+- value: `radius/sm` Mobile: none to scale/3
+- value: `radius/sm` Tablet: none to scale/3
+- override: `radius/sm` condensed/Desktop: scale/2 to none
+- value: `radius/md` scale/5 to none
+- value: `radius/md` Condensed: none to scale/3
+- value: `radius/md` Desktop: none to scale/5
+- value: `radius/md` Gloved: none to scale/6
+- value: `radius/md` Mobile: none to scale/5
+- value: `radius/md` Tablet: none to scale/5
+- override: `radius/md` condensed/Desktop: scale/3 to none
+- value: `radius/lg` scale/6 to none
+- value: `radius/lg` Condensed: none to scale/4
+- value: `radius/lg` Desktop: none to scale/6
+- value: `radius/lg` Gloved: none to scale/7
+- value: `radius/lg` Mobile: none to scale/6
+- value: `radius/lg` Tablet: none to scale/6
+- override: `radius/lg` condensed/Desktop: scale/4 to none
+- value: `radius/xl` scale/7 to none
+- value: `radius/xl` Condensed: none to scale/5
+- value: `radius/xl` Desktop: none to scale/7
+- value: `radius/xl` Gloved: none to scale/9
+- value: `radius/xl` Mobile: none to scale/7
+- value: `radius/xl` Tablet: none to scale/7
+- override: `radius/xl` condensed/Desktop: scale/5 to none
+- value: `space/section` Condensed: none to scale/7
+- value: `space/section` Desktop Compact: scale/7 to none
+- value: `space/section` Gloved: none to scale/11
+- override: `space/section` condensed/Desktop: scale/7 to none
+- value: `space/card` Condensed: none to scale/5
+- value: `space/card` Desktop Compact: scale/5 to none
+- value: `space/card` Gloved: none to scale/7
+- override: `space/card` condensed/Desktop: scale/5 to none
+- value: `space/gutter` Condensed: none to scale/5
+- value: `space/gutter` Desktop Compact: scale/6 to none
+- value: `space/gutter` Gloved: none to scale/9
+- override: `space/gutter` condensed/Desktop: scale/5 to none
+- value: `space/3xs` Condensed: none to scale/1
+- value: `space/3xs` Desktop Compact: scale/1 to none
+- value: `space/3xs` Gloved: none to scale/3
+- override: `space/3xs` condensed/Desktop: scale/1 to none
+- value: `space/2xs` Condensed: none to scale/2
+- value: `space/2xs` Desktop Compact: scale/2 to none
+- value: `space/2xs` Gloved: none to scale/4
+- override: `space/2xs` condensed/Desktop: scale/2 to none
+- value: `space/sm` Condensed: none to scale/4
+- value: `space/sm` Desktop Compact: scale/4 to none
+- value: `space/sm` Gloved: none to scale/6
+- override: `space/sm` condensed/Desktop: scale/4 to none
+- value: `space/md` Condensed: none to scale/5
+- value: `space/md` Desktop Compact: scale/5 to none
+- value: `space/md` Gloved: none to scale/7
+- override: `space/md` condensed/Desktop: scale/5 to none
+- value: `radius/container` scale/6 to none
+- value: `radius/container` Condensed: none to scale/5
+- value: `radius/container` Desktop: none to scale/6
+- value: `radius/container` Gloved: none to scale/7
+- value: `radius/container` Mobile: none to scale/6
+- value: `radius/container` Tablet: none to scale/6
+- override: `radius/container` condensed/Desktop: scale/5 to none
+- override: `status/info/subtle` companion/AAA Dark: none to color/accent/1/40
+- override: `status/info/subtle` companion/AAA Light: none to color/accent/1/30
+- override: `status/info/subtle` companion/Dark: none to color/accent/1/60
+- override: `status/info/subtle` companion/Light: none to color/accent/1/50
+- override: `status/info/strong` companion/AAA Dark: none to color/accent/1/20
+- override: `status/info/strong` companion/AAA Light: none to color/accent/1/90
+- override: `status/info/strong` companion/Dark: none to color/accent/1/70
+- override: `status/info/strong` companion/Light: none to color/accent/1/70
+- value: `radius/element-sm` scale/3 to none
+- value: `radius/element-sm` Condensed: none to scale/2
+- value: `radius/element-sm` Desktop: none to scale/3
+- value: `radius/element-sm` Gloved: none to scale/4
+- value: `radius/element-sm` Mobile: none to scale/3
+- value: `radius/element-sm` Tablet: none to scale/3
+- override: `radius/element-sm` condensed/Desktop: scale/2 to none
+- value: `radius/element-md` scale/4 to none
+- value: `radius/element-md` Condensed: none to scale/3
+- value: `radius/element-md` Desktop: none to scale/4
+- value: `radius/element-md` Gloved: none to scale/5
+- value: `radius/element-md` Mobile: none to scale/4
+- value: `radius/element-md` Tablet: none to scale/4
+- override: `radius/element-md` condensed/Desktop: scale/3 to none
+- override: `space/none` condensed/Desktop: scale/0 to none
+- value: `label/large/font size` Condensed: none to text/font size/14
+- value: `label/large/font size` Desktop Compact: text/font size/14 to none
+- value: `label/large/font size` Gloved: none to text/font size/18
+- override: `label/large/font size` condensed/Desktop: text/font size/14 to none
+- override: `label/large/font size` condensed/Desktop Compact: text/font size/14 to none
+- override: `label/large/font size` condensed/Mobile: text/font size/14 to none
+- override: `label/large/font size` condensed/Tablet: text/font size/14 to none
+- value: `label/large/line height` Condensed: none to text/line height/16
+- value: `label/large/line height` Desktop Compact: text/line height/20 to none
+- value: `label/large/line height` Gloved: none to text/line height/24
+- override: `label/large/line height` condensed/Desktop: text/line height/16 to none
+- override: `label/large/line height` condensed/Desktop Compact: text/line height/18 to none
+- override: `label/large/line height` condensed/Mobile: text/line height/18 to none
+- override: `label/large/line height` condensed/Tablet: text/line height/18 to none
+- value: `label/medium/font size` Condensed: none to text/font size/12
+- value: `label/medium/font size` Desktop Compact: text/font size/12 to none
+- value: `label/medium/font size` Gloved: none to text/font size/16
+- override: `label/medium/font size` condensed/Desktop: text/font size/12 to none
+- override: `label/medium/font size` condensed/Desktop Compact: text/font size/12 to none
+- override: `label/medium/font size` condensed/Mobile: text/font size/12 to none
+- override: `label/medium/font size` condensed/Tablet: text/font size/12 to none
+- value: `label/medium/line height` Condensed: none to text/line height/14
+- value: `label/medium/line height` Desktop Compact: text/line height/16 to none
+- value: `label/medium/line height` Gloved: none to text/line height/20
+- override: `label/medium/line height` condensed/Desktop: text/line height/14 to none
+- override: `label/medium/line height` condensed/Desktop Compact: text/line height/16 to none
+- override: `label/medium/line height` condensed/Mobile: text/line height/16 to none
+- override: `label/medium/line height` condensed/Tablet: text/line height/16 to none
+- value: `label/small/font size` text/font size/12 to none
+- value: `label/small/font size` Condensed: none to text/font size/10
+- value: `label/small/font size` Desktop: none to text/font size/12
+- value: `label/small/font size` Gloved: none to text/font size/14
+- value: `label/small/font size` Mobile: none to text/font size/12
+- value: `label/small/font size` Tablet: none to text/font size/12
+- override: `label/small/font size` condensed/Desktop: text/font size/10 to none
+- override: `label/small/font size` condensed/Desktop Compact: text/font size/10 to none
+- override: `label/small/font size` condensed/Mobile: text/font size/10 to none
+- override: `label/small/font size` condensed/Tablet: text/font size/10 to none
+- value: `label/small/line height` text/line height/16 to none
+- value: `label/small/line height` Condensed: none to text/line height/12
+- value: `label/small/line height` Desktop: none to text/line height/16
+- value: `label/small/line height` Gloved: none to text/line height/18
+- value: `label/small/line height` Mobile: none to text/line height/16
+- value: `label/small/line height` Tablet: none to text/line height/16
+- override: `label/small/line height` condensed/Desktop: text/line height/12 to none
+- override: `label/small/line height` condensed/Desktop Compact: text/line height/14 to none
+- override: `label/small/line height` condensed/Mobile: text/line height/14 to none
+- override: `label/small/line height` condensed/Tablet: text/line height/14 to none
+- value: `indicator/medium/font size` text/font size/12 to none
+- value: `indicator/medium/font size` Condensed: none to text/font size/10
+- value: `indicator/medium/font size` Desktop: none to text/font size/12
+- value: `indicator/medium/font size` Gloved: none to text/font size/14
+- value: `indicator/medium/font size` Mobile: none to text/font size/12
+- value: `indicator/medium/font size` Tablet: none to text/font size/12
+- override: `indicator/medium/font size` condensed/Desktop: text/font size/10 to none
+- value: `indicator/medium/line height` text/line height/14 to none
+- value: `indicator/medium/line height` Condensed: none to text/line height/12
+- value: `indicator/medium/line height` Desktop: none to text/line height/14
+- value: `indicator/medium/line height` Gloved: none to text/line height/16
+- value: `indicator/medium/line height` Mobile: none to text/line height/14
+- value: `indicator/medium/line height` Tablet: none to text/line height/14
+- override: `indicator/medium/line height` condensed/Desktop: text/line height/12 to none
+- value: `body/large/font size` Condensed: none to text/font size/18
+- value: `body/large/font size` Desktop Compact: text/font size/18 to none
+- value: `body/large/font size` Gloved: none to text/font size/24
+- override: `body/large/font size` condensed/Desktop: text/font size/18 to none
+- value: `body/large/line height` text/line height/24 to none
+- value: `body/large/line height` Condensed: none to text/line height/20
+- value: `body/large/line height` Desktop: none to text/line height/24
+- value: `body/large/line height` Gloved: none to text/line height/28
+- value: `body/large/line height` Mobile: none to text/line height/24
+- value: `body/large/line height` Tablet: none to text/line height/24
+- override: `body/large/line height` condensed/Desktop: text/line height/20 to none
+- value: `body/medium/font size` Condensed: none to text/font size/14
+- value: `body/medium/font size` Desktop Compact: text/font size/14 to none
+- value: `body/medium/font size` Gloved: none to text/font size/18
+- override: `body/medium/font size` condensed/Desktop: text/font size/14 to none
+- value: `body/medium/line height` Condensed: none to text/line height/16
+- value: `body/medium/line height` Desktop Compact: text/line height/20 to none
+- value: `body/medium/line height` Gloved: none to text/line height/24
+- override: `body/medium/line height` condensed/Desktop: text/line height/16 to none
+- value: `body/small/font size` Condensed: none to text/font size/12
+- value: `body/small/font size` Desktop Compact: text/font size/12 to none
+- value: `body/small/font size` Gloved: none to text/font size/16
+- override: `body/small/font size` condensed/Desktop: text/font size/12 to none
+- value: `body/small/line height` Condensed: none to text/line height/14
+- value: `body/small/line height` Desktop Compact: text/line height/16 to none
+- value: `body/small/line height` Gloved: none to text/line height/20
+- override: `body/small/line height` condensed/Desktop: text/line height/14 to none
+- value: `body/xsmall/font size` text/font size/12 to none
+- value: `body/xsmall/font size` Condensed: none to text/font size/10
+- value: `body/xsmall/font size` Desktop: none to text/font size/12
+- value: `body/xsmall/font size` Gloved: none to text/font size/14
+- value: `body/xsmall/font size` Mobile: none to text/font size/12
+- value: `body/xsmall/font size` Tablet: none to text/font size/12
+- override: `body/xsmall/font size` condensed/Desktop: text/font size/10 to none
+- value: `body/xsmall/line height` text/line height/16 to none
+- value: `body/xsmall/line height` Condensed: none to text/line height/12
+- value: `body/xsmall/line height` Desktop: none to text/line height/16
+- value: `body/xsmall/line height` Gloved: none to text/line height/18
+- value: `body/xsmall/line height` Mobile: none to text/line height/16
+- value: `body/xsmall/line height` Tablet: none to text/line height/16
+- override: `body/xsmall/line height` condensed/Desktop: text/line height/12 to none
+- value: `display/large/font size` Condensed: none to text/font size/48
+- value: `display/large/font size` Desktop Compact: text/font size/48 to none
+- value: `display/large/font size` Gloved: none to text/font size/52
+- override: `display/large/font size` condensed/Desktop: text/font size/48 to none
+- value: `display/large/line height` Condensed: none to text/line height/52
+- value: `display/large/line height` Desktop Compact: text/line height/52 to none
+- value: `display/large/line height` Gloved: none to text/line height/60
+- override: `display/large/line height` condensed/Desktop: text/line height/52 to none
+- value: `display/medium/font size` Condensed: none to text/font size/40
+- value: `display/medium/font size` Desktop Compact: text/font size/40 to none
+- value: `display/medium/font size` Gloved: none to text/font size/44
+- override: `display/medium/font size` condensed/Desktop: text/font size/40 to none
+- value: `display/medium/line height` Condensed: none to text/line height/48
+- value: `display/medium/line height` Desktop Compact: text/line height/48 to none
+- value: `display/medium/line height` Gloved: none to text/line height/52
+- override: `display/medium/line height` condensed/Desktop: text/line height/48 to none
+- value: `display/small/font size` Condensed: none to text/font size/32
+- value: `display/small/font size` Desktop Compact: text/font size/32 to none
+- value: `display/small/font size` Gloved: none to text/font size/36
+- override: `display/small/font size` condensed/Desktop: text/font size/32 to none
+- value: `display/small/line height` Condensed: none to text/line height/36
+- value: `display/small/line height` Desktop Compact: text/line height/36 to none
+- value: `display/small/line height` Gloved: none to text/line height/40
+- override: `display/small/line height` condensed/Desktop: text/line height/36 to none
+- value: `heading/large/font size` Condensed: none to text/font size/28
+- value: `heading/large/font size` Desktop Compact: text/font size/28 to none
+- value: `heading/large/font size` Gloved: none to text/font size/36
+- override: `heading/large/font size` condensed/Desktop: text/font size/28 to none
+- value: `heading/large/line height` Condensed: none to text/line height/32
+- value: `heading/large/line height` Desktop Compact: text/line height/32 to none
+- value: `heading/large/line height` Gloved: none to text/line height/40
+- override: `heading/large/line height` condensed/Desktop: text/line height/32 to none
+- value: `heading/medium/font size` Condensed: none to text/font size/24
+- value: `heading/medium/font size` Desktop Compact: text/font size/24 to none
+- value: `heading/medium/font size` Gloved: none to text/font size/32
+- override: `heading/medium/font size` condensed/Desktop: text/font size/24 to none
+- value: `heading/medium/line height` Condensed: none to text/line height/28
+- value: `heading/medium/line height` Desktop Compact: text/line height/28 to none
+- value: `heading/medium/line height` Gloved: none to text/line height/36
+- override: `heading/medium/line height` condensed/Desktop: text/line height/28 to none
+- value: `heading/small/font size` Condensed: none to text/font size/20
+- value: `heading/small/font size` Desktop Compact: text/font size/20 to none
+- value: `heading/small/font size` Gloved: none to text/font size/28
+- override: `heading/small/font size` condensed/Desktop: text/font size/20 to none
+- value: `heading/small/line height` Condensed: none to text/line height/24
+- value: `heading/small/line height` Desktop Compact: text/line height/24 to none
+- value: `heading/small/line height` Gloved: none to text/line height/32
+- override: `heading/small/line height` condensed/Desktop: text/line height/24 to none
+- value: `title/large/font size` Condensed: none to text/font size/18
+- value: `title/large/font size` Desktop Compact: text/font size/18 to none
+- value: `title/large/font size` Gloved: none to text/font size/24
+- override: `title/large/font size` condensed/Desktop: text/font size/18 to none
+- value: `title/large/line height` text/line height/24 to none
+- value: `title/large/line height` Condensed: none to text/line height/24
+- value: `title/large/line height` Desktop: none to text/line height/24
+- value: `title/large/line height` Gloved: none to text/line height/28
+- value: `title/large/line height` Mobile: none to text/line height/24
+- value: `title/large/line height` Tablet: none to text/line height/24
+- override: `title/large/line height` condensed/Desktop: text/line height/24 to none
+- value: `title/medium/font size` Condensed: none to text/font size/14
+- value: `title/medium/font size` Desktop Compact: text/font size/14 to none
+- value: `title/medium/font size` Gloved: none to text/font size/18
+- override: `title/medium/font size` condensed/Desktop: text/font size/14 to none
+- value: `title/medium/line height` Condensed: none to text/line height/16
+- value: `title/medium/line height` Desktop Compact: text/line height/18 to none
+- value: `title/medium/line height` Gloved: none to text/line height/24
+- override: `title/medium/line height` condensed/Desktop: text/line height/16 to none
+- value: `title/small/font size` text/font size/12 to none
+- value: `title/small/font size` Condensed: none to text/font size/10
+- value: `title/small/font size` Desktop: none to text/font size/12
+- value: `title/small/font size` Gloved: none to text/font size/14
+- value: `title/small/font size` Mobile: none to text/font size/12
+- value: `title/small/font size` Tablet: none to text/font size/12
+- override: `title/small/font size` condensed/Desktop: text/font size/10 to none
+- value: `title/small/line height` text/line height/16 to none
+- value: `title/small/line height` Condensed: none to text/line height/12
+- value: `title/small/line height` Desktop: none to text/line height/16
+- value: `title/small/line height` Gloved: none to text/line height/18
+- value: `title/small/line height` Mobile: none to text/line height/16
+- value: `title/small/line height` Tablet: none to text/line height/16
+- override: `title/small/line height` condensed/Desktop: text/line height/12 to none
+- override: `gradient/default/start` companion/AAA Dark: none to color/extend/2/40
+- override: `gradient/default/start` companion/AAA Light: none to color/extend/2/70
+- override: `gradient/default/start` companion/Dark: none to color/extend/2/50
+- override: `gradient/default/start` companion/Light: none to color/extend/2/60
+- override: `gradient/default/start` target/Dark: color/extend/3/80 to none
+- override: `gradient/default/start` target/Light: color/extend/3/80 to none
+- override: `gradient/default/end` companion/AAA Light: none to color/extend/4/70
+- override: `gradient/default/end` companion/Dark: none to color/extend/4/50
+- override: `gradient/strong/start` companion/AAA Dark: none to color/extend/2/30
+- override: `gradient/strong/start` companion/AAA Light: none to color/extend/2/70
+- override: `gradient/strong/start` companion/Dark: none to color/extend/2/50
+- override: `gradient/strong/start` companion/Light: none to color/extend/2/60
+- override: `gradient/strong/start` target/Dark: color/extend/3/50 to none
+- override: `gradient/strong/start` target/Light: color/extend/3/90 to none
+- override: `gradient/strong/end` companion/AAA Light: none to color/extend/4/70
+- override: `gradient/strong/end` companion/Dark: none to color/extend/4/50
+- override: `gradient/strong/end` companion/Light: none to color/extend/4/60
+- override: `gradient/strong/end` target/Dark: color/extend/4/30 to none
+- override: `gradient/subtle/start` target/Dark: color/extend/3/80 to none
+- override: `gradient/subtle/start` target/Light: color/extend/3/70 to none
+- override: `line/focus` companion/AAA Dark: none to color/accent/1/30
+- override: `line/focus` companion/AAA Light: none to color/accent/1/80
+- override: `line/focus` companion/Light: color/accent/1/50 to color/accent/1/60
+- override: `line/focus` target/Dark: color/accent/1/60 to none
+- override: `line/focus` target/Light: color/accent/1/60 to none
+- value: `shape` Condensed: none to rounded
+- value: `shape` Desktop Compact: rounded to none
+- value: `shape` Gloved: none to rounded
+- override: `color/extend/4/10` target/Value: #f9e5e5 to none
+- override: `color/extend/4/20` target/Value: #efb2b2 to none
+- override: `color/extend/4/30` target/Value: #e57f7f to none
+- override: `color/extend/4/40` target/Value: #db4c4c to none
+- override: `color/extend/4/50` target/Value: #d11919 to none
+- override: `color/extend/4/60` target/Value: #cc0000 to none
+- override: `color/extend/4/70` target/Value: #b70000 to none
+- override: `color/extend/4/80` target/Value: #660000 to none
+- override: `color/extend/4/90` target/Value: #3d0000 to none
+- override: `color/extend/4/100` target/Value: #140000 to none
+- value: `indicator/small/font size` text/font size/10 to none
+- value: `indicator/small/font size` Condensed: none to text/font size/10
+- value: `indicator/small/font size` Desktop: none to text/font size/10
+- value: `indicator/small/font size` Gloved: none to text/font size/12
+- value: `indicator/small/font size` Mobile: none to text/font size/10
+- value: `indicator/small/font size` Tablet: none to text/font size/10
+- value: `indicator/small/line height` text/line height/12 to none
+- value: `indicator/small/line height` Condensed: none to text/line height/12
+- value: `indicator/small/line height` Desktop: none to text/line height/12
+- value: `indicator/small/line height` Gloved: none to text/line height/14
+- value: `indicator/small/line height` Mobile: none to text/line height/12
+- value: `indicator/small/line height` Tablet: none to text/line height/12
+- value: `control/xs` Condensed: none to scale/8
+- value: `control/xs` Desktop Compact: scale/8 to none
+- value: `control/xs` Gloved: none to scale/13
+- override: `control/xs` condensed/Desktop: scale/8 to none
+- value: `control/icon-xxs` scale/5 to none
+- value: `control/icon-xxs` Condensed: none to scale/4
+- value: `control/icon-xxs` Desktop: none to scale/5
+- value: `control/icon-xxs` Gloved: none to scale/6
+- value: `control/icon-xxs` Mobile: none to scale/5
+- value: `control/icon-xxs` Tablet: none to scale/5
+- override: `control/icon-xxs` condensed/Desktop: scale/4 to none
+- override: `fill/default` companion/Dark: none to color/neutral/cool/90
+- override: `fill/elevated` companion/Dark: none to color/neutral/cool/90
+- override: `fill/overlay` companion/AAA Light: none to color/neutral/cool/10
+- override: `fill/overlay` companion/Light: none to color/neutral/cool/10
+- override: `fill/inverse` companion/AAA Light: none to color/neutral/cool/100
+- override: `fill/inverse` companion/Dark: none to color/pure/white
+- override: `fill/sunken` companion/AAA Light: none to color/neutral/cool/30
+- override: `fill/scrim` companion/AAA Light: none to color/alpha/dark/80
+- override: `ink/medium` companion/Dark: none to color/neutral/cool/50
+- override: `ink/disabled` companion/AAA Light: none to color/neutral/cool/60
+- override: `brand/primary/default` companion/AAA Dark: none to color/accent/1/30
+- override: `brand/primary/default` companion/AAA Light: none to color/accent/1/70
+- override: `brand/primary/default` target/Dark: color/extend/4/60 to none
+- override: `brand/primary/default` target/Light: color/extend/4/60 to none
+- override: `status/info/default` companion/AAA Dark: none to color/accent/1/30
+- override: `status/info/default` companion/AAA Light: none to color/accent/1/90
+- override: `status/info/default` companion/Dark: none to color/accent/1/30
+- override: `status/info/default` companion/Light: none to color/accent/1/70
+- override: `status/info/faint` companion/AAA Dark: none to color/accent/1/100
+- override: `status/info/faint` companion/AAA Light: none to color/accent/1/10
+- override: `status/info/faint` companion/Dark: none to color/accent/1/90
+- override: `status/info/faint` companion/Light: none to color/accent/1/10
+- override: `status/info/deep` companion/AAA Dark: none to color/accent/1/10
+- override: `status/info/deep` companion/AAA Light: none to color/accent/1/100
+- override: `status/info/deep` companion/Dark: none to color/accent/1/80
+- override: `status/info/deep` companion/Light: none to color/accent/1/80
+- override: `ink/link` companion/AAA Dark: none to color/accent/1/20
+- override: `ink/link` companion/AAA Light: none to color/accent/1/80
+- override: `ink/link` target/Dark: color/extend/4/50 to none
+- override: `ink/link` target/Light: color/extend/4/60 to none
+- override: `status/success/default` companion/AAA Light: none to color/system/positive/90
+- override: `status/success/default` companion/Dark: none to color/system/positive/30
+- override: `status/success/default` companion/Light: none to color/system/positive/70
+- override: `status/success/faint` companion/Dark: none to color/system/positive/90
+- override: `status/warning/default` companion/AAA Light: none to color/system/warning/90
+- override: `status/warning/default` companion/Dark: none to color/system/warning/30
+- override: `status/warning/default` companion/Light: none to color/system/warning/70
+- override: `status/warning/faint` companion/Dark: none to color/system/warning/90
+- value: `status/error/default` Dark: color/system/negative/60 to color/system/negative/50
+- override: `status/error/default` companion/AAA Light: none to color/system/negative/90
+- override: `status/error/default` companion/Dark: none to color/system/negative/60
+- override: `status/error/default` companion/Light: none to color/system/negative/70
+- override: `status/error/faint` companion/Dark: none to color/system/negative/90
+- override: `brand/secondary/default` target/Dark: color/extend/3/50 to none
+- override: `brand/secondary/default` target/Light: color/extend/3/60 to none
+- override: `fill/selection` companion/AAA Dark: none to color/accent/1/90
+- override: `fill/selection` companion/AAA Light: none to color/accent/1/20
+- override: `line/selection` companion/AAA Dark: none to color/accent/1/30
+- override: `line/selection` companion/AAA Light: none to color/accent/1/80
+- override: `line/selection` companion/Dark: color/accent/1/50 to color/accent/1/60
+- override: `line/selection` target/Dark: color/extend/4/50 to none
+- override: `line/selection` target/Light: color/extend/4/60 to none
+- override: `brand/primary/faint` companion/AAA Dark: none to color/accent/1/100
+- override: `brand/primary/faint` companion/AAA Light: none to color/accent/1/10
+- override: `brand/primary/faint` target/Dark: color/extend/4/100 to none
+- override: `brand/primary/faint` target/Light: color/extend/4/10 to none
+- override: `brand/primary/muted` companion/AAA Dark: none to color/accent/1/90
+- override: `brand/primary/muted` companion/AAA Light: none to color/accent/1/20
+- override: `brand/primary/muted` target/Dark: color/extend/4/90 to none
+- override: `brand/primary/muted` target/Light: color/extend/4/20 to none
+- override: `fill/canvas` companion/AAA Light: none to color/pure/white
+- override: `fill/canvas` companion/Dark: none to color/neutral/cool/100
+- override: `fill/canvas` companion/Light: none to color/neutral/cool/10
+- override: `status/neutral/default` companion/AAA Light: none to color/neutral/cool/90
+- override: `status/neutral/default` companion/Dark: none to color/neutral/cool/30
+- override: `status/neutral/default` companion/Light: none to color/neutral/cool/70
+- override: `status/neutral/faint` companion/Dark: none to color/neutral/cool/70
+- value: `space/xs` Condensed: none to scale/4
+- value: `space/xs` Desktop Compact: scale/3 to none
+- value: `space/xs` Gloved: none to scale/5
+- override: `brand/primary/deep` companion/AAA Dark: none to color/accent/1/10
+- override: `brand/primary/deep` companion/AAA Light: none to color/accent/1/90
+- override: `brand/primary/deep` target/Dark: color/extend/4/80 to none
+- override: `brand/primary/deep` target/Light: color/extend/4/80 to none
+- value: `control/icon-xs` scale/6 to none
+- value: `control/icon-xs` Condensed: none to scale/6
+- value: `control/icon-xs` Desktop: none to scale/6
+- value: `control/icon-xs` Gloved: none to scale/7
+- value: `control/icon-xs` Mobile: none to scale/6
+- value: `control/icon-xs` Tablet: none to scale/6
+- override: `line/strong` companion/AAA Light: none to color/neutral/cool/80
+- override: `line/strong` companion/Dark: none to color/neutral/cool/60
+- override: `brand/secondary/subtle` target/Dark: color/extend/3/60 to none
+- override: `brand/secondary/subtle` target/Light: color/extend/3/50 to none
+- override: `brand/secondary/strong` target/Dark: color/extend/3/40 to none
+- override: `brand/secondary/strong` target/Light: color/extend/3/70 to none
+- override: `brand/primary/subtle` companion/AAA Dark: none to color/accent/1/90
+- override: `brand/primary/subtle` companion/AAA Light: none to color/accent/1/30
+- override: `brand/primary/subtle` target/Dark: color/extend/4/70 to none
+- override: `brand/primary/subtle` target/Light: color/extend/4/50 to none
+- override: `brand/primary/strong` companion/AAA Dark: none to color/accent/1/20
+- override: `brand/primary/strong` companion/AAA Light: none to color/accent/1/80
+- override: `brand/primary/strong` target/Dark: color/extend/4/70 to none
+- override: `brand/primary/strong` target/Light: color/extend/4/70 to none
+- override: `brand/secondary/faint` target/Dark: color/extend/3/100 to none
+- override: `brand/secondary/faint` target/Light: color/extend/3/10 to none
+- override: `fill/disabled` companion/AAA Light: none to color/neutral/cool/40
+- override: `status/ghost/tint` companion/AAA Dark: none to color/accent/1/30 @ 0.1
+- override: `status/ghost/tint` companion/AAA Light: none to color/accent/1/80 @ 0.1
+- override: `status/ghost/tint` companion/Dark: none to color/accent/1/30 @ 0.1
+- override: `status/ghost/tint` companion/Light: none to color/accent/1/60 @ 0.1
+- value: `space/3xl` Condensed: none to scale/13
+- value: `space/3xl` Desktop Compact: scale/11 to none
+- value: `space/3xl` Gloved: none to scale/15
+- value: `space/4xl` Condensed: none to scale/15
+- value: `space/4xl` Desktop Compact: scale/13 to none
+- value: `space/4xl` Gloved: none to scale/17
+- value: `space/5xl` Condensed: none to scale/17
+- value: `space/5xl` Desktop Compact: scale/15 to none
+- value: `space/5xl` Gloved: none to scale/18
+- override: `fill/faint` companion/AAA Light: none to color/neutral/cool/10
