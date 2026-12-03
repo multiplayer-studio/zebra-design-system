@@ -1,5 +1,14 @@
 # @zebra-design-system/web-components
 
+## 0.11.4
+
+### Patch Changes
+
+- Shipped skills: a Companion DS design or repo is handed to the `companion-ds` plugin for its components and tokens,
+  for developers (`builder-start`, `builder-figma-to-code`) and for designers (`designer-project-onboarding`, offered
+  inside the question it already asks). A missing plugin is installed only on a yes. Every such build is still checked
+  against its source by our skills. The Companion extension's dark error colour follows tokens 0.4.2.
+
 ## 0.11.3
 
 ### Patch Changes

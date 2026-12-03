@@ -1,5 +1,11 @@
 # @zebra-design-system/zeta-web
 
+## 0.11.4
+
+### Patch Changes
+
+- Released in step with the other two libraries. The Companion extension's dark error colour follows tokens 0.4.2.
+
 ## 0.11.3
 
 ### Patch Changes

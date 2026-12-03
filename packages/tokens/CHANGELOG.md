@@ -1,5 +1,12 @@
 # @zebra-design-system/tokens
 
+## 0.4.2
+
+### Patch Changes
+
+- Companion extension, dark: `palette/status/error/default` moves from `negative/30` to `negative/60`, following Figma
+  (token export of 29 Nov 2026). No token is added, removed or renamed.
+
 ## 0.4.1
 
 ### Patch Changes

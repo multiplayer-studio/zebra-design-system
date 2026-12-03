@@ -213,7 +213,7 @@
     "error": {
       "default": {
         "$type": "color",
-        "$value": "{primitives.color.system.negative.30}",
+        "$value": "{primitives.color.system.negative.60}",
         "$description": "Error color (theme.color.error.default)",
         "$extensions": {
           "com.figma": {
@@ -224,7 +224,7 @@
             "resolvedType": "COLOR",
             "scopes": [],
             "parentMode": "Dark",
-            "aliasOf": "VariableID:30:1346"
+            "aliasOf": "VariableID:30:1349"
           }
         }
       },
