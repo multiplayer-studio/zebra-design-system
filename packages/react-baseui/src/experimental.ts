@@ -7,5 +7,8 @@
  * re-export from here. */
 
 
-/* Nothing is experimental right now. */
-export {};
+export { Camera, cameraStrings } from "./components/camera/Camera.js";
+export type {
+  CameraProps, CameraVariant, CameraAspect, CameraGuide, CameraGuideTone, CameraStatus, CameraLeadingAction, CameraAction, CameraControl, CameraMode,
+  CameraPoint, CameraStrings,
+} from "./components/camera/Camera.js";
