@@ -16,7 +16,7 @@ Never edit these files by hand — CI diffs them against the specs.
 - [Card](./card.md) — 
 - [Chat Message](./chat-message.md) — One message in a chat, from someone else, you or the assistant. Style sets the setting: channel for group chats, convers
 - [Checkbox](./checkbox.md) — A square control for turning a single option on or off, with an optional label beside it. Checked carries three values r
-- [Dialog](./dialog.md) — A modal message that interrupts the current task until the user responds or dismisses it. A header carries the message's
+- [Dialog](./dialog.md) — A modal message that interrupts the current task until the user responds or dismisses it. A header carries the title, a 
 - [Divider](./divider.md) — A thin line used to visually separate content into distinct sections or groups, such as list rows, cards, or menu items.
 - [Dropdown](./dropdown.md) — A pattern rather than a component, pairing a trigger with a Dropdown Menu and placing the menu relative to it. Open show
 - [File Upload](./file-upload.md) — A drop zone with a Select files button, and the list of chosen files beneath it. The component never uploads anything. I

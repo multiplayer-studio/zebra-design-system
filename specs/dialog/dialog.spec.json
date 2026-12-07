@@ -19,8 +19,8 @@
       "extractionNote": "Re-read 2026-12-07 after the change log entry of that date: Flavour is gone, so the master is Shape only (2 variants). Shape changes root radius, the leading glyph family and the footer button Shape. The header's leading icon is hidden by default and its glyph is an instance swap, the title wraps, and the close glyph sits in a frame as tall as the title's line. Read over REST (node trees and metadata text) rather than with extract-structure.js. The 'Dev Deviation' note on the master board was not re-read."
     }
   },
-  "summary": "A modal message that interrupts the current task until the user responds or dismisses it. A header carries the message's flavour and title, a body holds the message itself, and an optional footer offers one to three action buttons or two custom slots. Turning showFooter off removes the footer, leaving an informational dialog with nothing to decide.",
-  "boardDescription": "A popup dialog used to convey a message to the user, with a customizable interface and functionality. Flavour communicates intent (default, error, info, success, warning), Shape sets round or sharp corners, and showFooter toggles the action row.",
+  "summary": "A modal message that interrupts the current task until the user responds or dismisses it. A header carries the title, a body holds the message itself, and an optional footer offers one to three action buttons or two custom slots. Turning showFooter off removes the footer, leaving an informational dialog with nothing to decide.",
+  "boardDescription": "A popup dialog used to convey a message to the user, with a customizable interface and functionality. Shape sets rounded or sharp corners, and showFooter toggles the action row.",
   "devDeviation": [
     "Code implementation uses a the same dialog component for both dialogs and modals. We have split them into separate components given they have independent use cases and visual treatments.",
     "Code implementation does not allow for the clear icon to be hidden. This has been introduced in the new build.",
@@ -97,7 +97,7 @@
         ],
         "leadingIcon": "any glyph (instance swap), default block"
       },
-      "intent": "Fixed to a single Header instance in every variant, holding a leading icon, the title and a close icon. Both the icon and the close icon are always shown, Dialog does not expose either as a property. The leading icon's glyph changes with Flavour, set directly by Dialog rather than through an exposed binding.",
+      "intent": "Fixed to a single Header instance in every variant, holding an optional leading icon, the title and a close icon. The leading icon is hidden and the close icon is shown, Dialog does not expose either as a property. Turn the leading icon on and swap its glyph on the nested Header.",
       "_note": "Dialog pins the leading icon off and the close on, and promotes neither. The leading glyph can only be shown or swapped on the nested header.",
       "pinned": {
         "showLeadingIcon": false,
@@ -711,7 +711,7 @@
     {
       "property": "Header",
       "type": "Dialog Header instance",
-      "description": "Fixed to a single Header instance in every variant, holding a leading icon, the title and a close icon. Both the icon and the close icon are always shown, Dialog does not expose either as a property. The leading icon's glyph changes with Flavour, set directly by Dialog rather than through an exposed binding."
+      "description": "Fixed to a single Header instance in every variant, holding an optional leading icon, the title and a close icon. The leading icon is hidden and the close icon is shown, Dialog does not expose either as a property. Turn the leading icon on and swap its glyph on the nested Header."
     },
     {
       "property": "Body",
@@ -730,7 +730,7 @@
       "Turn showFooter off only for a message the user reads with nothing to decide. The footer is removed entirely, not replaced with an empty bar."
     ],
     "dont": [
-      "Don't rely on Flavour to recolour anything beyond the header icon. Every value binds that icon to the same colour token, so the body and the footer's buttons need their own styling if the message calls for it.",
+      "Don't rely on the leading icon to recolour anything. It is bound to the same colour token whatever the glyph, so the body and the footer's buttons need their own styling if the message calls for it.",
       "Don't use the custom Actions value for a plain one, two or three button footer. The fixed presets already set each button's role and position, the custom slots exist for content that does not fit them."
     ]
   },
@@ -776,7 +776,7 @@
     {
       "property": "Header icon colour",
       "type": "Fixed",
-      "description": "Every Flavour value binds the leading icon to the same foreground/primary token. Flavour changes which glyph shows, never its colour."
+      "description": "The leading icon is bound to the foreground/primary token. Swapping its glyph never changes its colour."
     }
   ],
   "visualReference": {
@@ -853,11 +853,6 @@
       "severity": "warn",
       "source": "leading icon not exposed",
       "detail": "With Flavour gone the only way to show a header glyph is the nested header's showLeadingIcon and Leading Icon swap, which Dialog does not promote. Code needs both as props."
-    },
-    {
-      "severity": "warn",
-      "source": "metadata still names Flavour",
-      "detail": "Flavour was removed from the component, but the summary, the Header row in Content & Slot, a Don't in How to use, the Header icon colour row and the board description still describe it. The Header row also says the leading icon is always shown; it is now hidden by default."
     },
     {
       "severity": "note",

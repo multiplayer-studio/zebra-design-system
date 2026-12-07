@@ -1,6 +1,6 @@
 # Dialog
 
-A modal message that interrupts the current task until the user responds or dismisses it. A header carries the message's flavour and title, a body holds the message itself, and an optional footer offers one to three action buttons or two custom slots. Turning showFooter off removes the footer, leaving an informational dialog with nothing to decide.
+A modal message that interrupts the current task until the user responds or dismisses it. A header carries the title, a body holds the message itself, and an optional footer offers one to three action buttons or two custom slots. Turning showFooter off removes the footer, leaving an informational dialog with nothing to decide.
 
 Source: [Dialog page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2526-316) · extracted 2026-12-07
 
@@ -107,7 +107,7 @@ Dev Deviation, verbatim: "Code implementation uses a the same dialog component f
 
 ## Content & slots
 
-- **Header** (Dialog Header instance): "Fixed to a single Header instance in every variant, holding a leading icon, the title and a close icon. Both the icon and the close icon are always shown, Dialog does not expose either as a property. The leading icon's glyph changes with Flavour, set directly by Dialog rather than through an exposed binding."
+- **Header** (Dialog Header instance): "Fixed to a single Header instance in every variant, holding an optional leading icon, the title and a close icon. The leading icon is hidden and the close icon is shown, Dialog does not expose either as a property. Turn the leading icon on and swap its glyph on the nested Header."
 - **Body** (Any content): "Holds whatever content the message needs to show, with no fixed type or structure of its own in this file."
 - **Footer** (Dialog Footer instance): "Fixed to a single Footer instance, hidden entirely when showFooter is off. Every variant uses the same three button layout, a Tertiary action on one side and a Secondary and Primary pair on the other. Which layout shows is fixed by Dialog, not an exposed property."
 
@@ -118,7 +118,7 @@ Dev Deviation, verbatim: "Code implementation uses a the same dialog component f
 - Turn showFooter off only for a message the user reads with nothing to decide. The footer is removed entirely, not replaced with an empty bar.
 
 **Don't**
-- Don't rely on Flavour to recolour anything beyond the header icon. Every value binds that icon to the same colour token, so the body and the footer's buttons need their own styling if the message calls for it.
+- Don't rely on the leading icon to recolour anything. It is bound to the same colour token whatever the glyph, so the body and the footer's buttons need their own styling if the message calls for it.
 - Don't use the custom Actions value for a plain one, two or three button footer. The fixed presets already set each button's role and position, the custom slots exist for content that does not fit them.
 
 ## Accessibility
@@ -136,7 +136,7 @@ Dev Deviation, verbatim: "Code implementation uses a the same dialog component f
 | Body padding | Fixed | "12px on three sides and 24px at the bottom, wider than the others to keep the footer’s buttons clear of the last line of content." |
 | Footer | Inherit width, fixed padding | "Never holds it’s own width and fills the dialog rather than hugging, with 12px padding on every side. Its content is pushed to the two opposite ends rather than spaced evenly." |
 | Radius | Fixed per Shape | "0 for sharp, 6px for rounded. Chosen per dialog rather than inherited, and it sets the corner radius of every button in the footer as well." |
-| Header icon colour | Fixed | "Every Flavour value binds the leading icon to the same foreground/primary token. Flavour changes which glyph shows, never its colour." |
+| Header icon colour | Fixed | "The leading icon is bound to the foreground/primary token. Swapping its glyph never changes its colour." |
 
 The stated values agree with the bindings: padding `space/md`, header gap `space/sm`, body bottom `space/section`, rounded radius `radius/element-md`.
 
@@ -153,7 +153,6 @@ The stated values agree with the bindings: padding `space/md`, header gap `space
 - **`radius/element-md` description drift.** The description says scale/6, but the token resolves to scale/4, which matches the metadata's 6px.
 - **Footer presets aren't exposed.** Dialog pins Actions=3, yet How to use relies on the 1-button and custom presets. Code needs to choose between a prop and composition.
 - **The leading icon isn't exposed.** With Flavour gone, a header glyph can only be shown or swapped on the nested header. Code needs `showLeadingIcon` and `leadingIcon` as props.
-- **The metadata still names Flavour.** The summary, the Header row in Content & slots, a Don't, the Header icon colour row and the board description describe a property that was removed. The Header row also says the leading icon is always shown.
 
 **Note**
 - 480Px is a tentative max width. Code follows the page width up to it, and each project can set its own.

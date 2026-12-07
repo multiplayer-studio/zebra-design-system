@@ -1,5 +1,12 @@
 # @zebra-design-system/web-components
 
+## 0.12.1
+
+### Patch Changes
+
+- Dialog's shipped usage doc no longer describes the removed `flavour` property: the Figma metadata was corrected, and the
+  doc now says the header's leading icon is optional and hidden by default. No code changes.
+
 ## 0.12.0
 
 ### Minor Changes
