@@ -1,13 +1,13 @@
 {
   "url": "https://claude.ai/artifact/FB685boKEuodGJj7Xw3ymX",
-  "publishedAt": "2026-12-07T18:42:26.739Z",
+  "publishedAt": "2026-12-07T18:51:54.177Z",
   "areas": {
     "components": "559a15b14d9b9775312dfe0d4ab5ee4b73be28c5c52bda921d5fc2e506f1f65a",
     "tokens": "d9614aa2e922b6b42cb9911a4cbf036d1e13f3251b18037747c456d676e5515c",
     "icons": "6c81fb89a1f6a04e4038c575194c40071ade304eb1b9489e7e8605b501706507",
-    "specs": "fe389ee58e3e7f03c6cd2a91f964208b2f1d2bde486fd4c606e0b67660ea8d3e",
+    "specs": "4a8d1686e0326b7c68327afd090efcc9a61bdd92c1270bef90def8f937d2b479",
     "docs": "c8c36d08ec098af690e9d839ce1e2d518f15eac8f670d9af4ba7f818f325428f",
     "skills": "4b06da3982b1d727cdc0e5553d349f3cdd97ee630d3314ddad5cb7385715268e",
-    "guide": "d2d37276a4909aff08bf4142518ff1b9fec22c376fc9b59af2eb338f014fb30f"
+    "guide": "88c9414683706b3eac1499eaf7816de3b1e4e49b3a99c8294e658bf4f3ac7ae0"
   }
 }
