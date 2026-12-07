@@ -1299,6 +1299,7 @@
             "mode": "Condensed",
             "resolvedType": "FLOAT",
             "scopes": [
+              "WIDTH_HEIGHT",
               "LINE_HEIGHT"
             ],
             "aliasOf": "VariableID:2207:316"

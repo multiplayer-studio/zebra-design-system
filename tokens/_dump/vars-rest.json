@@ -1839,10 +1839,10 @@
     "a": "VariableID:30:1387"
    },
    "145:0": {
-    "a": "VariableID:30:1390"
+    "a": "VariableID:30:1386"
    },
    "7711:0": {
-    "a": "VariableID:30:1392"
+    "a": "VariableID:30:1390"
    },
    "7711:3": {
     "a": "VariableID:30:1386"
@@ -3840,6 +3840,7 @@
    }
   },
   "s": [
+   "WIDTH_HEIGHT",
    "LINE_HEIGHT"
   ]
  },

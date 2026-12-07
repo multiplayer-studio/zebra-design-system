@@ -721,7 +721,7 @@
   --palette-data-4: var(--primitives-color-accent-1-40);
   --palette-data-5: var(--primitives-color-accent-4-50);
   --palette-data-6: var(--primitives-color-accent-3-50);
-  --palette-data-7: var(--primitives-color-accent-2-70);
+  --palette-data-7: var(--primitives-color-accent-2-30);
   --palette-data-8: var(--primitives-color-extend-3-50);
   --palette-data-9: var(--primitives-color-extend-4-50);
   --palette-data-neutral: var(--primitives-color-neutral-cool-60);
@@ -1619,7 +1619,7 @@
   --palette-data-4: var(--primitives-color-accent-1-40);
   --palette-data-5: var(--primitives-color-accent-4-50);
   --palette-data-6: var(--primitives-color-accent-3-50);
-  --palette-data-7: var(--primitives-color-accent-2-70);
+  --palette-data-7: var(--primitives-color-accent-2-30);
   --palette-data-8: var(--primitives-color-extend-3-50);
   --palette-data-9: var(--primitives-color-extend-4-50);
   --palette-data-neutral: var(--primitives-color-neutral-cool-60);
@@ -1919,7 +1919,7 @@
   --palette-data-4: var(--primitives-color-accent-1-80);
   --palette-data-5: var(--primitives-color-accent-4-80);
   --palette-data-6: var(--primitives-color-accent-3-80);
-  --palette-data-7: var(--primitives-color-accent-2-90);
+  --palette-data-7: var(--primitives-color-accent-2-70);
   --palette-data-8: var(--primitives-color-extend-3-90);
   --palette-data-9: var(--primitives-color-extend-4-80);
   --palette-data-neutral: var(--primitives-color-neutral-cool-80);
@@ -2518,7 +2518,7 @@
   --palette-data-4: var(--primitives-color-accent-1-80);
   --palette-data-5: var(--primitives-color-accent-4-80);
   --palette-data-6: var(--primitives-color-accent-3-80);
-  --palette-data-7: var(--primitives-color-accent-2-90);
+  --palette-data-7: var(--primitives-color-accent-2-70);
   --palette-data-8: var(--primitives-color-extend-3-90);
   --palette-data-9: var(--primitives-color-extend-4-80);
   --palette-data-neutral: var(--primitives-color-neutral-cool-80);

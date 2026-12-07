@@ -1,5 +1,13 @@
 # @zebra-design-system/tokens
 
+## 0.4.4
+
+### Patch Changes
+
+- Chart series 7 (`palette/data/7`) is a brighter yellow in Dark (`accent/2/30`, was `accent/2/70`) and a mid yellow in
+  AAA Light (`accent/2/70`, was `accent/2/90`), following Figma (token export of 7 Dec 2026). No token is added, removed
+  or renamed.
+
 ## 0.4.3
 
 ### Patch Changes

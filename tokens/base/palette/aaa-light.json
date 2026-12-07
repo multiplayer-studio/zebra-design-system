@@ -414,7 +414,7 @@
     },
     "7": {
       "$type": "color",
-      "$value": "{primitives.color.accent.2.90}",
+      "$value": "{primitives.color.accent.2.70}",
       "$extensions": {
         "com.figma": {
           "id": "VariableID:2061:6753",
@@ -422,7 +422,7 @@
           "mode": "AAA Light",
           "resolvedType": "COLOR",
           "scopes": [],
-          "aliasOf": "VariableID:30:1392"
+          "aliasOf": "VariableID:30:1390"
         }
       }
     },

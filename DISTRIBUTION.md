@@ -30,7 +30,7 @@ Each package's **packed root** — dist built, `files`-filtered, denylist-checke
 
 | Package | Latest branch | Pinned tag (current) |
 |---|---|---|
-| `@zebra-design-system/tokens` | `dist/tokens` | `tokens-v0.4.3` |
+| `@zebra-design-system/tokens` | `dist/tokens` | `tokens-v0.4.4` |
 | `@zebra-design-system/icons` | `dist/icons` | `icons-v0.2.1` |
 | `@zebra-design-system/patterns` | `dist/patterns` | `patterns-v0.5.1` |
 | `@zebra-design-system/react-baseui` | `dist/react-baseui` | `react-baseui-v0.12.1` |
