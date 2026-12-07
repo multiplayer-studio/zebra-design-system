@@ -1,5 +1,12 @@
 # @zebra-design-system/web-components
 
+## 0.12.2
+
+### Patch Changes
+
+- Updated dependencies [2a76ebc]
+  - @zebra-design-system/patterns@0.6.0
+
 ## 0.12.1
 
 ### Patch Changes

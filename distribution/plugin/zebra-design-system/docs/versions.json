@@ -2,9 +2,9 @@
   "documents": {
     "@zebra-design-system/tokens": "0.4.4",
     "@zebra-design-system/icons": "0.2.1",
-    "@zebra-design-system/patterns": "0.5.1",
-    "@zebra-design-system/react-baseui": "0.12.1",
-    "@zebra-design-system/web-components": "0.12.1",
-    "@zebra-design-system/zeta-web": "0.12.1"
+    "@zebra-design-system/patterns": "0.6.0",
+    "@zebra-design-system/react-baseui": "0.12.2",
+    "@zebra-design-system/web-components": "0.12.2",
+    "@zebra-design-system/zeta-web": "0.12.2"
   }
 }
