@@ -2,8 +2,211 @@
   "name": "@zebra-design-system/patterns",
   "version": "0.5.1",
   "note": "Generated when the patterns are packaged. Do not edit: change the .md files and package again.",
-  "entry": [],
-  "recipes": [],
+  "entry": [
+    {
+      "wants": "take a photo, a framed shot or a scanned value with the camera",
+      "recipe": "capture-with-the-camera"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "capture-with-the-camera",
+      "file": "compositions/capture-with-the-camera.md",
+      "title": "Capture with the camera",
+      "summary": "Taking something in through the camera: a photo, a framed shot of a shelf or a label, a scanned value.",
+      "job": "Line the subject up, capture it, and see that it was taken.",
+      "signals": [
+        "A camera view fills the screen.",
+        "One capture control sits centred at the bottom, larger than any other control.",
+        "A guide, or a short line of guidance, sits over the view."
+      ],
+      "chooseWhen": [
+        "The input is what the camera sees.",
+        "The person's eyes are on the subject, and one hand holds the device."
+      ],
+      "instead": [],
+      "regions": [
+        {
+          "order": 1,
+          "name": "Header",
+          "present": "always",
+          "organism": "capture-header",
+          "rules": [
+            "1.118",
+            "9.71"
+          ]
+        },
+        {
+          "order": 2,
+          "name": "Viewfinder",
+          "present": "always",
+          "organism": "viewfinder",
+          "rules": [
+            "1.131",
+            "9.71",
+            "9.72"
+          ]
+        },
+        {
+          "order": 3,
+          "name": "Capture controls",
+          "present": "always",
+          "organism": "capture-controls",
+          "rules": [
+            "1.131",
+            "5.88"
+          ]
+        },
+        {
+          "order": 4,
+          "name": "More controls",
+          "present": "when",
+          "condition": "the task has more controls than the capture controls hold",
+          "organism": "sheet",
+          "rules": [
+            "1.115"
+          ]
+        }
+      ],
+      "variations": [
+        {
+          "when": "there is one way to capture",
+          "then": "zoom and the light control sit either side of the capture control, in one row",
+          "rules": []
+        },
+        {
+          "when": "there is more than one way to capture",
+          "then": "the capture control has a row of its own, above zoom, the modes and the light control",
+          "rules": []
+        },
+        {
+          "when": "a control is not offered",
+          "then": "the others keep their places, and the capture control stays centred",
+          "rules": [
+            "1.6"
+          ]
+        },
+        {
+          "when": "the subject has to be lined up",
+          "then": "a guide shows over the view, with the guidance at its foot",
+          "rules": [
+            "9.72"
+          ]
+        },
+        {
+          "when": "the subject is lined up",
+          "then": "the guide, the guidance and the capture control change together to show it, in words as well as colour",
+          "rules": [
+            "9.72",
+            "6.11"
+          ]
+        },
+        {
+          "when": "the view can't be used",
+          "then": "the guide and the guidance show that it failed, and the guidance says what to change",
+          "rules": [
+            "9.72",
+            "9.75"
+          ]
+        },
+        {
+          "when": "a capture is being worked on",
+          "then": "the capture control shows progress and can't be pressed",
+          "rules": [
+            "9.72"
+          ]
+        },
+        {
+          "when": "it reads a value",
+          "then": "what was read shows at the top of the view before it's accepted, with a way to give the value another way",
+          "rules": [
+            "3.128"
+          ]
+        },
+        {
+          "when": "more controls are open",
+          "then": "they show as tiles in a sheet over the dimmed view, and choosing one closes it",
+          "rules": [
+            "1.115"
+          ]
+        }
+      ],
+      "focal": "Viewfinder",
+      "spacing": [
+        {
+          "between": "the view's edge and the guide",
+          "step": "inset"
+        },
+        {
+          "between": "the guide and the guidance or reading inside it",
+          "step": "inset"
+        },
+        {
+          "between": "the view's edge and the guidance, with no guide",
+          "step": "inset"
+        },
+        {
+          "between": "the capture control and the controls under it",
+          "step": "related"
+        },
+        {
+          "between": "the controls and the help line",
+          "step": "related"
+        },
+        {
+          "between": "the capture controls' edge and its content",
+          "step": "inset"
+        }
+      ],
+      "checks": [
+        {
+          "check": "Does the camera view fill the screen, with its centre clear?",
+          "rules": [
+            "1.131",
+            "9.71"
+          ]
+        },
+        {
+          "check": "Is there a way to leave, at the top?",
+          "rules": [
+            "1.118"
+          ]
+        },
+        {
+          "check": "Is the capture control centred at the bottom, and the largest target on the screen?",
+          "rules": [
+            "1.131",
+            "6.16"
+          ]
+        },
+        {
+          "check": "Are the frequent controls in the lower part of the screen?",
+          "rules": [
+            "5.88"
+          ]
+        },
+        {
+          "check": "Does the guidance state the condition in words, not by colour alone?",
+          "rules": [
+            "9.72",
+            "6.11"
+          ]
+        },
+        {
+          "check": "Do zoom, the modes and the light control keep their places, whichever are shown?",
+          "rules": [
+            "1.6"
+          ]
+        },
+        {
+          "check": "When it reads a value, is there a light control and a way to type the value instead?",
+          "rules": [
+            "3.128"
+          ]
+        }
+      ]
+    }
+  ],
   "edges": [],
   "organisms": [
     {
@@ -454,6 +657,117 @@
         "6.112",
         "7.37"
       ]
+    },
+    {
+      "id": "capture-header",
+      "name": "Capture header",
+      "job": "The bar across the top of a camera capture screen: the way out, and the few actions that aren't about the shot itself.",
+      "slots": [
+        {
+          "slot": "way out",
+          "holds": "Back when capture is a step in a task, or Close when it opened over one, at the leading end",
+          "present": "always"
+        },
+        {
+          "slot": "title",
+          "holds": "what is being captured",
+          "present": "when",
+          "condition": "the screen before doesn't say"
+        },
+        {
+          "slot": "actions",
+          "holds": "help and other actions about the task, at the trailing end",
+          "present": "optional"
+        },
+        {
+          "slot": "more controls",
+          "holds": "one control that opens the controls the capture controls have no room for, last at the trailing end",
+          "present": "when",
+          "condition": "the task has more controls than the capture controls hold"
+        }
+      ],
+      "rules": [
+        "1.118",
+        "9.71"
+      ]
+    },
+    {
+      "id": "viewfinder",
+      "name": "Viewfinder",
+      "job": "The camera view, with what the person lines the subject up against.",
+      "slots": [
+        {
+          "slot": "view",
+          "holds": "the camera image, keeping its proportions",
+          "present": "always"
+        },
+        {
+          "slot": "guide",
+          "holds": "a frame for the whole subject, loose corners for a free shot, or one edge for a shot taken in parts",
+          "present": "when",
+          "condition": "the subject has to be lined up"
+        },
+        {
+          "slot": "guidance",
+          "holds": "one short line that states the condition, at the foot of the guide, or at the foot of the view when there is no guide",
+          "present": "optional"
+        },
+        {
+          "slot": "reading",
+          "holds": "what the camera has read, at the top, with a way to clear it and a way to give the value another way",
+          "present": "when",
+          "condition": "it reads a value"
+        }
+      ],
+      "rules": [
+        "1.131",
+        "3.128",
+        "5.28",
+        "6.11",
+        "9.71",
+        "9.72",
+        "9.75"
+      ]
+    },
+    {
+      "id": "capture-controls",
+      "name": "Capture controls",
+      "job": "The controls at the bottom of a camera capture screen, within the thumb's reach.",
+      "slots": [
+        {
+          "slot": "capture",
+          "holds": "the capture control, centred, and the largest target on the screen; it shows whether there is nothing to capture yet, the subject is ready, it is capturing, it failed, or it is working",
+          "present": "always"
+        },
+        {
+          "slot": "zoom",
+          "holds": "one control at the leading end that shows the level in force and moves to the next level each time it's pressed",
+          "present": "optional"
+        },
+        {
+          "slot": "modes",
+          "holds": "a choice between ways of capturing, in the centre under the capture control",
+          "present": "when",
+          "condition": "there is more than one way to capture"
+        },
+        {
+          "slot": "light",
+          "holds": "the light control, at the trailing end",
+          "present": "optional"
+        },
+        {
+          "slot": "help",
+          "holds": "one line of help under the controls",
+          "present": "optional"
+        }
+      ],
+      "rules": [
+        "1.6",
+        "1.131",
+        "3.128",
+        "5.88",
+        "6.16"
+      ]
     }
   ],
   "spacing": [
@@ -526,7 +840,10 @@
         "notice": "Inline Banner",
         "system-banner": "System Banner (desktop and mobile specs)",
         "menu": "Dropdown with Dropdown Menu and Menu Item",
-        "error-summary": "No component. Compose it from Inline Banner with `status=\"negative\"`, holding one link per field."
+        "error-summary": "No component. Compose it from Inline Banner with `status=\"negative\"`, holding one link per field.",
+        "capture-header": "No component. Compose it from Icon Button (`flavour=\"subtle\"`, `shape=\"full\"`, `size=\"large\"`) with layout.",
+        "viewfinder": "No component. The view is the product's own camera image; compose the guide and guidance from layout and tokens.",
+        "capture-controls": "No component. Compose it from Icon Button for zoom and the light, and Segmented Control for the modes; the capture control is built from layout and tokens."
       }
     }
   }

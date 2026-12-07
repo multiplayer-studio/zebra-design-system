@@ -12,8 +12,9 @@ Like the rule files, these are plain Markdown, in pattern words only. In the rep
 
 | The person wants to | Recipe |
 |---|---|
+| take a photo, a framed shot or a scanned value with the camera | [Capture with the camera](capture-with-the-camera.md) |
 
-There are no compositions yet. Until there are, a screen is composed for its job (1.5) from the numbered rules, with the spacing in [spacing.md](spacing.md).
+For any other job, a screen is composed for its job (1.5) from the numbered rules, with the spacing in [spacing.md](spacing.md).
 
 ## Supporting files
 

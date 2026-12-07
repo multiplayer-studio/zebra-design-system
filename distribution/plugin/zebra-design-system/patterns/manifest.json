@@ -277,8 +277,15 @@
   "compositions": {
     "readme": "compositions/README.md",
     "graph": "graph.json",
-    "recipes": [],
-    "organisms": 8,
+    "recipes": [
+      {
+        "id": "capture-with-the-camera",
+        "file": "compositions/capture-with-the-camera.md",
+        "title": "Capture with the camera",
+        "summary": "Taking something in through the camera: a photo, a framed shot of a shelf or a label, a scanned value."
+      }
+    ],
+    "organisms": 11,
     "spacingSteps": 8
   }
 }

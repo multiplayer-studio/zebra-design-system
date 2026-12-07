@@ -115,6 +115,9 @@ The blocks in [compositions/organisms.md](compositions/organisms.md). Most have 
 | System banner | System Banner (desktop and mobile specs) |
 | Menu | Dropdown with Dropdown Menu and Menu Item |
 | Error summary | No component. Compose it from Inline Banner with `status="negative"`, holding one link per field. |
+| Capture header | No component. Compose it from Icon Button (`flavour="subtle"`, `shape="full"`, `size="large"`) with layout. |
+| Viewfinder | No component. The view is the product's own camera image; compose the guide and guidance from layout and tokens. |
+| Capture controls | No component. Compose it from Icon Button for zoom and the light, and Segmented Control for the modes; the capture control is built from layout and tokens. |
 
 ## Theme
 

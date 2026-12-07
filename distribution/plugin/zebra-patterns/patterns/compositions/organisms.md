@@ -102,3 +102,43 @@ Lists every error that stopped a form being submitted, at the top of the form, a
 | items | one per error, naming the field in the words of its error and linking to it | always |
 
 Rules: 1.65, 4.43, 6.32, 6.112, 7.37
+
+## Capture header
+
+The bar across the top of a camera capture screen: the way out, and the few actions that aren't about the shot itself.
+
+| Slot | Holds | Present |
+|---|---|---|
+| way out | Back when capture is a step in a task, or Close when it opened over one, at the leading end | always |
+| title | what is being captured | when the screen before doesn't say |
+| actions | help and other actions about the task, at the trailing end | optional |
+| more controls | one control that opens the controls the capture controls have no room for, last at the trailing end | when the task has more controls than the capture controls hold |
+
+Rules: 1.118, 9.71
+
+## Viewfinder
+
+The camera view, with what the person lines the subject up against.
+
+| Slot | Holds | Present |
+|---|---|---|
+| view | the camera image, keeping its proportions | always |
+| guide | a frame for the whole subject, loose corners for a free shot, or one edge for a shot taken in parts | when the subject has to be lined up |
+| guidance | one short line that states the condition, at the foot of the guide, or at the foot of the view when there is no guide | optional |
+| reading | what the camera has read, at the top, with a way to clear it and a way to give the value another way | when it reads a value |
+
+Rules: 1.131, 3.128, 5.28, 6.11, 9.71, 9.72, 9.75
+
+## Capture controls
+
+The controls at the bottom of a camera capture screen, within the thumb's reach.
+
+| Slot | Holds | Present |
+|---|---|---|
+| capture | the capture control, centred, and the largest target on the screen; it shows whether there is nothing to capture yet, the subject is ready, it is capturing, it failed, or it is working | always |
+| zoom | one control at the leading end that shows the level in force and moves to the next level each time it's pressed | optional |
+| modes | a choice between ways of capturing, in the centre under the capture control | when there is more than one way to capture |
+| light | the light control, at the trailing end | optional |
+| help | one line of help under the controls | optional |
+
+Rules: 1.6, 1.131, 3.128, 5.88, 6.16
