@@ -154,7 +154,7 @@ export type { NotificationItemProps, NotificationLeadingFlavour } from "./compon
 
 export { Dialog } from "./components/dialog/Dialog.js";
 export type {
-  DialogProps, DialogFlavour, DialogShape, DialogAction, DialogOpenChangeReason,
+  DialogProps, DialogShape, DialogAction, DialogOpenChangeReason,
 } from "./components/dialog/Dialog.js";
 
 export { GridMenuItem } from "./components/grid-menu-item/GridMenuItem.js";

@@ -1,7 +1,7 @@
 import { css } from "lit";
 
 /* Spec: specs/dialog (Dialog, _Dialog Header, _Dialog Footer). A space/md frame around three flush sections; the
-   dialog follows the page width up to a max width; 480px is the tentative default and a project can set its own. Flavour changes only the header glyph, so every glyph stays
+   dialog follows the page width up to a max width; 480px is the tentative default and a project can set its own. Every glyph stays
    foreground/primary. There is no elevation and no backdrop token yet (spec issues). */
 export default css`
   :host {
@@ -34,14 +34,14 @@ export default css`
     display: flex;
   }
 
-  /* Header: control/lg tall, space/md padding, space/sm between glyph, title and close. */
+  /* Header: space/md padding, space/sm between glyph, title and close. Children sit at the top, so a wrapped title
+     grows the header downwards and the close stays on the first line. */
   header {
     box-sizing: border-box;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     align-self: stretch;
     gap: var(--space-sm);
-    min-height: var(--control-lg);
     padding: var(--space-md);
     --icon-color: var(--foreground-primary);
   }
@@ -53,13 +53,9 @@ export default css`
   }
 
   h1 {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 1;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
     flex: 1 0 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
     margin: 0;
     padding: 0;
     font-family: var(--title-large-font-family);
@@ -69,10 +65,13 @@ export default css`
     line-height: var(--_dialog-title-line-height);
   }
 
-  /* Close: a real, labelled button around the Icon, which Figma draws bare (spec issue). */
+  /* Close: a real, labelled button around the Icon, which Figma draws bare (spec issue). It is as tall as the title's
+     line, with the glyph centred (spec: closeFrame). */
   .close {
     all: unset;
     display: flex;
+    align-items: center;
+    height: var(--_dialog-title-line-height);
     flex: none;
     cursor: pointer;
     border-radius: var(--radius-element-sm);

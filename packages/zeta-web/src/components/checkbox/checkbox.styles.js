@@ -14,7 +14,7 @@ export default css`
     --_mark-color: var(--checkbox-icon-color, var(--foreground-on-strong));
   }
 
-  /* large: control/xs box, Icon Size=medium mark. medium (and Zeta's small) keep the defaults above; the 12px mark
+  /* large: control/xs box, Icon Size=medium mark. small (and Zeta's medium) keep the defaults above; the 12px mark
      is a scaled Icon with no size token (spec issue). */
   :host([size="large"]) {
     --_box: var(--control-xs);

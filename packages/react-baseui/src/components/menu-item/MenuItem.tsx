@@ -22,7 +22,7 @@ export interface MenuItemProps
   extends Omit<React.ComponentPropsWithoutRef<typeof Menu.Item>, "className"> {
   /**
    * What leads the row. `icon` takes `leadingIcon`; `checkbox` and `radio`
-   * lead with the real Checkbox / Radio at size medium, checked when the row
+   * lead with the real Checkbox / Radio at size small, checked when the row
    * is `selected` and disabled with it; `custom` takes `leadingSlot`.
    */
   type?: MenuItemType;
@@ -86,7 +86,7 @@ function MenuItemControl({ type, checked, disabled }: { type: "checkbox" | "radi
   if (type === "checkbox") {
     const markStyle = { width: "var(--zds-checkbox-mark)", height: "var(--zds-checkbox-mark)", fontSize: "var(--zds-checkbox-mark)" };
     return (
-      <span className="zds-checkbox zds-menu-item__control" data-size="medium" aria-hidden="true">
+      <span className="zds-checkbox zds-menu-item__control" data-size="small" aria-hidden="true">
         <span className="zds-checkbox__target">
           <span className="zds-checkbox__box" {...state}>
             {checked ? (
@@ -100,7 +100,7 @@ function MenuItemControl({ type, checked, disabled }: { type: "checkbox" | "radi
     );
   }
   return (
-    <span className="zds-radio zds-menu-item__control" data-size="medium" aria-hidden="true">
+    <span className="zds-radio zds-menu-item__control" data-size="small" aria-hidden="true">
       <span className="zds-radio__target">
         <span className="zds-radio__ring" {...state}>
           <span className="zds-radio__dot" {...state} />

@@ -232,7 +232,7 @@ const DevicesToolbar = ({ addLabel, onAdd, filterOpen, onFilter }: { addLabel: s
 const ListHeader = ({ count, sort, checked, onCheck }: { count?: string; sort: boolean; checked: boolean | "mixed"; onCheck: (v: boolean) => void }) => (
   <div style={{ display: "flex", alignItems: "center", gap: "var(--space-sm)", blockSize: 40, boxSizing: "border-box", padding: "0 var(--space-md)",
     background: "var(--surface-section)", borderBlockEnd: "var(--stroke-thin) solid var(--border-default)" }}>
-    <Checkbox size="medium" aria-label="Select all devices" checked={checked === true} indeterminate={checked === "mixed"} onCheckedChange={(v) => onCheck(Boolean(v))} />
+    <Checkbox size="small" aria-label="Select all devices" checked={checked === true} indeterminate={checked === "mixed"} onCheckedChange={(v) => onCheck(Boolean(v))} />
     <span style={{ ...t("label-medium"), color: "var(--foreground-primary)" }}>Devices</span>
     {count ? <span style={{ ...t("body-xsmall"), color: "var(--foreground-secondary)" }}>{count}</span> : null}
     <span style={{ flex: 1 }} />

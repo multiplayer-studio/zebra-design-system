@@ -3,8 +3,8 @@
     "@zebra-design-system/tokens": "0.4.3",
     "@zebra-design-system/icons": "0.2.1",
     "@zebra-design-system/patterns": "0.5.1",
-    "@zebra-design-system/react-baseui": "0.11.6",
-    "@zebra-design-system/web-components": "0.11.6",
-    "@zebra-design-system/zeta-web": "0.11.6"
+    "@zebra-design-system/react-baseui": "0.12.0",
+    "@zebra-design-system/web-components": "0.12.0",
+    "@zebra-design-system/zeta-web": "0.12.0"
   }
 }

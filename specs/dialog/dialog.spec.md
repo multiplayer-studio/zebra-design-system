@@ -2,25 +2,17 @@
 
 A modal message that interrupts the current task until the user responds or dismisses it. A header carries the message's flavour and title, a body holds the message itself, and an optional footer offers one to three action buttons or two custom slots. Turning showFooter off removes the footer, leaving an informational dialog with nothing to decide.
 
-Source: [Dialog page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2526-316) · extracted 2026-11-24
+Source: [Dialog page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2526-316) · extracted 2026-12-07
 
 ## API
 
 | Prop | Type | Values | Default | Controls |
 |---|---|---|---|---|
-| `flavour` | enum | default, error, info, success, warning | `default` | header leading glyph |
-| `shape` | enum | round, sharp | `round` | root radius, leading glyph family, footer button shape |
+| `shape` | enum | rounded, sharp | `rounded` | root radius, leading glyph family, footer button shape |
 | `showFooter` | boolean | true, false | `true` | footer |
 | `body` | slot | any content | — | body |
 
-**flavour** — sets only the header's leading glyph: default → `block`, error → `error`, info → `info`, success → `verified`, warning → `warning`. The icon colour stays `foreground/primary` for every value, and nothing else changes.
-- default: "The dialog's neutral baseline, with no severity implied. Use it for confirmations and other messages that are not warning the user about anything."
-- error: "The header icon switches to the error glyph. Use it only when the message reports something that failed or blocks the user from continuing, not for a milder warning."
-- info: "The header icon switches to the info glyph. Use it for a message the user should read but that needs no decision or urgency attached to it."
-- success: "The header icon switches to the success glyph. Use it to confirm that an action already completed, not to ask the user to confirm one."
-- warning: "The header icon switches to the warning glyph. Use it when the user can still proceed but should be made aware of a consequence first."
-
-**shape** — round: "Matches the surrounding surface and its other rounded controls. Also sets the shape of every button in the footer, the two cannot be mixed within one dialog." · sharp: "Matches a square surface. Carries through to the footer’s action buttons as well."
+**shape** — rounded: "Matches the surrounding surface and its other rounded controls. Also sets the shape of every button in the footer, the two cannot be mixed within one dialog." · sharp: "Matches a square surface. Carries through to the footer’s action buttons as well."
 
 **showFooter** — true: "Shows the footer and its action buttons." · false: "Removes the footer entirely, the dialog hugs to the header and body alone. Use it only for a message with nothing for the user to decide."
 
@@ -30,43 +22,36 @@ Values anywhere in this document are token names. The only literals are inside v
 
 **Footer actions.** Dialog pins its footer to `Actions=3`. The 1, 2 and custom presets (with two slots) can only be reached on the nested `_Dialog Footer`. The How to use guidance relies on them, so code has to decide whether they become a prop or are composed as children.
 
-**Header toggles.** `_Dialog Header` has `showLeadingIcon` and `showClose`. Dialog pins both true and exposes neither.
+**Header toggles.** `_Dialog Header` has `showLeadingIcon`, `showClose` and a `leadingIcon` glyph swap. Dialog pins the leading icon off and the close on, and exposes none of them.
 
 **Content inputs.** The title text (sample "Dialog Title"), the `body` slot (any content; the sample is one paragraph) and each footer button's label and action (sample "Button").
 
 ## Anatomy
 
-Root: vertical, gap `space/none`, padding `space/md`, fill `surface/overlay`, border `border/default` at `stroke/thin` (inside), radius `radius/element-md` (round) or `radius/none` (sharp), no shadow. Its 480Px width is a tentative max width (480×222Px measured, 158Px tall without the footer): in code it follows the page width up to it, a project can set its own, and it hugs its height. *"Outer padding — 12px on every side of the dialog itself, independent of each section’s own padding."*
+Root: vertical, gap `space/none`, padding `space/md`, fill `surface/overlay`, border `border/default` at `stroke/thin` (inside), radius `radius/element-md` (rounded) or `radius/none` (sharp), no shadow. Its 480Px width is a tentative max width (480×222Px measured, 158Px tall without the footer): in code it follows the page width up to it, a project can set its own, and it hugs its height. *"Outer padding — 12px on every side of the dialog itself, independent of each section’s own padding."*
 
-1. **Header** (`_Dialog Header`, fills the width, both toggles pinned on). *"A single Dialog Header instance, fixed in every variant. Holds the leading icon, the title and the close icon."*
+1. **Header** (`_Dialog Header`, fills the width, leading icon pinned off, close pinned on). *"A single Dialog Header instance, fixed in every variant. Holds the leading icon, the title and the close icon."*
 2. **Body** (the `body` slot): vertical, centred, gap `space/none`, padding `space/md` on top, right and left and `space/section` at the bottom. It fills the width and hugs its height. Inside it, a content box fills and clips. The sample text is `body/medium` in `foreground/primary`. *"An open content area with no fixed structure of its own in this file."*
-3. **Footer** (`_Dialog Footer` at Actions=3, visible when `showFooter`). It fills the width. Dialog overrides each button's Shape to follow `shape` (round → rounded, sharp → sharp). *"A single Dialog Footer instance, hidden entirely when showFooter is off."*
+3. **Footer** (`_Dialog Footer` at Actions=3, visible when `showFooter`). It fills the width. Dialog overrides each button's Shape to follow `shape`. *"A single Dialog Footer instance, hidden entirely when showFooter is off."*
 
 ## Variants
 
-| flavour | leading glyph |
-|---|---|
-| default | `block` |
-| error | `error` |
-| info | `info` |
-| success | `verified` |
-| warning | `warning` |
-
 | shape | root radius | leading glyph family | close glyph family | footer button shape |
 |---|---|---|---|---|
-| round | `radius/element-md` | rounded | rounded | rounded |
+| rounded | `radius/element-md` | rounded | rounded | rounded |
 | sharp | `radius/none` | sharp | rounded (see issues) | sharp |
 
-The two axes are independent and every other value is the same in all 10 cells.
+Every other value is the same in both variants.
 
 ## Subcomponents
 
 ### _Dialog Header (private, single component)
-- **API:** `showLeadingIcon` (boolean, default true) → leadingIcon · `showClose` (boolean, default true) → close.
-- **root:** horizontal, centred, gap `space/sm`, padding `space/md`, height `control/lg`, radius `radius/none`, no fill.
-- **titleGroup:** horizontal, gap `space/sm`, padding `space/none`, fills the width.
-- **leadingIcon:** the glyph comes from Dialog's `flavour` and the family from `shape`. The master default is `block`. Colour is `foreground/primary`, so with the font it is currentColor. It is a raw glyph component (24×24Px measured), not the Icon component, so there is no size token.
-- **title:** `title/large`, `foreground/primary`, hugs its width, no truncation set.
+- **API:** `showLeadingIcon` (boolean, default false) → leadingIcon · `showClose` (boolean, default true) → close · `leadingIcon` (glyph swap, default `block`).
+- **root:** horizontal, children at the top, gap `space/sm`, padding `space/md`, radius `radius/none`, no fill. It hugs its height (48Px measured with a one-line title).
+- **titleGroup:** horizontal, centred, gap `space/sm`, padding `space/none`, fills the width.
+- **leadingIcon:** hidden unless `showLeadingIcon`. The glyph is the `leadingIcon` swap and the family comes from Dialog's `shape`. Colour is `foreground/primary`, so with the font it is currentColor. It is a raw glyph component (24×24Px measured), not the Icon component, so there is no size token.
+- **title:** `title/large`, `foreground/primary`. It fills the width and wraps, with no truncation or line limit.
+- **closeFrame:** holds the close glyph, centred. Its height is bound to the `title/large` line height, so the close sits on the title's first line.
 - **close:** Icon (`specs/icon`), Size=medium (height `control/icon-md`), Framed=false, glyph `close`, rounded family, `foreground/primary`. It is a bare icon with no Icon Button states.
 
 ### _Dialog Footer (private, 4 variants)
@@ -88,19 +73,19 @@ The two axes are independent and every other value is the same in all 10 cells.
 | Button | `specs/button` | footer tertiary, secondary and primary; preferred slot content |
 | Icon Button | `specs/icon-button` | preferred slot content only (not the close control) |
 | Icon | `specs/icon` | header close |
-| Icon font | `packages/icons/codepoints.json` | `block`, `error`, `info`, `verified`, `warning`, `close` |
+| Icon font | `packages/icons/codepoints.json` | `block`, `close` |
 | Divider | `specs/divider` | not used: header, body and footer sit flush |
 
 ## Tokens & theming
 
 - **Colour:** `surface/overlay`, `border/default`, `foreground/primary`.
-- **Dimension:** `space/{none, sm, md, section}`, `radius/{element-md, none}`, `stroke/thin`, `control/lg`, `control/icon-md`.
-- **Typography:** `title/large`, `body/medium`. **Glyphs:** `block`, `error`, `info`, `verified`, `warning`, `close`.
+- **Dimension:** `space/{none, sm, md, section}`, `radius/{element-md, none}`, `stroke/thin`, `control/icon-md`.
+- **Typography:** `title/large`, `body/medium`. **Glyphs:** `block`, `close`.
 - **Via Button (owned by `specs/button`):** `interactive/{ghost, neutral, primary}/…` background, border and foreground defaults; `control/md`, `space/2xs`, `radius/element-sm`, `stroke/base`.
 - **Not bound, candidates only:** backdrop `overlay/modal` and `overlay/scrim`; elevation `shadow/soft` and `shadow/hard`. See issues.
 - **Theme axes:** palette (Light, Dark); size and typography (Desktop, Mobile, Tablet, Desktop Compact).
 
-All 14 of Dialog's own token names and all of the Button-side names resolve in `tokens/`. All six glyphs are in the font, none retired or rejected.
+All 13 of Dialog's own token names and all of the Button-side names resolve in `tokens/`. Both glyphs are in the font, none retired or rejected.
 
 ## States, behavior & motion
 
@@ -150,10 +135,10 @@ Dev Deviation, verbatim: "Code implementation uses a the same dialog component f
 | Header padding and gap | Fixed | "12px on every side, 8px between the leading icon, title and close icon." |
 | Body padding | Fixed | "12px on three sides and 24px at the bottom, wider than the others to keep the footer’s buttons clear of the last line of content." |
 | Footer | Inherit width, fixed padding | "Never holds it’s own width and fills the dialog rather than hugging, with 12px padding on every side. Its content is pushed to the two opposite ends rather than spaced evenly." |
-| Radius | Fixed per Shape | "0 for sharp, 6px for round. Chosen per dialog rather than inherited, and it sets the corner radius of every button in the footer as well." |
+| Radius | Fixed per Shape | "0 for sharp, 6px for rounded. Chosen per dialog rather than inherited, and it sets the corner radius of every button in the footer as well." |
 | Header icon colour | Fixed | "Every Flavour value binds the leading icon to the same foreground/primary token. Flavour changes which glyph shows, never its colour." |
 
-The stated values agree with the bindings: padding `space/md`, header gap `space/sm`, body bottom `space/section`, round radius `radius/element-md`.
+The stated values agree with the bindings: padding `space/md`, header gap `space/sm`, body bottom `space/section`, rounded radius `radius/element-md`.
 
 ## Issues
 
@@ -164,16 +149,17 @@ The stated values agree with the bindings: padding `space/md`, header gap `space
 - **There is no usable backdrop token.** `overlay/modal` is described as a dimming layer, but it aliases the same opaque palette value as `surface/overlay`. `overlay/scrim` (palette fill/scrim, translucent) is scoped to drawers and sheets. A token decision is needed.
 - **The close control is a bare Icon,** not an Icon Button: no hit area, states or accessible name are drawn. In code it must be an interactive, labelled close control.
 - **Shape misses the close glyph.** Sharp dialogs switch the leading glyph and the buttons to sharp, but the close glyph stays in the rounded family.
-- **The Dev Deviation contradicts the API.** It says hiding the close icon was "introduced in the new build", but Dialog pins `showClose` (and `showLeadingIcon`) on and exposes neither.
+- **The Dev Deviation contradicts the API.** It says hiding the close icon was "introduced in the new build", but Dialog pins `showClose` on and exposes it nowhere.
 - **`radius/element-md` description drift.** The description says scale/6, but the token resolves to scale/4, which matches the metadata's 6px.
 - **Footer presets aren't exposed.** Dialog pins Actions=3, yet How to use relies on the 1-button and custom presets. Code needs to choose between a prop and composition.
+- **The leading icon isn't exposed.** With Flavour gone, a header glyph can only be shown or swapped on the nested header. Code needs `showLeadingIcon` and `leadingIcon` as props.
+- **The metadata still names Flavour.** The summary, the Header row in Content & slots, a Don't, the Header icon colour row and the board description describe a property that was removed. The Header row also says the leading icon is always shown.
 
 **Note**
 - 480Px is a tentative max width. Code follows the page width up to it, and each project can set its own.
-- Flavour is glyph-only. The How to use wording ("Every value binds that icon to the same colour token") is accurate but reads as if Flavour recoloured something.
-- The leading glyph is a raw glyph component (24×24Px) with no size token, while the close glyph uses Icon Size=medium (`control/icon-md`), so the two render at different sizes.
+- The leading glyph is a raw glyph component (24×24Px) with no size token, while the close glyph uses Icon Size=medium (`control/icon-md`), so the two differ in size.
 - There is no elevation: `shadow/soft` and `shadow/hard` exist but are unused.
 - The sample body text has a fixed width (432Px) inside a 430Px content box that fills, so it overhangs by 2Px. In code the body is free content. Long-content scrolling isn't modelled.
 - `_Dialog Footer` binding drift: radius is unbound in Actions=3 and gap is unbound in Actions=3 and custom. Neither has a visible effect.
-- There is no States section, Behavior has only "no motion", no native component descriptions are set, and long-title wrapping and truncation aren't modelled. The body slot is not in the Property Breakdown.
+- There is no States section, Behavior has only "no motion", and no native component descriptions are set. The body slot, the Leading Icon swap and the title's wrapping are not in the metadata.
 - Dialog and Modal are split per the Dev Deviation, but there is no Modal on this page and no `specs/modal`.

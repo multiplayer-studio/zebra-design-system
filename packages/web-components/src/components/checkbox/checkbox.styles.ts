@@ -77,7 +77,7 @@ export default css`
   }
 
   /* ---- size --------------------------------------------------------- */
-  :host([size="medium"]) {
+  :host([size="small"]) {
     --zds-checkbox-box: var(--control-icon-sm);
     --zds-checkbox-radius: var(--radius-xs);
   }

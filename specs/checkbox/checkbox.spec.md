@@ -2,7 +2,7 @@
 
 A square control for turning a single option on or off, with an optional label beside it. Checked carries three values rather than two, so a checkbox that summarises a set of others can say indeterminate instead of guessing between on and off. Reach for it wherever options are independent of each other, and reach for Radio Button where exactly one of a set has to win.
 
-Source: [Checkbox page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6382-52) · component set `6384:207` · extracted 2026-10-15 · 24 variants (Checked × State × Size = 3 × 4 × 2, complete)
+Source: [Checkbox page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6382-52) · component set `6384:207` · extracted 2026-10-15, size renamed 2026-12-07 · 24 variants (Checked × State × Size = 3 × 4 × 2, complete)
 
 > **No blockers.** Four warnings, the main one a dark-mode contrast failure on checked hover. See [Issues](#issues).
 
@@ -12,7 +12,7 @@ Source: [Checkbox page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebr
 |---|---|---|---|
 | `checked` | enum | `false`, `true`, `indeterminate` | `false` |
 | `state` | enum | `enabled`, `hover`, `focus`, `disabled` | `enabled` |
-| `size` | enum | `medium`, `large` | `large` |
+| `size` | enum | `small`, `large` | `large` |
 | `hasLabel` | boolean | | `true` |
 | `label` | string | | `Label` |
 
@@ -29,7 +29,7 @@ Source: [Checkbox page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebr
 
 **size**
 - `large`: The default, and the right choice wherever the checkbox stands on its own.
-- `medium`: For dense lists and table rows. The target does not shrink with it, so the control is no harder to hit.
+- `small`: For dense lists and table rows. The target does not shrink with it, so the control is no harder to hit.
 
 **hasLabel**
 - `true`: Shows the label beside the control. Keep it on, because the box carries no name and the target beside it is the part most people aim at.
@@ -60,7 +60,7 @@ None.
 
 | size | box.size | box.radius | mark | measured box / mark |
 |---|---|---|---|---|
-| medium | `control/icon-sm` | `radius/xs` | Icon Size=small, scaled (unbound) | 16 / 12 Px |
+| small | `control/icon-sm` | `radius/xs` | Icon Size=small, scaled (unbound) | 16 / 12 Px |
 | large | `control/xs` | `radius/element-sm` | Icon Size=medium | 24 / 20 Px |
 
 Target (`control/target-min`), stroke (`stroke/thick`) and label (`label/medium`) do not change with size.
@@ -88,7 +88,7 @@ All three focus rows add the `border/focus` ring.
 
 ## Subcomponents
 
-None on the page. Depends on the file's local **Icon** set (`2046:15010`), pinned to Size=medium (large box) or Size=small (medium box), Framed=false, Style=rounded. In code the mark is a font glyph from `packages/icons` (`check-mark`, `remove`, both present in `codepoints.json`); its colour is the box's content colour (currentColor), not an Icon property.
+None on the page. Depends on the file's local **Icon** set (`2046:15010`), pinned to Size=medium (large box) or Size=small (small box), Framed=false, Style=rounded. In code the mark is a font glyph from `packages/icons` (`check-mark`, `remove`, both present in `codepoints.json`); its colour is the box's content colour (currentColor), not an Icon property.
 
 ## Tokens & theming
 
@@ -145,17 +145,17 @@ Every token resolves in the export.
 | Property | Type | Description |
 |---|---|---|
 | Touch target | 40×40, fixed | Does not change with Size. Both sizes centre their box inside the same 40 square, so a column of mixed sizes still aligns and every control keeps the same target regardless of how small its box is. |
-| Box | 24 at large, 16 at medium | control/xs at large and control/icon-sm at medium, with a 2px stroke at both. Radius is radius/element-sm at large and radius/xs at medium, so the corner softens in proportion rather than holding one value. |
-| Mark | 20 at large, 12 at medium | An Icon at Size=medium for the large box and Size=small for the medium one. It sits inside the box rather than replacing its fill, and is present only when Checked is true or indeterminate. |
+| Box | 24 at large, 16 at small | control/xs at large and control/icon-sm at small, with a 2px stroke at both. Radius is radius/element-sm at large and radius/xs at small, so the corner softens in proportion rather than holding one value. |
+| Mark | 20 at large, 12 at small | An Icon at Size=medium for the large box and Size=small for the small one. It sits inside the box rather than replacing its fill, and is present only when Checked is true or indeterminate. |
 | Focus ring | Matches the box | A second stroke bound to border/focus, carried on a frame the same size as the box rather than outside it, so gaining focus does not change the control's footprint or shift anything beside it. |
 | Gap | 0, space/none | The label sits directly against the target with nothing between them. The 40 square supplies the visual gap on its own, because the box is only 24 or 16 and sits centred inside it. |
-| Label | 14px at both sizes | label/medium at large and medium alike. Size moves the box and the mark and never the text, so the label stays at full legibility in the denser option. |
+| Label | 14px at both sizes | label/medium at large and small alike. Size moves the box and the mark and never the text, so the label stays at full legibility in the denser option. |
 
 ## Visual reference
 
 - [Page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6382-52) · [Component set](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6384-207) · [Metadata](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6387-94)
 - [Unchecked](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6384-40) · [Checked](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6384-57) · [Indeterminate](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6384-91)
-- [Checked, hover](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6384-66) · [Checked, focus](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6384-74) · [Checked, disabled](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6384-83) · [Medium, checked](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6384-141)
+- [Checked, hover](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6384-66) · [Checked, focus](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6384-74) · [Checked, disabled](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6384-83) · [small, checked](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6384-141)
 
 ## Issues
 
@@ -164,7 +164,7 @@ Every token resolves in the export.
 1. **Checked hover fails contrast in dark mode.** The mark is `foreground/on-strong` (white in every mode). On hover it sits on `interactive/selection/background/hover`, which turns light in dark mode: 1.51:1, so the mark all but disappears under the pointer. Light mode is 7.03:1; the enabled checked fill is 4.64:1 in both modes. Either the hover fill should stay saturated in dark mode, or the mark needs a token that flips with it.
 2. **The metadata says the disabled glyph keeps its colour; it doesn't.** Accessibility: "Both the border and the fill move to their disabled tokens while the glyph does not". As built, disabled marks are `foreground/disabled`. Mark on disabled fill measures 2.35:1 light and 3.43:1 dark. Disabled controls are exempt from WCAG contrast, but the metadata asks for the check.
 3. **The focus ring doesn't read against a checked border.** `border/focus` next to `interactive/selection/border/pressed` is 1.33:1 in both modes, so on a checked box ring and border merge into one thicker blue edge. The metadata asks for exactly this check.
-4. **The medium mark is unbound.** It is the Icon at Size=small scaled down to fit (12, against the Icon's 16), with its size bindings removed. No `control/icon` token matches.
+4. **The small mark is unbound.** It is the Icon at Size=small scaled down to fit (12, against the Icon's 16), with its size bindings removed. No `control/icon` token matches.
 
 ### Note
 

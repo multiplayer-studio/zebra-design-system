@@ -2,7 +2,7 @@ import { LitElement, css, html, type PropertyValues } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import styles from "./radio.styles.js";
 
-export type RadioSize = "medium" | "large";
+export type RadioSize = "small" | "large";
 
 /**
  * One option in a set where exactly one can be chosen. Use inside
@@ -15,9 +15,8 @@ export type RadioSize = "medium" | "large";
  * spec's hasLabel=false) only when the option is named another way, e.g.
  * `aria-label`.
  *
- * Built to the spec's intent where Figma can't express it: a disabled option
- * shows whether it is chosen (spec blocker), and focus is one outline (spec
- * warn "the focus ring is built two ways").
+ * Built to the spec's intent where Figma can't express it: focus is one
+ * outline (spec warn "the focus ring is built two ways").
  *
  * @slot - The option's label.
  * @fires change - This option was chosen by the user.

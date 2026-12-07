@@ -3,9 +3,8 @@ import { html, nothing, type TemplateResult } from "lit";
 import "../src/components/dialog/dialog.js";
 import "../src/components/button/button.js";
 import "../src/components/icon-button/icon-button.js";
-import type { DialogFlavour, DialogShape } from "../src/components/dialog/dialog.js";
+import type { DialogShape } from "../src/components/dialog/dialog.js";
 
-const FLAVOURS: DialogFlavour[] = ["default", "error", "info", "success", "warning"];
 const SHAPES: DialogShape[] = ["rounded", "sharp"];
 
 const BODY =
@@ -14,7 +13,8 @@ const BODY =
 type Args = {
   heading: string;
   body: string;
-  flavour: DialogFlavour;
+  showLeadingIcon: boolean;
+  leadingIcon: string;
   shape: DialogShape;
   showFooter: boolean;
   showClose: boolean;
@@ -34,12 +34,12 @@ const meta: Meta<Args> = {
     docs: {
       description: {
         component:
-          "A modal message that interrupts the current task until the user responds or dismisses it. `flavour` changes only the header glyph; `shape` sets the corners and the shape of every button inside. The footer layout follows from which labels are set (primary; secondary + primary; tertiary | secondary + primary), or the `footer-start` / `footer-end` slots for custom content. Built on the native `<dialog>` with `showModal()`: top layer, inert page, Escape; plus backdrop click and `dismissible`, initial focus, focus return and scroll lock. Fires `zds-open-change` and `zds-action`. `inline` renders the panel in flow, always open, for documentation.",
+          "A modal message that interrupts the current task until the user responds or dismisses it. `show-leading-icon` adds a glyph before the title (`leading-icon` picks it); `shape` sets the corners and the shape of every button inside. The footer layout follows from which labels are set (primary; secondary + primary; tertiary | secondary + primary), or the `footer-start` / `footer-end` slots for custom content. Built on the native `<dialog>` with `showModal()`: top layer, inert page, Escape; plus backdrop click and `dismissible`, initial focus, focus return and scroll lock. Fires `zds-open-change` and `zds-action`. `inline` renders the panel in flow, always open, for documentation.",
       },
     },
   },
   argTypes: {
-    flavour: { control: "inline-radio", options: FLAVOURS },
+    leadingIcon: { control: "text" },
     shape: { control: "inline-radio", options: SHAPES },
     heading: { control: "text" },
     body: { control: "text" },
@@ -51,7 +51,8 @@ const meta: Meta<Args> = {
   args: {
     heading: "Delete project?",
     body: BODY,
-    flavour: "default",
+    showLeadingIcon: false,
+    leadingIcon: "block",
     shape: "rounded",
     showFooter: true,
     showClose: true,
@@ -75,7 +76,8 @@ function dialog(a: Args, o: Partial<Args> & { inline?: boolean; trigger?: Templa
   const p = { ...a, ...o };
   return html`<zds-dialog
     heading=${p.heading}
-    flavour=${p.flavour}
+    ?show-leading-icon=${p.showLeadingIcon}
+    leading-icon=${p.leadingIcon}
     shape=${p.shape}
     show-footer=${String(p.showFooter)}
     show-close=${String(p.showClose)}
@@ -102,12 +104,17 @@ export const Static: Story = {
   render: (a) => dialog(a, { inline: true }),
 };
 
-/** Flavour changes only the header glyph: block, error, info, verified, warning. */
-export const Flavours: Story = {
-  render: (a) => row(FLAVOURS.map((f) => cell(f, dialog(a, { flavour: f, inline: true })))),
+/** The leading glyph is off by default; `leading-icon` picks it. A long title wraps and the close button stays on its first line. */
+export const Header: Story = {
+  render: (a) => row([
+    cell("default", dialog(a, { inline: true })),
+    cell("show-leading-icon", dialog(a, { showLeadingIcon: true, inline: true })),
+    cell('leading-icon="warning"', dialog(a, { showLeadingIcon: true, leadingIcon: "warning", inline: true })),
+    cell("long title", dialog(a, { showLeadingIcon: true, heading: "Delete the Q3 regional sales forecast project and everything shared from it?", inline: true })),
+  ]),
 };
 
-/** rounded (Figma "round") or sharp — corners, and the shape of the close and footer buttons. */
+/** rounded or sharp — corners, and the shape of the close and footer buttons. */
 export const Shapes: Story = {
   render: (a) => row(SHAPES.map((s) => cell(s, dialog(a, { shape: s, inline: true })))),
 };
@@ -123,13 +130,13 @@ export const FooterActions: Story = {
     const shape = a.shape === "sharp" ? "sharp" : "rounded";
     return row([
       cell("1 action", dialog(a, {
-        flavour: "success", heading: "Export complete", inline: true, primaryLabel: "Done", secondaryLabel: "", tertiaryLabel: "",
+        showLeadingIcon: true, leadingIcon: "verified", heading: "Export complete", inline: true, primaryLabel: "Done", secondaryLabel: "", tertiaryLabel: "",
         content: "Your report was exported to Downloads as quarterly-report.pdf.",
       })),
       cell("2 actions", dialog(a, { tertiaryLabel: "", inline: true })),
       cell("3 actions", dialog(a, { inline: true })),
       cell("custom (footer-start / footer-end)", dialog(a, {
-        flavour: "info", heading: "Share project", inline: true,
+        heading: "Share project", inline: true,
         content: "Invite people by email. They get view access until you change it.",
         footer: html`<zds-icon-button slot="footer-start" flavour="subtle" size="medium" shape=${shape} icon="link" label="Copy link"></zds-icon-button>
           <zds-button slot="footer-end" size="medium" shape=${shape}>Send invite</zds-button>`,
@@ -146,7 +153,7 @@ export const ShowClose: Story = {
 /** Long body content scrolls inside the body; the header and footer stay put. */
 export const LongContent: Story = {
   render: (a) => dialog(a, {
-    flavour: "info", heading: "Terms of service", primaryLabel: "Accept", secondaryLabel: "Decline", tertiaryLabel: "",
+    heading: "Terms of service", primaryLabel: "Accept", secondaryLabel: "Decline", tertiaryLabel: "",
     trigger: trig("Read terms"),
     content: Array.from({ length: 14 }, (_, i) => html`<p style="margin:0 0 12px">${i + 1}. You keep ownership of the content you upload. We store it to provide the service and delete it within 30 days of you removing it, except where the law requires us to keep it longer.</p>`),
   }),
@@ -154,7 +161,7 @@ export const LongContent: Story = {
 
 /** dismissible off: Escape and the backdrop do nothing — the user has to choose. */
 export const NotDismissible: Story = {
-  args: { dismissible: false, showClose: false, flavour: "warning", heading: "Unsaved changes", tertiaryLabel: "", primaryLabel: "Save", secondaryLabel: "Discard" },
+  args: { dismissible: false, showClose: false, showLeadingIcon: true, leadingIcon: "warning", heading: "Unsaved changes", tertiaryLabel: "", primaryLabel: "Save", secondaryLabel: "Discard" },
   render: (a) => dialog(a, {
     trigger: trig("Leave editor"),
     content: "You have unsaved changes in 2 files. Save them before leaving?",

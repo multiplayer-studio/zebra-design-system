@@ -2,9 +2,7 @@
 
 A circular control for choosing exactly one option from a set, with an optional text label beside it. Every option in the set shares a group and exactly one carries Checked at a time. A short, fixed list of mutually exclusive options is what it fits, a long or growing list is better served by a dropdown.
 
-Source: [Radio Button page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=3843-2543) · component set `4294:3121` · extracted 2026-10-15 · 14 variants (Checked × State × Size = 16; the two checked + disabled variants aren't built) · re-extracted the same day: ghost fill removed, medium ring height bound
-
-> **One blocker:** a disabled radio can't show whether it's chosen. See [Issues](#issues).
+Source: [Radio Button page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=3843-2543) · component set `4294:3121` · extracted 2026-12-07 · 16 variants (Checked × State × Size, complete)
 
 ## API
 
@@ -12,7 +10,7 @@ Source: [Radio Button page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/
 |---|---|---|---|
 | `checked` | enum | `false`, `true` | `false` |
 | `state` | enum | `enabled`, `hover`, `focus`, `disabled` | `enabled` |
-| `size` | enum | `medium`, `large` | `large` |
+| `size` | enum | `small`, `large` | `large` |
 | `hasLabel` | boolean | | `true` |
 
 **checked**
@@ -23,11 +21,11 @@ Source: [Radio Button page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/
 - `enabled`: Resting and interactive. Ring colour follows Checked, the inner fill is hidden when unchecked and shown when Checked. The default.
 - `hover`: Pointer over the control. Ring colour steps to its hover tone for both Checked and unchecked, the inner fill’s visibility does not change.
 - `focus`: Keyboard focus. A second ring is drawn around the control at the same colour as the inner ring, the inner fill keeps whatever visibility Checked already gives it.
-- `disabled`: Not interactive. Ring and inner fill both move to their disabled tones. Ships only in its unchecked form, a chosen option that becomes disabled has no variant of its own.
+- `disabled`: Not interactive. Ring and inner fill both move to their disabled tones.
 
 **size**
 - `large`: 24px ring, 12px inner fill when Checked. The default.
-- `medium`: 16px ring, 8px inner fill when Checked. The surrounding touch target and the label’s type size stay the same, only the circle itself changes.
+- `small`: 16px ring, 8px inner fill when Checked. The surrounding touch target and the label’s type size stay the same, only the circle itself changes.
 
 **hasLabel**
 - `true`: Shows a text label beside the control, as a separate element rather than part of the circle itself. The default.
@@ -47,7 +45,7 @@ The root is a horizontal row: gap `space/none`, padding `space/none`, centred, h
 
 - **target:** a 40 × 40 touch target bound to `control/target-min`, with the ring centred in it.
 
-1. **Ring:** "A circular frame with a stroke, sized by Size and coloured by Checked and State together." Radius `radius/pill`, stroke `stroke/thick` drawn inside, colour per the table below. It has no fill. Padding is `space/2xs` at large and `space/3xs` at medium.
+1. **Ring:** "A circular frame with a stroke, sized by Size and coloured by Checked and State together." Radius `radius/pill`, stroke `stroke/thick` drawn inside, colour per the table below. It has no fill. Padding is `space/2xs` at large and `space/3xs` at small.
 2. **Inner fill (dot):** "A separate circular layer centred inside the ring, hidden when unchecked in every state except disabled." An ellipse, coloured per the table.
    - **focusRing:** on focus, a `border/focus` ring at `stroke/thick` directly around the ring, with no gap. It's built two ways in Figma (see issues); in code it's one outline with offset 0.
 3. **Label:** "Plain text beside the touch target, consumer owned and fixed in type size across both sizes." Type `label/medium`, colour `foreground/primary`, or `foreground/disabled` when disabled. Visible when `hasLabel`.
@@ -58,7 +56,7 @@ The root is a horizontal row: gap `space/none`, padding `space/none`, centred, h
 
 | size | ring (`Px`) | inner fill (`Px`) | ring padding | token the ring size matches |
 |---|---|---|---|---|
-| medium | 16 | 8 | `space/3xs` | `control/icon-sm` (height bound outside focus; width unbound) |
+| small | 16 | 8 | `space/3xs` | `control/icon-sm` (height bound outside focus; width unbound) |
 | large | 24 | 12 | `space/2xs` | `control/xs` (unbound) |
 
 The touch target (`control/target-min`), the ring stroke (`stroke/thick`) and the label type (`label/medium`) are the same at both sizes.
@@ -70,11 +68,11 @@ The touch target (`control/target-min`), the ring stroke (`stroke/thick`) and th
 | false | enabled | `interactive/selection/border/default` | hidden | — | `foreground/primary` |
 | false | hover | `interactive/selection/border/hover` | hidden | — | `foreground/primary` |
 | false | focus | `interactive/selection/border/default` | hidden | `border/focus` | `foreground/primary` |
-| false | disabled | `interactive/selection/border/disabled` | **shown**, `interactive/selection/background/disabled` (see issues) | — | `foreground/disabled` |
+| false | disabled | `interactive/selection/border/disabled` | hidden | — | `foreground/disabled` |
 | true | enabled | `interactive/selection/border/pressed` | `interactive/selection/background/pressed` | — | `foreground/primary` |
 | true | hover | `interactive/selection/border/hover` | `interactive/selection/background/hover` | — | `foreground/primary` |
 | true | focus | `interactive/selection/border/pressed` | `interactive/selection/background/pressed` | `border/focus` | `foreground/primary` |
-| true | disabled | **not built** | | | |
+| true | disabled | `interactive/selection/border/disabled` | `interactive/selection/background/disabled` | — | `foreground/disabled` |
 
 ## Subcomponents
 
@@ -104,7 +102,7 @@ Theme axes:
 | enabled | Resting | — | Ring colour follows Checked. Unchecked rings use the default border tone, Checked rings and the inner fill both use a stronger tone. The inner fill is hidden entirely when unchecked rather than drawn in a lighter shade. |
 | hover | Pointer over the control | — | Ring colour steps to its hover tone for both Checked and unchecked. The inner fill’s visibility does not change with hover, it stays tied to Checked. |
 | focus | Keyboard focus | — | A second ring is drawn around the control, independent of the inner ring, both using the same focus colour. The inner fill keeps whatever visibility Checked already gives it. |
-| disabled | Disabled set to true | — | Ring and inner fill both move to their disabled tones. The inner fill is visible here even though the variant is unchecked, unlike every other unchecked state, where it is visible only when Checked. |
+| disabled | Disabled set to true | — | Ring and inner fill both move to their disabled tones. The inner fill can be visible here if set to checked even though the variant is disabled. |
 
 | Type | Description |
 |---|---|
@@ -136,10 +134,10 @@ Theme axes:
 | Property | Type | Description |
 |---|---|---|
 | Touch target | 40×40, fixed | Does not change with Size, both ring sizes sit inside the same touch target. |
-| Ring | 24px at Large, 16px at Medium | A 2px stroke at both sizes, drawn on a frame with a 9999 corner radius rather than an ellipse shape. |
-| Inner fill | 12px at Large, 8px at Medium | A separate circular layer rather than a change to the ring’s own fill. |
+| Ring | 24px at large, 16px at small | A 2px stroke at both sizes, drawn on a frame with a 9999 corner radius rather than an ellipse shape. |
+| Inner fill | 12px at large, 8px at small | A separate circular layer rather than a change to the ring’s own fill. |
 | Gap | 0, no token | The label sits directly against the touch target’s edge with no spacing token between them. |
-| Type | 16px at both sizes | Does not change between Large and Medium, only the ring and inner fill do. |
+| Type | 16px at both sizes | Does not change between large and small, only the ring and inner fill do. |
 
 ## Visual reference
 
@@ -153,26 +151,25 @@ unchecked: [enabled](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-D
 checked: [enabled](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=4294-3138) ·
 [hover](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=4294-3154) ·
 [focus](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=4294-3143) ·
-[medium](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=4294-3159)
+[disabled](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6437-12563) ·
+[small](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=4294-3159)
 
 ## Issues
 
-### Blocker
-
-- **A disabled radio can't show whether it's chosen.** There's no checked + disabled variant, and the unchecked disabled variant shows the inner fill, so it looks checked. Build disabled-unchecked with the fill hidden, and add a disabled-checked look: `interactive/selection/border/disabled` ring with the dot in `interactive/selection/background/disabled`. Alternatively, confirm the intent in Figma.
-
 ### Warn
 
+- **The Property Breakdown is mislabelled.** Its two Checked descriptions are swapped, and it lists State's first value as `default` where the property says `enabled`.
+- **The Anatomy still says the inner fill shows when unchecked and disabled.** It is now hidden there.
 - **The focus colour is described wrongly.** The metadata says the focus ring matches the inner ring's colour, or that both use the focus colour. As built, only the outer ring is `border/focus`; the inner ring keeps its own colour.
 - **The label size is stated wrongly.** The metadata says 16px, but `label/medium` resolves to 14. The text style wins.
 - **The focus ring is built two ways.** Unchecked draws it inside a larger frame; checked draws it outside a ring-sized frame. Both end up in the same place, but they'd diverge if a stroke token changed.
-- **One geometry outlier.** Medium + unchecked + hover has a 6.67 inner fill instead of 8 (hidden, so nothing renders differently). Medium + unchecked + focus has no inner-fill layer at all.
-- **The ring is only partly bound.** The medium ring's height is bound to `control/icon-sm` in its five non-focus variants; its width isn't, and neither is bound in the medium focus variants or at large (24, which matches `control/xs`). The inner fills have no matching token.
+- **One geometry outlier.** Small + unchecked + hover has a 6.67 inner fill instead of 8 (hidden, so nothing renders differently). Small + unchecked + focus has no inner-fill layer at all.
+- **The ring is only partly bound.** The small ring's height is bound to `control/icon-sm` in its six non-focus variants; its width isn't, and neither is bound in the small focus variants or at large (24, which matches `control/xs`). The inner fills have no matching token.
 
 ### Note
 
 - The hidden inner fill carries `foreground/tertiary` and `foreground/secondary` in states where it never shows.
 - Checked uses the *pressed* tokens to mean "selected", the same as Switch.
-- The ring's bindings show in only 10 of 14 variants because focus nests the ring one level deeper. The binding is the same in all 14.
+- The ring's bindings show in only 12 of 16 variants because focus nests the ring one level deeper. The binding is the same in all 16.
 - In code: a radiogroup with one tab stop, arrow keys to move, and a label associated with each input. Every enabled state meets 3:1 against the page in both modes; the lowest is the unchecked ring at 3.61 in Light.
 - There's no invalid or required state. The set has no native description. No motion is defined.

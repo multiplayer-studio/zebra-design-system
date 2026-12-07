@@ -1,5 +1,21 @@
 # @zebra-design-system/zeta-web
 
+## 0.12.0
+
+### Minor Changes
+
+- Four components follow the Figma updates of 7 Dec 2026. Each of these changes what an existing screen shows or accepts.
+  
+  - **Checkbox and Radio:** size `medium` is renamed `small`. The control is the same 16px; `medium` is removed, so
+    replace `size="medium"` with `size="small"`. zeta-web keeps Zeta's own `small` / `medium` / `large`, where both `small`
+    and `medium` already draw the 16px control.
+  - **Avatar:** `size` defaults to `medium` (was `xxxsmall`), and `showRing` and `showClose` default to false (were true).
+    Set them where you relied on the old defaults. zeta-web already had the ring and close off.
+  - **Dialog:** `flavour` (`flavor` in zeta-web) is removed. The header has no leading glyph by default; turn it on with
+    `showLeadingIcon` and pick the glyph with `leadingIcon` (default `block`). A long title now wraps instead of being cut
+    off in zeta-web, and the close button stays on the title's first line in all three libraries.
+  - **Radio:** the spec now draws disabled checked and unchecked the way the code already did; nothing changes on screen.
+
 ## 0.11.6
 
 ### Patch Changes

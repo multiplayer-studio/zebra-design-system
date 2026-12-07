@@ -105,9 +105,9 @@ export class ZdsMenuItem extends LitElement {
   private renderLeading() {
     if (this.type === "custom") return html`<span class="leading"><slot name="leading"></slot></span>`;
     if (this.type === "checkbox")
-      return html`<zds-checkbox class="leading control" size="medium" inert aria-hidden="true" .checked=${this.selected} .disabled=${this.disabled}></zds-checkbox>`;
+      return html`<zds-checkbox class="leading control" size="small" inert aria-hidden="true" .checked=${this.selected} .disabled=${this.disabled}></zds-checkbox>`;
     if (this.type === "radio")
-      return html`<zds-radio class="leading control" size="medium" inert aria-hidden="true" .checked=${this.selected} .disabled=${this.disabled}></zds-radio>`;
+      return html`<zds-radio class="leading control" size="small" inert aria-hidden="true" .checked=${this.selected} .disabled=${this.disabled}></zds-radio>`;
     return this.leadingIcon ? html`<zds-icon class="leading" name=${this.leadingIcon} size="small"></zds-icon>` : nothing;
   }
 

@@ -6,26 +6,12 @@ import { Scrim } from "../scrim/Scrim.js";
 import { Button } from "../button/Button.js";
 import "./dialog.css";
 
-export type DialogFlavour = "default" | "error" | "info" | "success" | "warning";
-/**
- * Figma names the values `round` / `sharp`; exposed as `rounded` / `sharp`
- * so the dialog takes the same word as Button, Tooltip and the chips.
- */
 export type DialogShape = "rounded" | "sharp";
 /** Which preset footer button was pressed. */
 export type DialogAction = "primary" | "secondary" | "tertiary";
 /** Why the open state changed. */
 export type DialogOpenChangeReason =
   | "trigger" | "close" | "escape" | "backdrop" | "action" | "other";
-
-// Flavour sets the header glyph and nothing else (spec: flavour.glyphByValue).
-const GLYPH: Record<DialogFlavour, IconName> = {
-  default: "block",
-  error: "error",
-  info: "info",
-  success: "verified",
-  warning: "warning",
-};
 
 const REASON: Record<string, DialogOpenChangeReason> = {
   "trigger-press": "trigger",
@@ -39,8 +25,10 @@ export interface DialogProps {
   heading?: React.ReactNode;
   /** The body: any content. Long content scrolls inside the body; the header and footer stay put. */
   children?: React.ReactNode;
-  /** Sets only the header's leading glyph: block, error, info, verified or warning. Never recolours anything. */
-  flavour?: DialogFlavour;
+  /** Shows a glyph before the title. Off by default. */
+  showLeadingIcon?: boolean;
+  /** The glyph shown before the title while `showLeadingIcon` is on. */
+  leadingIcon?: IconName;
   /** Corner radius, and the shape (and glyph family) of the header icon, close button and footer buttons. */
   shape?: DialogShape;
   /** Shows the footer. Turn off only for a message with nothing to decide. */
@@ -98,8 +86,8 @@ function classes(...c: (string | undefined | false)[]) {
 
 /**
  * A modal message that interrupts the current task until the user responds or
- * dismisses it. A header carries the flavour glyph, the title and a close
- * button; the body holds the message; an optional footer offers one to three
+ * dismisses it. A header carries an optional leading glyph, the title and a
+ * close button; the body holds the message; an optional footer offers one to three
  * preset buttons (primary; secondary + primary; tertiary | secondary +
  * primary) or two custom slots.
  *
@@ -119,7 +107,8 @@ export const Dialog = React.forwardRef<HTMLDivElement, DialogProps>(function Dia
   {
     heading,
     children,
-    flavour = "default",
+    showLeadingIcon = false,
+    leadingIcon = "block",
     shape = "rounded",
     showFooter = true,
     showClose = true,
@@ -191,7 +180,7 @@ export const Dialog = React.forwardRef<HTMLDivElement, DialogProps>(function Dia
           {/* spec issue "header icon drawn without Icon at 24px": the Icon
               component at medium (control/icon-md), the same size as the
               close glyph, so the two match. */}
-          <Icon className="zds-dialog__icon" name={GLYPH[flavour] ?? GLYPH.default} iconStyle={iconStyle} size="medium" />
+          {showLeadingIcon ? <Icon className="zds-dialog__icon" name={leadingIcon} iconStyle={iconStyle} size="medium" /> : null}
           <Title className="zds-dialog__title" id={inline ? titleId : undefined}>{heading}</Title>
         </div>
         {showClose ? (inline ? close : <BaseDialog.Close render={close} />) : null}
@@ -212,7 +201,6 @@ export const Dialog = React.forwardRef<HTMLDivElement, DialogProps>(function Dia
 
   const shared = {
     className: classes("zds-dialog", inline && "zds-dialog--inline", className),
-    "data-flavour": flavour,
     "data-shape": shape,
   };
 

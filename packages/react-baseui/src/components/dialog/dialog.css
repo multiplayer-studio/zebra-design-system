@@ -69,9 +69,10 @@
   box-sizing: border-box;
   flex: none;
   display: flex;
-  align-items: center;
+  /* Children sit at the top, so a wrapped title grows the header downwards
+     and the close button stays on the first line (spec: _Dialog Header). */
+  align-items: flex-start;
   gap: var(--space-sm);
-  min-block-size: var(--control-lg);
   padding: var(--space-md);
 }
 
@@ -97,18 +98,18 @@
   line-height: var(--title-large-line-height);
   letter-spacing: var(--title-large-letter-spacing);
   color: var(--foreground-primary);
-  /* Long titles wrap (unmodelled in the spec) rather than pushing the close
-     button out. */
+  /* Long titles wrap (spec: title) rather than pushing the close button
+     out. */
   overflow-wrap: anywhere;
 }
 
 /* The close button's hit area (control/md) spills into the header's own
-   padding, so the header lays out as if the bare control/icon-md glyph the
-   spec draws sat there: same height, and the glyph's edge on the content
-   edge. */
+   padding, so the header lays out as the spec draws it: a frame as tall as
+   the title's line with the control/icon-md glyph centred in it, the glyph's
+   edge on the content edge. */
 .zds-dialog__close {
   flex: none;
-  margin-block: calc((var(--control-icon-md) - var(--control-md)) / 2);
+  margin-block: calc((var(--title-large-line-height) - var(--control-md)) / 2);
   margin-inline-end: calc((var(--control-icon-md) - var(--control-md)) / 2);
 }
 

@@ -2,7 +2,7 @@ import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Checkbox } from "../src/index.js";
 
-const SIZES = ["large", "medium"] as const;
+const SIZES = ["large", "small"] as const;
 
 const meta: Meta<typeof Checkbox> = {
   title: "Components/Form/Checkbox",

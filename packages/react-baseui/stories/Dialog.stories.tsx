@@ -1,9 +1,8 @@
 import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Dialog, Button, IconButton } from "../src/index.js";
-import type { DialogFlavour, DialogShape } from "../src/index.js";
+import type { DialogShape } from "../src/index.js";
 
-const FLAVOURS: DialogFlavour[] = ["default", "error", "info", "success", "warning"];
 const SHAPES: DialogShape[] = ["rounded", "sharp"];
 
 const BODY =
@@ -17,12 +16,12 @@ const meta: Meta<typeof Dialog> = {
     docs: {
       description: {
         component:
-          "A modal message that interrupts the current task until the user responds or dismisses it. `flavour` changes only the header glyph; `shape` sets the corners and the shape of every button inside. The footer layout follows from which labels are set (primary; secondary + primary; tertiary | secondary + primary), or `footerStart` / `footerEnd` for custom content. Built on Base UI's Dialog: backdrop, focus trap and return, Escape and backdrop dismissal (`dismissible`), scroll lock. `inline` renders the panel in flow, always open, for documentation.",
+          "A modal message that interrupts the current task until the user responds or dismisses it. `showLeadingIcon` adds a glyph before the title (`leadingIcon` picks it); `shape` sets the corners and the shape of every button inside. The footer layout follows from which labels are set (primary; secondary + primary; tertiary | secondary + primary), or `footerStart` / `footerEnd` for custom content. Built on Base UI's Dialog: backdrop, focus trap and return, Escape and backdrop dismissal (`dismissible`), scroll lock. `inline` renders the panel in flow, always open, for documentation.",
       },
     },
   },
   argTypes: {
-    flavour: { control: "inline-radio", options: FLAVOURS },
+    leadingIcon: { control: "text" },
     shape: { control: "inline-radio", options: SHAPES },
     heading: { control: "text" },
     children: { control: "text", name: "body (children)" },
@@ -34,7 +33,8 @@ const meta: Meta<typeof Dialog> = {
   args: {
     heading: "Delete project?",
     children: BODY,
-    flavour: "default",
+    showLeadingIcon: false,
+    leadingIcon: "block",
     shape: "rounded",
     showFooter: true,
     showClose: true,
@@ -95,20 +95,27 @@ export const Static: Story = {
   render: (args) => <Dialog {...args} inline />,
 };
 
-/** Flavour changes only the header glyph: block, error, info, verified, warning. */
-export const Flavours: Story = {
+/** The leading glyph is off by default; `leadingIcon` picks it. A long title wraps and the close button stays on its first line. */
+export const Header: Story = {
   render: (args) => (
     <Row>
-      {FLAVOURS.map((f) => (
-        <Cell key={f} cap={f}>
-          <Dialog {...args} flavour={f} inline />
-        </Cell>
-      ))}
+      <Cell cap="default">
+        <Dialog {...args} inline />
+      </Cell>
+      <Cell cap="showLeadingIcon">
+        <Dialog {...args} showLeadingIcon inline />
+      </Cell>
+      <Cell cap='leadingIcon="warning"'>
+        <Dialog {...args} showLeadingIcon leadingIcon="warning" inline />
+      </Cell>
+      <Cell cap="long title">
+        <Dialog {...args} showLeadingIcon heading="Delete the Q3 regional sales forecast project and everything shared from it?" inline />
+      </Cell>
     </Row>
   ),
 };
 
-/** rounded (Figma "round") or sharp — corners, and the shape of the close and footer buttons. */
+/** rounded or sharp — corners, and the shape of the close and footer buttons. */
 export const Shapes: Story = {
   render: (args) => (
     <Row>
@@ -139,7 +146,7 @@ export const FooterActions: Story = {
   render: (args) => (
     <Row>
       <Cell cap="1 action">
-        <Dialog {...args} flavour="success" heading="Export complete" inline primaryLabel="Done" secondaryLabel={undefined} tertiaryLabel={undefined}>
+        <Dialog {...args} showLeadingIcon leadingIcon="verified" heading="Export complete" inline primaryLabel="Done" secondaryLabel={undefined} tertiaryLabel={undefined}>
           Your report was exported to Downloads as quarterly-report.pdf.
         </Dialog>
       </Cell>
@@ -152,7 +159,6 @@ export const FooterActions: Story = {
       <Cell cap="custom (footerStart / footerEnd)">
         <Dialog
           {...args}
-          flavour="info"
           heading="Share project"
           inline
           footerStart={<IconButton flavour="subtle" size="medium" shape={args.shape === "sharp" ? "sharp" : "rounded"} icon="link" label="Copy link" />}
@@ -183,7 +189,7 @@ export const LongContent: Story = {
   render: (args) => (
     <Stage>
       {(c) => (
-        <Dialog {...args} flavour="info" heading="Terms of service" primaryLabel="Accept" secondaryLabel="Decline" tertiaryLabel={undefined}
+        <Dialog {...args} heading="Terms of service" primaryLabel="Accept" secondaryLabel="Decline" tertiaryLabel={undefined}
           portalContainer={c} trigger={<Button shape="rounded">Read terms</Button>}>
           {Array.from({ length: 14 }, (_, i) => (
             <p key={i} style={{ margin: "0 0 12px" }}>
@@ -198,7 +204,7 @@ export const LongContent: Story = {
 
 /** dismissible off: Escape and the backdrop do nothing — the user has to choose. */
 export const NotDismissible: Story = {
-  args: { dismissible: false, showClose: false, flavour: "warning", heading: "Unsaved changes", tertiaryLabel: undefined, primaryLabel: "Save", secondaryLabel: "Discard" },
+  args: { dismissible: false, showClose: false, showLeadingIcon: true, leadingIcon: "warning", heading: "Unsaved changes", tertiaryLabel: undefined, primaryLabel: "Save", secondaryLabel: "Discard" },
   render: (args) => (
     <Stage>
       {(c) => (

@@ -3,7 +3,7 @@ import { customElement, property } from "lit/decorators.js";
 import styles from "./checkbox.styles.js";
 import "../icon/icon.js";
 
-export type CheckboxSize = "medium" | "large";
+export type CheckboxSize = "small" | "large";
 
 /**
  * A square control for turning a single option on or off, with an optional

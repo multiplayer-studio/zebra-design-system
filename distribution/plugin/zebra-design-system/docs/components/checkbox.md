@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | `checked` | enum | `false` | `false` `true` `indeterminate` |  |
 | `state` | enum | `enabled` | `enabled` `hover` `focus` `disabled` |  |
-| `size` | enum | `large` | `medium` `large` |  |
+| `size` | enum | `large` | `small` `large` |  |
 | `hasLabel` | boolean | `true` |  |  |
 | `label` | string | `Label` |  |  |
 
@@ -53,11 +53,11 @@
 | Property | Sizing | Guidance |
 |---|---|---|
 | Touch target | 40×40, fixed | Does not change with Size. Both sizes centre their box inside the same 40 square, so a column of mixed sizes still aligns and every control keeps the same target regardless of how small its box is. |
-| Box | 24 at large, 16 at medium | control/xs at large and control/icon-sm at medium, with a 2px stroke at both. Radius is radius/element-sm at large and radius/xs at medium, so the corner softens in proportion rather than holding one value. |
-| Mark | 20 at large, 12 at medium | An Icon at Size=medium for the large box and Size=small for the medium one. It sits inside the box rather than replacing its fill, and is present only when Checked is true or indeterminate. |
+| Box | 24 at large, 16 at small | control/xs at large and control/icon-sm at small, with a 2px stroke at both. Radius is radius/element-sm at large and radius/xs at small, so the corner softens in proportion rather than holding one value. |
+| Mark | 20 at large, 12 at small | An Icon at Size=medium for the large box and Size=small for the small one. It sits inside the box rather than replacing its fill, and is present only when Checked is true or indeterminate. |
 | Focus ring | Matches the box | A second stroke bound to border/focus, carried on a frame the same size as the box rather than outside it, so gaining focus does not change the control's footprint or shift anything beside it. |
 | Gap | 0, space/none | The label sits directly against the target with nothing between them. The 40 square supplies the visual gap on its own, because the box is only 24 or 16 and sits centred inside it. |
-| Label | 14px at both sizes | label/medium at large and medium alike. Size moves the box and the mark and never the text, so the label stays at full legibility in the denser option. |
+| Label | 14px at both sizes | label/medium at large and small alike. Size moves the box and the mark and never the text, so the label stays at full legibility in the denser option. |
 
 ## Accessibility
 

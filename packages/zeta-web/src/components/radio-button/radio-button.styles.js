@@ -2,9 +2,9 @@ import { css } from "lit";
 
 /* Spec: specs/radio-button. Overrides base-toggle-form-element.styles.js like Checkbox does, so every state selector
    that paints repeats a base one with .interactive-target added. The ring (stroke/thick, drawn inside) sits centred in
-   a control/target-min target: control/icon-sm with an 8px dot at medium (and Zeta's small), control/xs with a 12px
+   a control/target-min target: control/icon-sm with an 8px dot at small (and Zeta's medium), control/xs with a 12px
    dot at large. The dots have no token (spec warn). Checked uses the selection pressed tokens. Disabled hides the dot
-   unless checked (spec blocker: Figma shows it on the unchecked disabled variant). */
+   unless checked. */
 export default css`
   :host {
     display: inline-block;

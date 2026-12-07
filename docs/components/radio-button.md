@@ -10,7 +10,7 @@
 |---|---|---|---|---|
 | `checked` | enum | `false` | `false` `true` |  |
 | `state` | enum | `enabled` | `enabled` `hover` `focus` `disabled` |  |
-| `size` | enum | `large` | `medium` `large` |  |
+| `size` | enum | `large` | `small` `large` |  |
 | `hasLabel` | boolean | `true` |  |  |
 
 ## When and how to use

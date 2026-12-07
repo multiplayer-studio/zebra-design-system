@@ -10,13 +10,13 @@
       "pageNodeId": "2526:316",
       "metadataFrameId": "6087:317",
       "url": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2526-316",
-      "extractedAt": "2026-11-24",
+      "extractedAt": "2026-12-07",
       "variantCount": {
-        "Dialog": 10,
+        "Dialog": 2,
         "_Dialog Header": 1,
         "_Dialog Footer": 4
       },
-      "extractionNote": "Master (Flavour x Shape, 10 variants) and both private parts extracted to depth 12. Flavour and Shape change nothing at the Dialog's own level except root radius; every visible difference lives in nested-instance overrides (leading glyph, glyph family, footer button Shape). Re-extracted 2026-11-24: the root is drawn at a tentative 480Px width, the body is a slot, and the footer fills. The page also holds a 'Dev Deviation' note on the master board, read verbatim."
+      "extractionNote": "Re-read 2026-12-07 after the change log entry of that date: Flavour is gone, so the master is Shape only (2 variants). Shape changes root radius, the leading glyph family and the footer button Shape. The header's leading icon is hidden by default and its glyph is an instance swap, the title wraps, and the close glyph sits in a frame as tall as the title's line. Read over REST (node trees and metadata text) rather than with extract-structure.js. The 'Dev Deviation' note on the master board was not re-read."
     }
   },
   "summary": "A modal message that interrupts the current task until the user responds or dismisses it. A header carries the message's flavour and title, a body holds the message itself, and an optional footer offers one to three action buttons or two custom slots. Turning showFooter off removes the footer, leaving an informational dialog with nothing to decide.",
@@ -28,54 +28,24 @@
     "Figma’s dialog component exposes an explicit showFooter boolean."
   ],
   "api": {
-    "flavour": {
-      "type": "enum",
-      "figmaName": "Flavour",
-      "values": [
-        "default",
-        "error",
-        "info",
-        "success",
-        "warning"
-      ],
-      "default": "default",
-      "controls": [
-        "header.leadingIcon glyph (nested override)"
-      ],
-      "glyphByValue": {
-        "default": "block",
-        "error": "error",
-        "info": "info",
-        "success": "verified",
-        "warning": "warning"
-      },
-      "intent": {
-        "default": "The dialog's neutral baseline, with no severity implied. Use it for confirmations and other messages that are not warning the user about anything.",
-        "error": "The header icon switches to the error glyph. Use it only when the message reports something that failed or blocks the user from continuing, not for a milder warning.",
-        "info": "The header icon switches to the info glyph. Use it for a message the user should read but that needs no decision or urgency attached to it.",
-        "success": "The header icon switches to the success glyph. Use it to confirm that an action already completed, not to ask the user to confirm one.",
-        "warning": "The header icon switches to the warning glyph. Use it when the user can still proceed but should be made aware of a consequence first."
-      },
-      "_note": "Flavour changes only which glyph the header's leading icon shows. Icon colour stays foreground/primary for every value; surface, border, body and footer are identical across all five."
-    },
     "shape": {
       "type": "enum",
       "figmaName": "Shape",
       "values": [
-        "round",
+        "rounded",
         "sharp"
       ],
-      "default": "round",
+      "default": "rounded",
       "controls": [
         "root.radius",
         "header.leadingIcon glyph family (rounded | sharp)",
         "footer buttons Shape (rounded | sharp)"
       ],
       "intent": {
-        "round": "Matches the surrounding surface and its other rounded controls. Also sets the shape of every button in the footer, the two cannot be mixed within one dialog.",
+        "rounded": "Matches the surrounding surface and its other rounded controls. Also sets the shape of every button in the footer, the two cannot be mixed within one dialog.",
         "sharp": "Matches a square surface. Carries through to the footer’s action buttons as well."
       },
-      "_note": "Figma stores the options as sharp, round; order here follows the metadata. Shape does not reach the close glyph, which stays in the rounded family in sharp dialogs (see issues)."
+      "_note": "Figma stores the options as sharp, rounded; order here follows the metadata. Shape does not reach the close glyph, which stays in the rounded family in sharp dialogs (see issues)."
     },
     "showFooter": {
       "type": "boolean",
@@ -124,10 +94,15 @@
         "showClose": [
           true,
           false
-        ]
+        ],
+        "leadingIcon": "any glyph (instance swap), default block"
       },
       "intent": "Fixed to a single Header instance in every variant, holding a leading icon, the title and a close icon. Both the icon and the close icon are always shown, Dialog does not expose either as a property. The leading icon's glyph changes with Flavour, set directly by Dialog rather than through an exposed binding.",
-      "_note": "The header's own booleans exist but Dialog pins both true and does not promote them."
+      "_note": "Dialog pins the leading icon off and the close on, and promotes neither. The leading glyph can only be shown or swapped on the nested header.",
+      "pinned": {
+        "showLeadingIcon": false,
+        "showClose": true
+      }
     }
   ],
   "contentInputs": [
@@ -170,7 +145,7 @@
         },
         "effects": "none"
       },
-      "radius": "radius/element-md (round) | radius/none (sharp)",
+      "radius": "radius/element-md (rounded) | radius/none (sharp)",
       "measured": {
         "widthPx": 480,
         "heightPx": 222,
@@ -188,7 +163,7 @@
         "v": "hug"
       },
       "pinned": {
-        "showLeadingIcon": true,
+        "showLeadingIcon": false,
         "showClose": true
       },
       "role": "Header — A single Dialog Header instance, fixed in every variant. Holds the leading icon, the title and the close icon."
@@ -266,35 +241,12 @@
   ],
   "variants": {
     "axes": [
-      "flavour",
       "shape"
     ],
-    "base": "flavour=default, shape=round",
+    "base": "shape=rounded",
     "table": [
       {
-        "flavour": "default",
-        "header.leadingIcon": "block"
-      },
-      {
-        "flavour": "error",
-        "header.leadingIcon": "error"
-      },
-      {
-        "flavour": "info",
-        "header.leadingIcon": "info"
-      },
-      {
-        "flavour": "success",
-        "header.leadingIcon": "verified"
-      },
-      {
-        "flavour": "warning",
-        "header.leadingIcon": "warning"
-      }
-    ],
-    "shapeTable": [
-      {
-        "shape": "round",
+        "shape": "rounded",
         "root.radius": "radius/element-md",
         "header.leadingIcon.family": "rounded",
         "header.close.family": "rounded",
@@ -308,7 +260,7 @@
         "footer.buttons.shape": "sharp"
       }
     ],
-    "_note": "The two axes are independent: glyph name from flavour, glyph family from shape. Every flavour x shape cell is otherwise identical (same surface, border, padding, footer preset, icon colour)."
+    "_note": "Everything else is the same in both variants (surface, border, padding, footer preset, icon colour)."
   },
   "subcomponents": [
     {
@@ -321,7 +273,7 @@
         "showLeadingIcon": {
           "type": "boolean",
           "figmaName": "showLeadingIcon#2644:20",
-          "default": true,
+          "default": false,
           "controls": [
             "leadingIcon"
           ]
@@ -333,6 +285,16 @@
           "controls": [
             "close"
           ]
+        },
+        "leadingIcon": {
+          "type": "slot",
+          "figmaName": "Leading Icon#9177:1",
+          "default": "block",
+          "controls": [
+            "leadingIcon glyph"
+          ],
+          "intent": "The glyph shown while showLeadingIcon is on. A glyph name from the icon font.",
+          "_note": "Not in the metadata. Dialog sets only its family, from shape."
         }
       },
       "anatomy": [
@@ -343,15 +305,16 @@
             "direction": "horizontal",
             "gap": "space/sm",
             "padding": "space/md",
-            "align": "center"
+            "align": "start"
           },
-          "height": "control/lg",
           "radius": "radius/none",
           "sizing": {
             "h": "fixed in the master, fill inside Dialog",
             "v": "hug"
           },
-          "paint": "none (transparent)"
+          "paint": "none (transparent)",
+          "_note": "Children sit at the top, so a title that wraps grows the header downwards and the close stays on the first line.",
+          "minHeightPx": "48 measured with a one-line title"
         },
         {
           "id": "titleGroup",
@@ -372,7 +335,7 @@
           "kind": "glyph",
           "parent": "titleGroup",
           "visibleWhen": "showLeadingIcon",
-          "glyph": "set by Dialog per flavour (block | error | info | verified | warning); master default block",
+          "glyph": "leadingIcon (instance swap); master default block",
           "family": "follows Dialog shape (rounded | sharp)",
           "color": "foreground/primary (currentColor)",
           "size": "raw glyph component placed directly, not via the Icon component; 24x24Px measured, no size token (see issues)"
@@ -384,9 +347,27 @@
           "text": {
             "style": "title/large",
             "color": "foreground/primary",
-            "wrap": "none (hugs width, no truncation set)"
+            "wrap": "wraps; fills the width, height hugs, no truncation or line limit"
           },
-          "sample": "Dialog Title"
+          "sample": "Dialog Title",
+          "sizing": {
+            "h": "fill",
+            "v": "hug"
+          }
+        },
+        {
+          "id": "closeFrame",
+          "kind": "container",
+          "layout": {
+            "direction": "vertical",
+            "padding": "space/none",
+            "justify": "center"
+          },
+          "sizing": {
+            "h": "fixed (20Px measured, the glyph width)",
+            "v": "fixed, bound to the title/large line height"
+          },
+          "_note": "Holds the close glyph centred on the first line of the title."
         },
         {
           "id": "close",
@@ -398,7 +379,8 @@
           "family": "rounded (in every Dialog variant)",
           "size": "Icon Size=medium (height bound to control/icon-md)",
           "color": "foreground/primary (currentColor)",
-          "_note": "A bare Icon, not an Icon Button: no hit area, states or focus treatment are drawn."
+          "_note": "A bare Icon, not an Icon Button: no hit area, states or focus treatment are drawn.",
+          "parent": "closeFrame"
         }
       ]
     },
@@ -619,10 +601,6 @@
       ],
       "glyphs": [
         "block",
-        "error",
-        "info",
-        "verified",
-        "warning",
         "close"
       ]
     },
@@ -648,7 +626,6 @@
       "radius/element-md",
       "radius/none",
       "stroke/thin",
-      "control/lg",
       "control/icon-md"
     ],
     "typography": [
@@ -657,10 +634,6 @@
     ],
     "glyphs": [
       "block",
-      "error",
-      "info",
-      "verified",
-      "warning",
       "close"
     ],
     "viaButton": {
@@ -798,7 +771,7 @@
     {
       "property": "Radius",
       "type": "Fixed per Shape",
-      "description": "0 for sharp, 6px for round. Chosen per dialog rather than inherited, and it sets the corner radius of every button in the footer as well."
+      "description": "0 for sharp, 6px for rounded. Chosen per dialog rather than inherited, and it sets the corner radius of every button in the footer as well."
     },
     {
       "property": "Header icon colour",
@@ -813,19 +786,9 @@
     "metadata": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6087-317",
     "devDeviation": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2896-4096",
     "variants": {
-      "flavour (round)": {
-        "default": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2886-839",
-        "error": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2909-6564",
-        "info": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2909-6653",
-        "success": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2909-6713",
-        "warning": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2909-6773"
-      },
-      "flavour (sharp)": {
-        "default": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2909-6445",
-        "error": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2909-6623",
-        "info": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2909-6683",
-        "success": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2909-6743",
-        "warning": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2909-6803"
+      "shape": {
+        "rounded": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2896-877",
+        "sharp": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=2896-877"
       }
     },
     "subcomponents": {
@@ -869,12 +832,12 @@
     {
       "severity": "warn",
       "source": "Shape vs close glyph",
-      "detail": "Shape=sharp switches the leading glyph to the sharp family and the footer buttons to Shape=sharp, but the close glyph stays Style=rounded in all five sharp variants."
+      "detail": "Shape=sharp switches the leading glyph to the sharp family and the footer buttons to Shape=sharp, but the close glyph stays Style=rounded."
     },
     {
       "severity": "warn",
       "source": "Dev Deviation vs API",
-      "detail": "The deviation note says hiding the close icon 'has been introduced in the new build', but Dialog pins the header's showClose (and showLeadingIcon) true and does not expose either; the Content & Slot row confirms 'Dialog does not expose either as a property'. Decide whether code exposes them."
+      "detail": "The deviation note says hiding the close icon 'has been introduced in the new build', but Dialog pins the header's showClose on and showLeadingIcon off and exposes neither. Decide whether code exposes them."
     },
     {
       "severity": "warn",
@@ -887,14 +850,19 @@
       "detail": "Dialog pins the footer to Actions=3; the 1, 2 and custom presets (and the custom slots) are reachable only on the nested footer. How to use relies on them ('The Actions preset for one button exists for exactly this case'). Decide in code whether actions become a prop or are composed as children."
     },
     {
-      "severity": "note",
-      "source": "metadata wording",
-      "detail": "How to use says 'Every value binds that icon to the same colour token' under a Don't about recolouring 'beyond the header icon'; extraction confirms Flavour does not recolour the icon at all (foreground/primary everywhere). Flavour is glyph-only."
+      "severity": "warn",
+      "source": "leading icon not exposed",
+      "detail": "With Flavour gone the only way to show a header glyph is the nested header's showLeadingIcon and Leading Icon swap, which Dialog does not promote. Code needs both as props."
+    },
+    {
+      "severity": "warn",
+      "source": "metadata still names Flavour",
+      "detail": "Flavour was removed from the component, but the summary, the Header row in Content & Slot, a Don't in How to use, the Header icon colour row and the board description still describe it. The Header row also says the leading icon is always shown; it is now hidden by default."
     },
     {
       "severity": "note",
       "source": "leading icon sizing",
-      "detail": "The leading glyph is placed as a raw glyph component (24x24Px measured), not through the Icon component, so it has no size token; the close glyph uses Icon Size=medium (control/icon-md). The two header glyphs render at different sizes."
+      "detail": "The leading glyph is a raw glyph component (24x24Px measured), not the Icon component, so it has no size token; the close glyph uses Icon Size=medium (control/icon-md)."
     },
     {
       "severity": "note",
@@ -914,7 +882,7 @@
     {
       "severity": "note",
       "source": "coverage",
-      "detail": "No States & Triggers section; Behavior has only a 'no motion' row (no enter/exit transition). No component has a native Figma description. Title truncation/wrapping for long titles isn't modelled. The body slot is not in the Property Breakdown."
+      "detail": "No States & Triggers section; Behavior has only a 'no motion' row (no enter/exit transition). No component has a native Figma description. The body slot, the header's Leading Icon swap and the title's wrapping are not in the metadata."
     },
     {
       "severity": "note",

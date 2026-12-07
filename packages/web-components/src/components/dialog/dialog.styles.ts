@@ -79,9 +79,10 @@ export default css`
     box-sizing: border-box;
     flex: none;
     display: flex;
-    align-items: center;
+    /* Children sit at the top, so a wrapped title grows the header downwards
+       and the close button stays on the first line (spec: _Dialog Header). */
+    align-items: flex-start;
     gap: var(--space-sm);
-    min-block-size: var(--control-lg);
     padding: var(--space-md);
   }
 
@@ -107,8 +108,8 @@ export default css`
     line-height: var(--title-large-line-height);
     letter-spacing: var(--title-large-letter-spacing);
     color: var(--foreground-primary);
-    /* Long titles wrap (unmodelled in the spec) rather than pushing the
-       close button out. */
+    /* Long titles wrap (spec: title) rather than pushing the close button
+       out. */
     overflow-wrap: anywhere;
   }
 
@@ -119,7 +120,7 @@ export default css`
   .close {
     flex: none;
     display: flex;
-    margin-block: calc((var(--control-icon-md) - var(--control-md)) / 2);
+    margin-block: calc((var(--title-large-line-height) - var(--control-md)) / 2);
     margin-inline-end: calc((var(--control-icon-md) - var(--control-md)) / 2);
   }
 

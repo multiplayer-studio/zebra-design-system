@@ -8,25 +8,11 @@ import { raiseScrim, lowerScrim } from "../scrim/scrim.js";
 import { defaultTrue } from "../chip/chip.js";
 import type { IconName } from "@zebra-design-system/icons/names";
 
-export type DialogFlavour = "default" | "error" | "info" | "success" | "warning";
-/**
- * Figma names the values `round` / `sharp`; exposed as `rounded` / `sharp`
- * so the dialog takes the same word as Button, Tooltip and the chips.
- */
 export type DialogShape = "rounded" | "sharp";
 /** Which preset footer button was pressed. */
 export type DialogAction = "primary" | "secondary" | "tertiary";
 /** Why the open state changed. */
 export type DialogOpenChangeReason = "trigger" | "close" | "escape" | "backdrop" | "action" | "other";
-
-// Flavour sets the header glyph and nothing else (spec: flavour.glyphByValue).
-const GLYPH: Record<DialogFlavour, IconName> = {
-  default: "block",
-  error: "error",
-  info: "info",
-  success: "verified",
-  warning: "warning",
-};
 
 const FOCUSABLE =
   'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"]), [contenteditable=""], [contenteditable="true"]';
@@ -69,7 +55,7 @@ export function unlockScroll() {
 
 /**
  * A modal message that interrupts the current task until the user responds
- * or dismisses it. A header carries the flavour glyph, the title and a close
+ * or dismisses it. A header carries an optional leading glyph, the title and a close
  * button; the body (default slot) holds the message; an optional footer
  * offers one to three preset buttons — primary; secondary + primary;
  * tertiary | secondary + primary, following which labels are set — or the
@@ -106,8 +92,11 @@ export class ZdsDialog extends LitElement {
   /** The title in the header. Short; it names the dialog for assistive tech. */
   @property({ type: String }) heading = "";
 
-  /** Sets only the header's leading glyph: block, error, info, verified or warning. Never recolours anything. */
-  @property({ type: String, reflect: true }) flavour: DialogFlavour = "default";
+  /** Shows a glyph before the title. Off by default. */
+  @property({ type: Boolean, attribute: "show-leading-icon", reflect: true }) showLeadingIcon = false;
+
+  /** The glyph shown before the title while `show-leading-icon` is on. */
+  @property({ type: String, attribute: "leading-icon" }) leadingIcon: IconName = "block";
 
   /** Corner radius, and the shape (and glyph family) of the header icon, close button and footer buttons. */
   @property({ type: String, reflect: true }) shape: DialogShape = "rounded";
@@ -275,9 +264,11 @@ export class ZdsDialog extends LitElement {
     const header = html`
       <div class="header" part="header">
         <div class="title-group">
-          <!-- spec issue "header icon drawn without Icon at 24px": zds-icon at
-               medium (control/icon-md), the same size as the close glyph. -->
-          <zds-icon class="icon" name=${GLYPH[this.flavour] ?? GLYPH.default} .iconStyle=${iconStyle} size="medium"></zds-icon>
+          ${this.showLeadingIcon
+            ? html`<!-- spec issue "header icon drawn without Icon at 24px": zds-icon at
+                   medium (control/icon-md), the same size as the close glyph. -->
+                <zds-icon class="icon" name=${this.leadingIcon} .iconStyle=${iconStyle} size="medium"></zds-icon>`
+            : nothing}
           <h2 class="title" id="title">${this.heading}</h2>
         </div>
         ${this.showClose

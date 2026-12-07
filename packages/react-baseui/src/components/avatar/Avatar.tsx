@@ -118,21 +118,21 @@ function Glyph({ name, className }: { name: IconName; className?: string }) {
  */
 export const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
   {
-    size = "xxxsmall",
+    size = "medium",
     type = "initials",
     initials,
     swatchColor = "purple",
     src,
     alt,
     icon,
-    showClose = true,
+    showClose = false,
     onClose,
     closeLabel,
     showStatus = true,
     status = "available",
     statusIcon,
     statusLabel,
-    showRing = true,
+    showRing = false,
     className,
     ...rest
   },

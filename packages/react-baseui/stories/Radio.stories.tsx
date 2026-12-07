@@ -2,7 +2,7 @@ import * as React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import { Radio, RadioGroup } from "../src/index.js";
 
-const SIZES = ["large", "medium"] as const;
+const SIZES = ["large", "small"] as const;
 
 const meta: Meta<typeof Radio> = {
   title: "Components/Form/Radio",

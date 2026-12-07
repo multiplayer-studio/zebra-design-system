@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/web-components";
 import { html } from "lit";
 import "../src/components/checkbox/checkbox.js";
 
-const SIZES = ["large", "medium"] as const;
+const SIZES = ["large", "small"] as const;
 
 const meta: Meta = {
   title: "Components/Form/Checkbox",

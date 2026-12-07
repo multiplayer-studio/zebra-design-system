@@ -10,10 +10,10 @@
       "pageNodeId": "3843:2543",
       "metadataFrameId": "6079:33",
       "url": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=3843-2543",
-      "extractedAt": "2026-10-15",
-      "variantCount": 14,
+      "extractedAt": "2026-12-07",
+      "variantCount": 16,
       "defaultVariant": "Checked=false, State=enabled, Size=large",
-      "extractionNote": "One component set, all 14 variants walked (Checked x State x Size = 16 combinations; the two Checked=true, State=disabled variants are not built). No on-page subcomponents. The structure result was returned in two read-only passes (base tree with token findings, then per-variant deltas) to stay under the tool's response limit. Re-extracted 2026-10-15 (second pass, unchanged metadata): the ring's ghost fill has been removed, and the medium ring's height is now bound to control/icon-sm in its five non-focus variants; everything else is as before.",
+      "extractionNote": "One component set, 16 variants (Checked x State x Size, complete). No on-page subcomponents. Re-read 2026-12-07 after the change log entry of that date: Size medium is now small with the same geometry, both checked + disabled variants are built, and the unchecked disabled variant hides its inner fill. Read over REST (node trees and metadata text).",
       "tokenSource": "tokens/"
     }
   },
@@ -60,14 +60,14 @@
         "enabled": "Resting and interactive. Ring colour follows Checked, the inner fill is hidden when unchecked and shown when Checked. The default.",
         "hover": "Pointer over the control. Ring colour steps to its hover tone for both Checked and unchecked, the inner fill’s visibility does not change.",
         "focus": "Keyboard focus. A second ring is drawn around the control at the same colour as the inner ring, the inner fill keeps whatever visibility Checked already gives it.",
-        "disabled": "Not interactive. Ring and inner fill both move to their disabled tones. Ships only in its unchecked form, a chosen option that becomes disabled has no variant of its own."
+        "disabled": "Not interactive. Ring and inner fill both move to their disabled tones."
       }
     },
     "size": {
       "type": "enum",
       "figmaName": "Size",
       "values": [
-        "medium",
+        "small",
         "large"
       ],
       "default": "large",
@@ -76,10 +76,10 @@
         "ring.size",
         "dot.size"
       ],
-      "_order": "Ordered by ring size; Figma order is large, medium.",
+      "_order": "Ordered by ring size; Figma order is large, small.",
       "intent": {
         "large": "24px ring, 12px inner fill when Checked. The default.",
-        "medium": "16px ring, 8px inner fill when Checked. The surrounding touch target and the label’s type size stay the same, only the circle itself changes."
+        "small": "16px ring, 8px inner fill when Checked. The surrounding touch target and the label’s type size stay the same, only the circle itself changes."
       }
     },
     "hasLabel": {
@@ -213,11 +213,11 @@
       "base": "large",
       "table": [
         {
-          "size": "medium",
+          "size": "small",
           "ring.measuredSizePx": 16,
           "dot.measuredSizePx": 8,
           "ring.padding": "space/2xs",
-          "ringSizeTokenMatch": "control/icon-sm (height bound in the five non-focus medium variants; width unbound)"
+          "ringSizeTokenMatch": "control/icon-sm (height bound in the six non-focus small variants; width unbound)"
         },
         {
           "size": "large",
@@ -268,7 +268,7 @@
           "checked": "false",
           "state": "disabled",
           "ring.stroke": "interactive/selection/border/disabled",
-          "dot": "shown, interactive/selection/background/disabled (see issues)",
+          "dot": "hidden",
           "label.fill": "foreground/disabled",
           "figmaNode": "4294:3149"
         },
@@ -300,10 +300,10 @@
         {
           "checked": "true",
           "state": "disabled",
-          "ring.stroke": "not built",
-          "dot": "not built",
-          "label.fill": "not built",
-          "figmaNode": null
+          "ring.stroke": "interactive/selection/border/disabled",
+          "dot": "interactive/selection/background/disabled",
+          "label.fill": "foreground/disabled",
+          "figmaNode": "6437:12563"
         }
       ]
     }
@@ -374,7 +374,7 @@
       "State": "disabled",
       "Trigger": "Disabled set to true",
       "Duration": "—",
-      "What changes": "Ring and inner fill both move to their disabled tones. The inner fill is visible here even though the variant is unchecked, unlike every other unchecked state, where it is visible only when Checked."
+      "What changes": "Ring and inner fill both move to their disabled tones. The inner fill can be visible here if set to checked even though the variant is disabled."
     }
   ],
   "behavior": [
@@ -415,12 +415,12 @@
     },
     {
       "Property": "Ring",
-      "Type": "24px at Large, 16px at Medium",
+      "Type": "24px at large, 16px at small",
       "Description": "A 2px stroke at both sizes, drawn on a frame with a 9999 corner radius rather than an ellipse shape."
     },
     {
       "Property": "Inner fill",
-      "Type": "12px at Large, 8px at Medium",
+      "Type": "12px at large, 8px at small",
       "Description": "A separate circular layer rather than a change to the ring’s own fill."
     },
     {
@@ -431,7 +431,7 @@
     {
       "Property": "Type",
       "Type": "16px at both sizes",
-      "Description": "Does not change between Large and Medium, only the ring and inner fill do."
+      "Description": "Does not change between large and small, only the ring and inner fill do."
     }
   ],
   "visualReference": {
@@ -447,14 +447,15 @@
       "checked enabled": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=4294-3138",
       "checked hover": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=4294-3154",
       "checked focus": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=4294-3143",
-      "medium": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=4294-3159"
+      "small": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=4294-3159",
+      "checked disabled": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6437-12563"
     }
   },
   "issues": [
     {
-      "severity": "blocker",
-      "source": "structure vs metadata",
-      "detail": "A disabled radio can't show whether it is chosen. There is no Checked=true, State=disabled variant (the metadata confirms it ships only unchecked), and the unchecked disabled variant shows the inner fill, so it looks checked. A disabled group therefore renders every option as selected, or the chosen one indistinguishably from the rest. Build disabled-unchecked with the inner fill hidden, and add disabled-checked (ring interactive/selection/border/disabled with the dot in interactive/selection/background/disabled), or confirm the intent in Figma."
+      "severity": "warn",
+      "source": "metadata vs structure",
+      "detail": "The Property Breakdown's two Checked descriptions are swapped, and it lists State's first value as 'default' where the property says 'enabled'. The Anatomy still says the inner fill shows when unchecked and disabled; it is now hidden there."
     },
     {
       "severity": "warn",
@@ -474,12 +475,12 @@
     {
       "severity": "warn",
       "source": "structure",
-      "detail": "Medium, unchecked, hover has a 6.67 inner fill where every other medium variant has 8. It is hidden there, so nothing renders differently, but it is the one geometry outlier. Medium, unchecked, focus has no inner-fill layer at all."
+      "detail": "small, unchecked, hover has a 6.67 inner fill where every other small variant has 8. It is hidden there, so nothing renders differently, but it is the one geometry outlier. small, unchecked, focus has no inner-fill layer at all."
     },
     {
       "severity": "warn",
       "source": "gaps",
-      "detail": "The ring is only partly bound. The medium ring's height is bound to control/icon-sm in its five non-focus variants, but its width is not, and neither dimension is bound in the medium focus variants or at large (24, which matches control/xs exactly). The inner fill (12 / 8) has no size token and no matching one. The touch target is bound (control/target-min)."
+      "detail": "The ring is only partly bound. The small ring's height is bound to control/icon-sm in its six non-focus variants, but its width is not, and neither dimension is bound in the small focus variants or at large (24, which matches control/xs exactly). The inner fill (12 / 8) has no size token and no matching one. The touch target is bound (control/target-min)."
     },
     {
       "severity": "note",
@@ -494,7 +495,7 @@
     {
       "severity": "note",
       "source": "bindingDrift",
-      "detail": "The ring's padding, gap, radius and stroke-weight bindings show in 10 of 14 variants only because the four focus variants nest the ring inside the Focus frame (a different layer path). The ring is bound the same way in all 14."
+      "detail": "The ring's padding, gap, radius and stroke-weight bindings show in 12 of 16 variants only because the four focus variants nest the ring inside the Focus frame (a different layer path). The ring is bound the same way in all 16."
     },
     {
       "severity": "note",

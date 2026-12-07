@@ -81,7 +81,7 @@ export default css`
   }
 
   /* ---- size --------------------------------------------------------- */
-  :host([size="medium"]) {
+  :host([size="small"]) {
     --zds-radio-ring: var(--control-icon-sm);
     --zds-radio-pad: var(--space-3xs);
   }
@@ -109,9 +109,7 @@ export default css`
   }
 
   /* ---- state: disabled ---------------------------------------------- */
-  /* Both checked and unchecked are built, and unchecked hides the dot —
-     Figma ships only unchecked, with the dot showing, so it reads as chosen
-     (spec blocker "a disabled radio can't show whether it's chosen"). */
+  /* Unchecked hides the dot; checked keeps it in the disabled tone. */
   :host([disabled]) {
     --zds-radio-stroke: var(--interactive-selection-border-disabled);
     --zds-radio-fill: var(--interactive-selection-background-disabled);

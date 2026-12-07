@@ -3,7 +3,7 @@ import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import "./radio.css";
 
-export type RadioSize = "medium" | "large";
+export type RadioSize = "small" | "large";
 
 export interface RadioProps
   extends Omit<React.ComponentPropsWithoutRef<typeof BaseRadio.Root>, "className" | "children"> {
@@ -25,10 +25,8 @@ export interface RadioProps
  * Base UI's `[data-checked]` / `[data-unchecked]` / `[data-disabled]` and our
  * `data-size`.
  *
- * Built to the spec's intent where Figma can't express it: a disabled option
- * shows whether it is chosen (spec blocker "a disabled radio can't show
- * whether it's chosen"), and focus is one outline (spec warn "the focus ring
- * is built two ways").
+ * Built to the spec's intent where Figma can't express it: focus is one
+ * outline (spec warn "the focus ring is built two ways").
  *
  * Kept in step with packages/web-components `<zds-radio>`.
  *

@@ -16,7 +16,7 @@
     "size": {
       "type": "enum",
       "figmaName": "Size",
-      "default": "xxxsmall",
+      "default": "medium",
       "controls": ["variant"],
       "values": ["xxxsmall", "xxsmall", "xsmall", "small", "medium", "large", "xlarge", "xxlarge", "xxxlarge"],
       "intent": {
@@ -34,7 +34,7 @@
     "showClose": {
       "type": "boolean",
       "figmaName": "Show Close#2701:0",
-      "default": true,
+      "default": false,
       "controls": ["close (visible)"],
       "intent": {
         "true": "Shows a dismiss badge pinned to the top-right corner. Use in removable contexts, like a multi-select chip list.",
@@ -54,7 +54,7 @@
     "showRing": {
       "type": "boolean",
       "figmaName": "Show Ring#2701:16",
-      "default": true,
+      "default": false,
       "controls": ["ring (visible)"],
       "intent": {
         "true": "Shows a border/default outline ring around the avatar, weight scales with Size.",
@@ -143,7 +143,7 @@
   ],
   "variants": {
     "axis": "size",
-    "base": "xxxsmall",
+    "base": "medium",
     "_note": "root.sizePx is measured, not a token, except at medium where root.widthToken applies. badge.sizePx = root.sizePx ÷ 3 exactly at every step (an internally consistent formula the metadata does not state correctly — see issues). ring.weightPx = root.sizePx ÷ 24 exactly at every step; only medium's ring weight happens to also be represented by a real token (stroke/thick). initials.fontSizePx = root.sizePx ÷ 3 exactly at every step too (same ratio as badge.sizePx, independently verified by reading the nested initials TEXT node's own fontSize inside each Size variant) — only medium's fontSize happens to also be token-bound (label/large/font size = 16px).",
     "table": [
       { "size": "xxxsmall", "root.sizePx": 24,  "badge.sizePx": 8,     "ring.weightPx": 1,    "initials.fontSizePx": 8 },

@@ -8,10 +8,10 @@ Source: [Avatar page](https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/The-Ze
 
 | Prop | Type | Values | Default | Controls |
 |---|---|---|---|---|
-| `size` | enum | xxxsmall, xxsmall, xsmall, small, medium, large, xlarge, xxlarge, xxxlarge | xxxsmall | variant |
-| `showClose` | boolean | true, false | true | close (visible) |
+| `size` | enum | xxxsmall, xxsmall, xsmall, small, medium, large, xlarge, xxlarge, xxxlarge | medium | variant |
+| `showClose` | boolean | true, false | false | close (visible) |
 | `showStatus` | boolean | true, false | true | status (visible) |
-| `showRing` | boolean | true, false | true | ring (visible) |
+| `showRing` | boolean | true, false | false | ring (visible) |
 
 These are the **only** four properties Avatar's own Figma component actually exposes. The metadata (below) also documents "Status" and "Custom Icon" as if they were Avatar-level properties — they are not; see Issues.
 

@@ -10,7 +10,7 @@
       "pageNodeId": "6382:52",
       "metadataFrameId": "6387:94",
       "url": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6382-52",
-      "extractedAt": "2026-10-15",
+      "extractedAt": "2026-12-07",
       "variantCount": 24,
       "defaultVariant": "Checked=false, State=enabled, Size=large",
       "extractionNote": "One component set, all 24 variants walked (Checked x State x Size = 3 x 4 x 2, complete). extract-structure.js was run unchanged with a slicer appended to keep each response under the size cap (part 0 = API, base and token lists; deltas fetched in chunks). The nested Icon's glyph colour sits on the instance's vector region, so it was read with a targeted probe. No on-page subcomponents; the Icon set (2046:15010) is local to the file. The component set has no description."
@@ -46,12 +46,12 @@
     "size": {
       "type": "enum",
       "figmaName": "Size",
-      "values": ["medium", "large"],
+      "values": ["small", "large"],
       "default": "large",
       "controls": ["box", "mark"],
       "intent": {
         "large": "The default, and the right choice wherever the checkbox stands on its own.",
-        "medium": "For dense lists and table rows. The target does not shrink with it, so the control is no harder to hit."
+        "small": "For dense lists and table rows. The target does not shrink with it, so the control is no harder to hit."
       }
     },
     "hasLabel": {
@@ -112,8 +112,8 @@
       "kind": "container",
       "role": "The square itself, carrying the border at every state and the fill once checked. The mark sits inside it rather than replacing it.",
       "layout": { "direction": "horizontal", "gap": "space/none", "padding": "space/none", "align": "center / center" },
-      "size": "control/xs (large) · control/icon-sm (medium)",
-      "radius": "radius/element-sm (large) · radius/xs (medium)",
+      "size": "control/xs (large) · control/icon-sm (small)",
+      "radius": "radius/element-sm (large) · radius/xs (small)",
       "paint": {
         "stroke": { "color": "see variants.checkedState", "width": "stroke/thick", "align": "inside" },
         "fill": "none when Checked=false; see variants.checkedState otherwise"
@@ -125,7 +125,7 @@
       "ref": "Icon",
       "visibleWhen": "checked = true | indeterminate",
       "glyph": { "true": "check-mark", "indeterminate": "remove", "family": "rounded (pinned)" },
-      "size": "Icon Size=medium (large box) · Icon Size=small scaled to fit (medium box, see issues)",
+      "size": "Icon Size=medium (large box) · Icon Size=small scaled to fit (small box, see issues)",
       "color": "foreground/on-strong; foreground/disabled when state = disabled. As a font glyph this is the colour the box sets for its content (currentColor), not an Icon property."
     },
     {
@@ -144,7 +144,7 @@
       "axis": "size",
       "base": "large",
       "table": [
-        { "size": "medium", "box.size": "control/icon-sm", "box.radius": "radius/xs", "box.measuredSizePx": 16, "mark.icon": "Icon Size=small, scaled (unbound)", "mark.measuredSizePx": 12, "figmaNode": "6384:141" },
+        { "size": "small", "box.size": "control/icon-sm", "box.radius": "radius/xs", "box.measuredSizePx": 16, "mark.icon": "Icon Size=small, scaled (unbound)", "mark.measuredSizePx": 12, "figmaNode": "6384:141" },
         { "size": "large", "box.size": "control/xs", "box.radius": "radius/element-sm", "box.measuredSizePx": 24, "mark.icon": "Icon Size=medium", "mark.measuredSizePx": 20, "figmaNode": "6384:57" }
       ],
       "_note2": "The touch target (control/target-min), stroke (stroke/thick) and label (label/medium) are the same at both sizes. Root measures 75 x 40 with the sample label at both sizes."
@@ -177,7 +177,7 @@
       "key": "a469ac1cf34202af3e094593468d9ef20a37a703",
       "remote": false,
       "usedAt": ["mark"],
-      "pinned": { "Size": "medium (large box) / small (medium box)", "Framed": "false", "Name": "Check Mark / Remove, Style=rounded" },
+      "pinned": { "Size": "small (large box) / small (small box)", "Framed": "false", "Name": "Check Mark / Remove, Style=rounded" },
       "delivery": "Font glyphs from packages/icons: check-mark and remove, both present in codepoints.json and not rejected. Rounded family."
     }
   ],
@@ -241,11 +241,11 @@
   ],
   "layoutTheming": [
     { "property": "Touch target", "type": "40×40, fixed", "description": "Does not change with Size. Both sizes centre their box inside the same 40 square, so a column of mixed sizes still aligns and every control keeps the same target regardless of how small its box is." },
-    { "property": "Box", "type": "24 at large, 16 at medium", "description": "control/xs at large and control/icon-sm at medium, with a 2px stroke at both. Radius is radius/element-sm at large and radius/xs at medium, so the corner softens in proportion rather than holding one value." },
-    { "property": "Mark", "type": "20 at large, 12 at medium", "description": "An Icon at Size=medium for the large box and Size=small for the medium one. It sits inside the box rather than replacing its fill, and is present only when Checked is true or indeterminate." },
+    { "property": "Box", "type": "24 at large, 16 at small", "description": "control/xs at large and control/icon-sm at small, with a 2px stroke at both. Radius is radius/element-sm at large and radius/xs at small, so the corner softens in proportion rather than holding one value." },
+    { "property": "Mark", "type": "20 at large, 12 at small", "description": "An Icon at Size=medium for the large box and Size=small for the small one. It sits inside the box rather than replacing its fill, and is present only when Checked is true or indeterminate." },
     { "property": "Focus ring", "type": "Matches the box", "description": "A second stroke bound to border/focus, carried on a frame the same size as the box rather than outside it, so gaining focus does not change the control's footprint or shift anything beside it." },
     { "property": "Gap", "type": "0, space/none", "description": "The label sits directly against the target with nothing between them. The 40 square supplies the visual gap on its own, because the box is only 24 or 16 and sits centred inside it." },
-    { "property": "Label", "type": "14px at both sizes", "description": "label/medium at large and medium alike. Size moves the box and the mark and never the text, so the label stays at full legibility in the denser option." }
+    { "property": "Label", "type": "14px at both sizes", "description": "label/medium at large and small alike. Size moves the box and the mark and never the text, so the label stays at full legibility in the denser option." }
   ],
   "visualReference": {
     "page": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6382-52",
@@ -258,7 +258,7 @@
       "checked=true, hover": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6384-66",
       "checked=true, focus": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6384-74",
       "checked=true, disabled": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6384-83",
-      "size=medium, checked=true": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6384-141"
+      "size=small, checked=true": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=6384-141"
     }
   },
   "issues": [
@@ -280,7 +280,7 @@
     {
       "severity": "warn",
       "source": "structure · tokens",
-      "detail": "The medium mark is the Icon at Size=small scaled down to fit the medium box (measured 12, against the Icon's own 16), with its size bindings removed. No control/icon token matches that size, so the medium mark is the one unbound dimension in the set. The metadata's 'Size=small for the medium one' is right about the variant but not the rendered size."
+      "detail": "The small mark is the Icon at Size=small scaled down to fit the small box (measured 12, against the Icon's own 16), with its size bindings removed. No control/icon token matches that size, so the small mark is the one unbound dimension in the set. The metadata's 'Size=small for the small one' is right about the variant but not the rendered size."
     },
     {
       "severity": "note",

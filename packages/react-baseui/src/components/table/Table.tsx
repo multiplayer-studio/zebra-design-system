@@ -689,7 +689,7 @@ export const Table = React.forwardRef<HTMLDivElement, TableProps>(function Table
             <tr ref={headRow}>
               {selectable ? (
                 <th scope="col" className="zds-table__th zds-table__select" data-select="" data-frozen={edgeFrozen ? "" : undefined} style={edgeStyle}>
-                  <Checkbox size="medium" aria-label={selectAllLabel}
+                  <Checkbox size="small" aria-label={selectAllLabel}
                     checked={enabledShown.length > 0 && selectedShown === enabledShown.length}
                     indeterminate={selectedShown > 0 && selectedShown < enabledShown.length}
                     disabled={enabledShown.length === 0} onCheckedChange={toggleAll} />
@@ -747,7 +747,7 @@ export const Table = React.forwardRef<HTMLDivElement, TableProps>(function Table
                   data-clickable={clickable || undefined} onClick={clickable ? () => onRowClick!(r) : undefined}>
                   {selectable ? (
                     <td className="zds-table__td zds-table__select" data-frozen={edgeFrozen ? "" : undefined} style={edgeStyle} onClick={(e) => e.stopPropagation()}>
-                      <Checkbox size="medium" aria-label={`${selectRowLabel}: ${rowName(r)}`} checked={isSelected(r)} disabled={!actionable}
+                      <Checkbox size="small" aria-label={`${selectRowLabel}: ${rowName(r)}`} checked={isSelected(r)} disabled={!actionable}
                         onCheckedChange={() => actionable && setSelection([r], !isSelected(r))} />
                     </td>
                   ) : null}

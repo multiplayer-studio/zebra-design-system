@@ -32,8 +32,8 @@ describe("zeta-radio-button (spec)", () => {
   });
 
   describe("Dimensions", () => {
-    it("draws a control/icon-sm ring with an 8px dot at medium, control/xs with 12px at large, in a 40px target", async () => {
-      const el = await fixture<ZetaRadioButton>(html`<zeta-radio-button size="medium" checked>Option</zeta-radio-button>`);
+    it("draws a control/icon-sm ring with an 8px dot at small, control/xs with 12px at large, in a 40px target", async () => {
+      const el = await fixture<ZetaRadioButton>(html`<zeta-radio-button size="small" checked>Option</zeta-radio-button>`);
       await expect(`${ring(el).getBoundingClientRect().width}px`).to.equal(v(el, "--control-icon-sm"));
       await expect(dot(el).getBoundingClientRect().width).to.equal(8);
       await expect(`${ring(el).getBoundingClientRect().width + parseFloat(getComputedStyle(ring(el)).marginLeft) * 2}px`).to.equal(

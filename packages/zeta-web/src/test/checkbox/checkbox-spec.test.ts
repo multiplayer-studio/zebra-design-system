@@ -39,7 +39,7 @@ describe("zeta-checkbox (spec)", () => {
   });
 
   describe("Dimensions", () => {
-    it("centres a control/icon-sm box at medium and control/xs at large in a control/target-min target", async () => {
+    it("centres a control/icon-sm box at small and control/xs at large in a control/target-min target", async () => {
       await expect(`${box().getBoundingClientRect().width}px`).to.equal(v(el, "--control-icon-sm"));
       await expect(`${el.getBoundingClientRect().height}px`).to.equal(v(el, "--control-target-min"));
       el.size = "large";
@@ -48,7 +48,7 @@ describe("zeta-checkbox (spec)", () => {
       await expect(`${el.getBoundingClientRect().height}px`).to.equal(v(el, "--control-target-min"));
     });
 
-    it("rounds by radius/xs at medium and radius/element-sm at large", async () => {
+    it("rounds by radius/xs at small and radius/element-sm at large", async () => {
       await expect(getComputedStyle(box()).borderTopLeftRadius).to.equal(v(el, "--radius-xs"));
       el.size = "large";
       await elementUpdated(el);

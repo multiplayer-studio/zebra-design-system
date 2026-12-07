@@ -7,7 +7,7 @@ import type { ZetaInputType } from "../../mixins/form-field.js";
 
 /** Radio buttons are used for mutually exclusive choices, not for multiple choices. Only one radio button can be selected at a time. When a user chooses a new item, the previous choice is automatically deselected.
  *
- * The ring is 16px at medium and 24px at large, inside a 40px target. The label is the default slot; leave it empty
+ * The ring is 16px at small and 24px at large, inside a 40px target. The label is the default slot; leave it empty
  * only when the option is named some other way, such as aria-label.
  *
  * @slot - The label.

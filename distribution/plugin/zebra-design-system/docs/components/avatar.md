@@ -8,10 +8,10 @@
 
 | Prop | Type | Default | Values | Notes |
 |---|---|---|---|---|
-| `size` | enum | `xxxsmall` | `xxxsmall` `xxsmall` `xsmall` `small` `medium` `large` `xlarge` `xxlarge` `xxxlarge` |  |
-| `showClose` | boolean | `true` |  |  |
+| `size` | enum | `medium` | `xxxsmall` `xxsmall` `xsmall` `small` `medium` `large` `xlarge` `xxlarge` `xxxlarge` |  |
+| `showClose` | boolean | `false` |  |  |
 | `showStatus` | boolean | `true` |  |  |
-| `showRing` | boolean | `true` |  |  |
+| `showRing` | boolean | `false` |  |  |
 
 ## When and how to use
 

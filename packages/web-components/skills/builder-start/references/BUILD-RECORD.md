@@ -92,7 +92,7 @@ adds its own rules after these. See `COMPANION.md` beside this file.
 | Design System | This repo | Import | Notes |
 |---|---|---|---|
 | Button | `<AppButton>` | `src/ui/Button` | flavour primary → `variant="contained"`; size medium → `size="md"` |
-| Dialog | `<Modal>` | `src/ui/Modal` | no flavour icon; pass `icon` |
+| Dialog | `<Modal>` | `src/ui/Modal` | pass `icon` for the leading icon |
 | Segmented Control | no match | | |
 
 ## Tokens

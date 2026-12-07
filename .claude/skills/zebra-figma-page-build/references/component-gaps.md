@@ -6,7 +6,6 @@ finds a new one, and remove a row when the component gains the option.
 
 | Component | Figma does | React can't | Page workaround |
 |---|---|---|---|
-| Dialog | Turns off the header's leading icon (`showLeadingIcon` on the nested header) | Always draws the flavour icon, inline-styled | `.xx-dialog .zds-dialog__icon{display:none!important}` |
 | Global Header | Turns off User Profile | Always draws the account group | `.xx-header .zds-global-header__account-group{display:none}` |
 | Global Header | Draws a bottom border | Has no bottom border | `.xx-header{border-block-end:var(--stroke-thin) solid var(--border-default)}` |
 | Global Header | 52px tall | 57px (medium icon button plus padding) | None; ~5px taller |

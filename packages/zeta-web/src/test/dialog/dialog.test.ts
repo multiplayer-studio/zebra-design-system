@@ -1,5 +1,5 @@
 import { assert, fixture, html, expect, unsafeStatic, elementUpdated } from "@open-wc/testing";
-import { ZetaDialog, type DialogFlavor } from "../../components/dialog/dialog.js";
+import { ZetaDialog } from "../../components/dialog/dialog.js";
 import "../../components/dialog/dialog.js";
 import { contrastTest } from "../accessibility-utils/accessibility-test-runner.js";
 import "../../index.css";
@@ -7,13 +7,12 @@ import sinon from "sinon";
 import { MouseActions, getCssVarColorValue } from "../utils.js";
 import { emulateMedia } from "@web/test-runner-commands";
 
-const flavors = ["default", "info", "success", "warning", "error"];
 const confirmButtonFlavors = ["primary", "positive", "negative"];
 
 describe("zeta-dialog", () => {
   let subject: ZetaDialog;
   const createComponent = (
-    template = `<zeta-dialog id="dialog1" title="Dialog title" flavor="default" initialOpen>
+    template = `<zeta-dialog id="dialog1" title="Dialog title" initialOpen>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
           <zeta-icon slot="icon">block</zeta-icon>
           <zeta-button slot="confirm">Button</zeta-button>
@@ -31,18 +30,6 @@ describe("zeta-dialog", () => {
     subject = await createComponent();
   });
 
-  const createFlavoredDialog = async (subject: ZetaDialog, flavor: DialogFlavor = "default") => {
-    subject.remove();
-    await elementUpdated(subject);
-    return await createComponent(`<zeta-dialog id="dialog1" title="Dialog title" flavor=${flavor} initialOpen>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
-          <zeta-icon slot="icon">block</zeta-icon>
-          <zeta-button slot="confirm">Button</zeta-button>
-          <zeta-button slot="cancel">Button</zeta-button>
-          <zeta-button slot="other">Button</zeta-button>
-        </zeta-dialog>`);
-  };
-
   describe("Accessibility", () => {
     //Remove the theme and contrast stylesheets after each test
     afterEach(() => {
@@ -50,21 +37,15 @@ describe("zeta-dialog", () => {
       document.getElementById("contrast-mode")?.remove();
     });
 
-    flavors.map(flavor => {
-      it(`meets contrast requirements for the ${flavor} flavor`, async () => {
-        subject = await createFlavoredDialog(subject, flavor as DialogFlavor);
-        await elementUpdated(subject);
-        // Check color contrast between text and background
-        const dialogEl = subject.shadowRoot?.querySelector("dialog");
-        if (dialogEl) {
-          await contrastTest(`Dialog ${flavor} `, dialogEl, dialogEl);
-        }
-      });
-      it(`meets aria requirements for the ${flavor} flavor`, async () => {
-        subject = await createFlavoredDialog(subject, flavor as DialogFlavor);
-        await expect(subject).to.be.accessible();
-        await expect(subject).shadowDom.to.be.accessible();
-      });
+    it("meets contrast requirements", async () => {
+      const dialogEl = subject.shadowRoot?.querySelector("dialog");
+      if (dialogEl) {
+        await contrastTest("Dialog", dialogEl, dialogEl);
+      }
+    });
+    it("meets aria requirements", async () => {
+      await expect(subject).to.be.accessible();
+      await expect(subject).shadowDom.to.be.accessible();
     });
   });
 
@@ -123,20 +104,32 @@ describe("zeta-dialog", () => {
       expect(el.open).to.be.true;
     });
 
-    it("renders an icon", async () => {
-      const icon = subject.shadowRoot?.querySelector("zeta-icon");
+    it("hides the leading icon by default and shows block when showLeadingIcon is on", async () => {
+      expect(subject.shadowRoot?.querySelector('[part="header-icon"]')).to.not.exist;
+      subject.showLeadingIcon = true;
+      await elementUpdated(subject);
+      const icon = subject.shadowRoot?.querySelector('[part="header-icon"]') as HTMLElement & { name: string };
       expect(icon).to.exist;
-      await expect(icon?.name).to.equal("block");
+      await expect(icon.name).to.equal("block");
     });
 
-    it("renders the correct icon for each flavor", async () => {
-      for (const flavor of flavors) {
-        subject = await createFlavoredDialog(subject, flavor as DialogFlavor);
-        await elementUpdated(subject);
-        const icon = subject.shadowRoot?.querySelector("zeta-icon");
-        const expectedIcon = flavor === "success" ? "verified" : flavor === "default" ? "block" : flavor;
-        await expect(icon?.name).to.equal(expectedIcon);
-      }
+    it("shows the glyph named by leadingIcon", async () => {
+      subject.showLeadingIcon = true;
+      subject.leadingIcon = "warning";
+      await elementUpdated(subject);
+      const icon = subject.shadowRoot?.querySelector('[part="header-icon"]') as HTMLElement & { name: string };
+      await expect(icon.name).to.equal("warning");
+    });
+
+    it("wraps a long title and keeps the close button on its first line", async () => {
+      subject.title = "Delete the Q3 regional sales forecast project and everything that has been shared from it?";
+      await elementUpdated(subject);
+      const h1 = subject.shadowRoot?.querySelector("header h1") as HTMLElement;
+      const close = subject.shadowRoot?.querySelector(".close") as HTMLElement;
+      const line = parseFloat(getComputedStyle(h1).lineHeight);
+      expect(h1.getBoundingClientRect().height).to.be.greaterThan(line * 1.5);
+      await expect(close.getBoundingClientRect().top).to.equal(h1.getBoundingClientRect().top);
+      await expect(close.getBoundingClientRect().height).to.equal(line);
     });
 
     it("renders the title in the header slot", () => {
@@ -161,16 +154,6 @@ describe("zeta-dialog", () => {
       const otherButton = subject.querySelector('zeta-button[slot="other"]');
       expect(otherButton).to.exist;
       expect(otherButton?.textContent).to.include("Button");
-    });
-
-    it("truncates the label when text is longer than button width", async () => {
-      const headerH1 = subject.shadowRoot?.querySelector("header h1");
-      expect(headerH1).to.exist;
-      headerH1!.textContent = "This title is very long and should be truncated well before it reaches the close button";
-      await elementUpdated(subject);
-      expect((headerH1 as HTMLElement).offsetWidth).to.be.lessThan((headerH1 as HTMLElement).scrollWidth);
-      await expect(getComputedStyle(headerH1 as HTMLElement).textOverflow).to.equal("ellipsis");
-      await expect(getComputedStyle(headerH1 as HTMLElement).overflow).to.equal("hidden");
     });
   });
 
@@ -252,14 +235,12 @@ describe("zeta-dialog", () => {
       await expect(scrim.matches(":popover-open")).to.equal(false);
     });
 
-    it("keeps every flavour's glyph foreground/primary; flavour changes only the glyph", async () => {
-      for (const flavor of flavors) {
-        subject = await createFlavoredDialog(subject, flavor as DialogFlavor);
-        await elementUpdated(subject);
-        const icon = subject.shadowRoot?.querySelector("zeta-icon");
-        expect(icon).to.exist;
-        await expect(getComputedStyle(icon!).color).to.equal(getCssVarColorValue(subject, "--foreground-primary"));
-      }
+    it("draws the leading glyph in foreground/primary", async () => {
+      subject.showLeadingIcon = true;
+      await elementUpdated(subject);
+      const icon = subject.shadowRoot?.querySelector('[part="header-icon"]');
+      expect(icon).to.exist;
+      await expect(getComputedStyle(icon!).color).to.equal(getCssVarColorValue(subject, "--foreground-primary"));
     });
 
     it("sets the title in title/large and the body in body/medium", async () => {

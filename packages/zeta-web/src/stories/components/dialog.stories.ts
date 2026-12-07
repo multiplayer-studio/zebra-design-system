@@ -9,7 +9,6 @@ const meta: Meta<
     confirm: string;
     cancel: string;
     other: string;
-    flavor: "info" | "success" | "warning" | "error" | "default";
     confirmButtonFlavor: "primary" | "positive" | "negative";
     showLeadingIcon: boolean;
     leadingIcon: string;
@@ -29,13 +28,12 @@ const meta: Meta<
     confirm: "Button",
     cancel: "Button",
     other: "Button",
-    flavor: "default",
     confirmButtonFlavor: "primary",
     onOpen: fn(),
     onClose: fn(),
     onCancel: fn(),
     closeOnBarrierClicked: true,
-    showLeadingIcon: true
+    showLeadingIcon: false
   },
   argTypes: {
     initialOpen: {
@@ -43,10 +41,6 @@ const meta: Meta<
     },
     open: {
       table: { disable: true }
-    },
-    flavor: {
-      options: ["default", "info", "success", "warning", "error"],
-      control: { type: "select" }
     },
     confirmButtonFlavor: {
       options: ["primary", "positive", "negative"],
@@ -84,7 +78,6 @@ export const Dialog: StoryObj = {
           .rounded=${args.rounded}
           .initialOpen=${true}
           .title=${args.title}
-          .flavor=${args.flavor}
           .confirmButtonFlavor=${args.confirmButtonFlavor}
           .showLeadingIcon=${args.showLeadingIcon}
           .leadingIcon=${args.leadingIcon}
@@ -133,7 +126,6 @@ export const DialogOpen: StoryObj = {
           id="dialog1"
           .rounded=${args.rounded}
           .title=${args.title}
-          .flavor=${args.flavor}
           .confirmButtonFlavor=${args.confirmButtonFlavor}
           .showLeadingIcon=${args.showLeadingIcon}
           .leadingIcon=${args.leadingIcon}

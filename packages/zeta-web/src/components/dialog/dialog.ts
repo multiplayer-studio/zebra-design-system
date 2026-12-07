@@ -7,15 +7,14 @@ import type { ZetaIconName } from "../../icons.js";
 import { Contourable, Popup } from "../../mixins/mixins.js";
 import "../scrim/scrim.js";
 
-export type DialogFlavor = "default" | "info" | "success" | "warning" | "error";
 
 /*
  * TODO: dialog Autofocus.
  */
-/** A modal message that interrupts the current task until the user responds or dismisses it. The header carries the
- * flavour's glyph and the title, the body holds the message, and the footer offers up to three actions: a text action
+/** A modal message that interrupts the current task until the user responds or dismisses it. The header carries an
+ * optional leading glyph and the title, the body holds the message, and the footer offers up to three actions: a text action
  * on the left, and an outline-subtle and a primary action on the right. With no actions slotted, the footer is
- * removed, leaving an informational dialog with nothing to decide. `flavor` changes only the header glyph.
+ * removed, leaving an informational dialog with nothing to decide. A long title wraps.
  *
  * The dialog can be shown either as a modal or non-modal dialog. Modal is recommended for most uses.
  * To show the dialog, call `showModal()` or `show()` method:
@@ -67,22 +66,6 @@ export class ZetaDialog extends Contourable(Popup(LitElement)) {
     this.hide(submitter.getAttribute("value") ?? this.returnValue);
   };
 
-  //Changes the icon based on the dialog flavor
-  private getHeaderIconName(): "verified" | "warning" | "error" | "block" | "info" {
-    switch (this.flavor) {
-      case "info":
-        return "info";
-      case "success":
-        return "verified";
-      case "warning":
-        return "warning";
-      case "error":
-        return "error";
-      default:
-        return "block";
-    }
-  }
-
   private _title: string = "";
   /** Title of the dialog. */
   @property({ type: String })
@@ -103,31 +86,15 @@ export class ZetaDialog extends Contourable(Popup(LitElement)) {
   /** Whether the modal is initially open. */
   @property({ type: Boolean }) initialOpen: boolean = false;
 
-  /** Whether to show a leading icon in the header. */
-  @property({ type: Boolean }) showLeadingIcon: boolean = true;
+  /** Whether to show a leading icon in the header. Off by default. */
+  @property({ type: Boolean }) showLeadingIcon: boolean = false;
 
   /** Shows the close button in the header (spec: _Dialog Header, showClose). Hide it only when the dialog must be
    * answered through its actions. */
   @property({ type: Boolean }) showClose: boolean = true;
 
-  /** Icon to display in the header. Initial value is undefined. */
-  @property({ type: String }) leadingIcon?: ZetaIconName = undefined;
-
-  /**
-   * What type of dialog box to show.
-   * This will change the icon and icon colour shown in the header.
-   *
-   * Possible values are:
-   * - `default`: Shows black block icon.
-   * - `info`: Shows purple info icon.
-   * - `success`: Shows green verified icon.
-   * - `warning`: Shows yellow warning icon.
-   * - `error`: Shows red error icon.
-   *
-   * @type {DialogFlavor}
-   * @defaultValue 'default'
-   */
-  @property({ type: String, reflect: true }) flavor: DialogFlavor = "default";
+  /** Icon to display in the header while `showLeadingIcon` is on. */
+  @property({ type: String }) leadingIcon: ZetaIconName = "block";
 
   /**
    * Colour of the confirm button.
@@ -179,7 +146,7 @@ export class ZetaDialog extends Contourable(Popup(LitElement)) {
       <zeta-scrim popover="manual" tone="scrim"></zeta-scrim>
       <dialog .returnValue=${this.returnValue} id=${this.id} ?open=${this.initialOpen} part="dialog">
         <header part="header">
-          ${this.showLeadingIcon ? html`<zeta-icon part="header-icon" .rounded=${this.rounded} name=${this.leadingIcon ?? this.getHeaderIconName()}></zeta-icon>` : ""}
+          ${this.showLeadingIcon ? html`<zeta-icon part="header-icon" .rounded=${this.rounded} name=${this.leadingIcon}></zeta-icon>` : ""}
           <h1>${this._title}</h1>
           ${
             this.showClose

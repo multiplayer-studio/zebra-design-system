@@ -161,7 +161,7 @@ Interaction states such as hover, pressed and focus are CSS states, never props,
 |---|---|---|
 | Card (Heading, Body, Image, Footer, Collapsible Card) | composition of parts, `shape` | `specs/card` |
 | Accordion | `selectable`, `rounded`, `inCard`, `items` | `specs/accordion` |
-| Dialog | `flavour` default/error/info/success/warning, `shape`, `showFooter` | `specs/dialog` |
+| Dialog | `shape`, `showFooter`, `showLeadingIcon` + `leadingIcon` (off by default) | `specs/dialog` |
 | Table | `hasControl`, `hasFooter`, `shape` | `specs/table` |
 | Divider | `orientation` | `specs/divider` |
 | Scrollbar | `orientation`, `value` and `size` (0–1, code-only); presentational — the scrolling region owns behaviour | `specs/scrollbar` |

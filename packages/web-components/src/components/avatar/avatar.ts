@@ -55,7 +55,7 @@ export class ZdsAvatar extends LitElement {
   static styles = styles;
 
   /** Fits the avatar to its context. Nine steps, xxxsmall to xxxlarge. */
-  @property({ type: String, reflect: true }) size: AvatarSize = "xxxsmall";
+  @property({ type: String, reflect: true }) size: AvatarSize = "medium";
 
   /**
    * What fills the circle. Figma models this as a swap on a nested instance
@@ -84,7 +84,7 @@ export class ZdsAvatar extends LitElement {
   @property({ type: String }) icon: IconName | null = null;
 
   /** Shows a dismiss badge pinned to the top-right corner. */
-  @property({ type: Boolean, attribute: "show-close", reflect: true }) showClose = true;
+  @property({ type: Boolean, attribute: "show-close", reflect: true }) showClose = false;
 
   /** Accessible name for the dismiss badge. Defaults to `Remove ${alt}`, or "Remove" with no `alt`. */
   @property({ type: String, attribute: "close-label" }) closeLabel: string | null = null;
@@ -105,7 +105,7 @@ export class ZdsAvatar extends LitElement {
   @property({ type: String, attribute: "status-label" }) statusLabel: string | null = null;
 
   /** Shows a border/default outline ring around the avatar. */
-  @property({ type: Boolean, attribute: "show-ring", reflect: true }) showRing = true;
+  @property({ type: Boolean, attribute: "show-ring", reflect: true }) showRing = false;
 
   // Every state but "icon" has its own verified glyph in the font, confirmed
   // by resolving each status's icon swap to its parent component set (not

@@ -8,8 +8,7 @@
 
 | Prop | Type | Default | Values | Notes |
 |---|---|---|---|---|
-| `flavour` | enum | `default` | `default` `error` `info` `success` `warning` |  |
-| `shape` | enum | `round` | `round` `sharp` |  |
+| `shape` | enum | `rounded` | `rounded` `sharp` |  |
 | `showFooter` | boolean | `true` |  |  |
 | `body` | slot |  |  |  |
 
@@ -47,7 +46,7 @@
 | Header padding and gap | Fixed | 12px on every side, 8px between the leading icon, title and close icon. |
 | Body padding | Fixed | 12px on three sides and 24px at the bottom, wider than the others to keep the footer’s buttons clear of the last line of content. |
 | Footer | Inherit width, fixed padding | Never holds it’s own width and fills the dialog rather than hugging, with 12px padding on every side. Its content is pushed to the two opposite ends rather than spaced evenly. |
-| Radius | Fixed per Shape | 0 for sharp, 6px for round. Chosen per dialog rather than inherited, and it sets the corner radius of every button in the footer as well. |
+| Radius | Fixed per Shape | 0 for sharp, 6px for rounded. Chosen per dialog rather than inherited, and it sets the corner radius of every button in the footer as well. |
 | Header icon colour | Fixed | Every Flavour value binds the leading icon to the same foreground/primary token. Flavour changes which glyph shows, never its colour. |
 
 ## Accessibility

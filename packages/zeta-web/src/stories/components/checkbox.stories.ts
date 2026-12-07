@@ -48,11 +48,11 @@ export const CheckboxWithLabel: StoryObj<ZetaCheckbox> = {
   render: Checkbox.render
 };
 
-/** Unchecked, checked and indeterminate, enabled and disabled, at medium and large. */
+/** Unchecked, checked and indeterminate, enabled and disabled, at small and large. */
 export const CheckboxStates: StoryObj<ZetaCheckbox> = {
   render: () =>
     html`<div style="display: grid; grid-template-columns: repeat(3, max-content); column-gap: var(--space-xl);">
-      ${(["medium", "large"] as const).map(size =>
+      ${(["small", "large"] as const).map(size =>
         [false, true].map(
           disabled => html`
             <zeta-checkbox size=${size} ?disabled=${disabled}>Off</zeta-checkbox>

@@ -70,7 +70,7 @@
 }
 
 /* ---- size ---------------------------------------------------------------- */
-.zds-checkbox[data-size="medium"] {
+.zds-checkbox[data-size="small"] {
   --zds-checkbox-box: var(--control-icon-sm);
   --zds-checkbox-radius: var(--radius-xs);
 }

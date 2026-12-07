@@ -3,7 +3,7 @@ import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import { Icon } from "../icon/Icon.js";
 import "./checkbox.css";
 
-export type CheckboxSize = "medium" | "large";
+export type CheckboxSize = "small" | "large";
 
 export interface CheckboxProps
   extends Omit<React.ComponentPropsWithoutRef<typeof BaseCheckbox.Root>, "className" | "children"> {
