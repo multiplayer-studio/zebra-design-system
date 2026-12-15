@@ -1,5 +1,13 @@
 # @zebra-design-system/zeta-web
 
+## 0.13.0
+
+### Minor Changes
+
+- 15fbb53: Carousel, built from `specs/carousel` in all three libraries. It shows a row of cards with one in focus at the centre, moved by swipe, mouse drag, pressing a side card or arrow keys, and it sizes to its container. Dot indicators and floating chevron buttons are each a switch, and both can sit outside the carousel.
+- 15fbb53: Companion Prompt, Ambient Prompt and their Prompt Wave, built from `specs/companion-prompt` and `specs/ambient-prompt` in all three libraries. Companion Prompt collects a typed or spoken message at the foot of the screen. Ambient Prompt lets a person talk or type to Companion over other content, and is locked to the Companion theme, Dark and the Gloved size unless overwritten. In Zeta Web, an icon in a `text-gradient` button no longer draws thickened.
+- 15fbb53: Suggestion Chip, built from `specs/suggestion-chip` in all three libraries. It is a chip that fires an action when pressed: a suggested prompt in a Companion conversation, an action Companion suggests, or a quick task. Its square corner shows where the action comes from.
+
 ## 0.12.1
 
 ### Patch Changes

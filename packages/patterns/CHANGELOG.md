@@ -1,5 +1,11 @@
 # @zebra-design-system/patterns
 
+## 0.6.0
+
+### Minor Changes
+
+- 2a76ebc: Adds the first whole-screen composition, Capture with the camera, and three blocks it is built from: Capture header, Viewfinder and Capture controls. It follows rule 1.131: the camera view fills the screen, with the header and controls over it. No rule is added or changed.
+
 ## 0.5.1
 
 ### Patch Changes
