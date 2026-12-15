@@ -1,131 +1,145 @@
-# Mapping an old design onto Zebra
+# Components and composition
 
-Every old part maps to exactly one of: a Zebra component (with variant and props), a local pattern component
-composed from Zebra components, or plain layout (auto-layout frames bound to tokens). Every old value maps to a
-Zebra variable or style. Build the table first, then build the screens from it.
+Every part in the blueprint becomes exactly one of three things: a Zebra component, a local pattern component
+composed from Zebra components, or plain layout (auto-layout frames bound to tokens). Decide each one here,
+before building. The token side is in [tokens.md](tokens.md).
 
-Write the table in your working notes as you read, one row per old part:
+Add the decision to the part's line in the blueprint:
 
-| Old part (name · where) | Zebra | Variant / props | Notes |
+| Part (name · where) | Zebra | Variant / props | Differences |
 |---|---|---|---|
-| Global Header (Desktop) · top | Global Header | Rounded=false · PlatformName "Zebra Nucleus Connector", SearchBar off, AppSwitcher off | old had no search |
-| Printer row · list | **Printer Card** (local) | Card base + Icon + Status Label | repeats ×6 → local component |
+| Global Header (Desktop) · top | Global Header | Rounded=true · PlatformName "Zebra Nucleus Connector", SearchBar off, AppSwitcher off | 56 tall, source 52 |
+| Printer row · list | **Printer Card** (local) | Card base + Icon + Status Label | repeats ×6 |
 
-## Components: match by role, then by variant
+## 1. Name the role, then find the component
 
-1. **Name the role** of the old part (navigation, page header, primary action, list row, status, empty state…),
-   not its old name. Old libraries name things differently ("Expanded Menu", "Web Nav").
-2. **Find the Zebra component for that role:** `node scripts/catalog.mjs --find <word>` (try two or three words).
-   Then read the real APIs — all candidates in one `catalog.mjs --api "<names>"` — before choosing variants:
-   the variant axes and property names (with their `#ids`) are what the build uses.
-3. **Pick the variant that reproduces the old look:** size by the old height (component-api gives each default
-   size), flavour by emphasis (filled primary → `primary`, bordered → `outline`, text-only → `text`), shape by
-   corner radius (square → `sharp`, small radius → `rounded`, pill → `full`), and the old state (hover, selected,
-   disabled) when the screen shows one.
-4. **Same-named sets:** the catalog may list two (e.g. Status Label on "Badges" and on its own page).
-   `--keys` and `--api` pick the one the repo's specs point at and say so on stderr; when no spec settles it,
-   compare both with `--api` and take the one with the fuller API. Say which you used.
-5. **Slots:** some Zebra components take content through native slots (Card base `Body`, Navigation Rail
-   `Menu Slot`, Global Header `Slot-Menu-Items`). Find the slot node inside the instance
-   (`inst.findOne(n => n.type === "SLOT" && n.name === "Body")`) and append Zebra instances or token-bound
-   frames into it. Never detach to get at the insides.
+1. **Name the part's role** in pattern words (header, rail, notice, toast, tag, filter chip, primary action),
+   not by its old layer name. Old libraries name things differently ("Expanded Menu", "Web Nav").
+2. **Look the role up in `patterns/zebra.md`.** It gives one of three answers:
+   - a component: use it;
+   - "No component. Compose it from …": build that recipe from the parts it names;
+   - "No component yet. Report it as a gap": compose the nearest thing from Zebra parts and list the gap.
+3. **Confirm it is published:** `node scripts/catalog.mjs --find <word>`. Same-named sets (Status Label on
+   "Badges" and on its own page) resolve from `specs/`; `--keys` and `--api` say which one they took.
 
-### When nothing in the library fits: reuse, then compose a local component
+A hand-drawn button, input, chip or divider is a failure even when it looks right. The audit lists a hand-made
+layer named like a library component as `stand-in`.
 
-First look in the target Rebuild section's Local components row: an earlier rebuild may already have composed the
-pattern (Wizard Header, Wizard Steps, Wizard Footer, Network List Item, Printer Summary, Printer Card in the
-Nucleus section). Reuse it, overriding fills or nested variants to match this source where they differ.
+## 2. Read the spec: it is the component's contract
 
+The spec is the component read out of Figma. Read it back the other way to place the component correctly:
 
-Make a **local pattern component** when an old part either repeats (≥2 uses across the screens) or is a
-recognisable block a product team would reuse (a printer row, a wizard footer, an option card). Rules:
+```
+node .claude/skills/zebra-figma-rebuild/scripts/spec-brief.mjs "Global Header,Button,Card base"
+node .claude/skills/zebra-figma-rebuild/scripts/catalog.mjs --api "Global Header,Button,Card base"
+```
 
-- Build it once with `figma.createComponent()` (variants with `combineAsVariants` when the old design shows
-  states such as default / hover / selected), from Zebra instances and token-bound auto-layout frames only.
+`spec-brief.mjs` prints what the spec says about using the component. `catalog.mjs --api` prints the Figma
+property names with their `#ids`, which is what `inst()` and `setProps()` take.
+
+| In the spec | In the rebuild |
+|---|---|
+| API: an `enum` prop | a variant axis. Pick the value whose intent row matches the source's part, not the one whose name sounds right |
+| API: a `boolean` prop | a boolean property. Set every one on purpose: a default left on adds a part the source doesn't have |
+| API: a `string` prop | a text property. Set it with `setProps`, never by editing `characters` inside the instance |
+| Content & slots: consumer owned | yours to fill: append Zebra instances or token-bound frames into the SLOT node |
+| Content & slots: parent owned | the component's own. Don't edit it, hide it only through its property |
+| Internal variations | reached only by swapping the nested instance. Swap it; don't detach |
+| Variants table | the size each option really is. Pick the size from the source's measured height |
+| Usage: Do and Don't | followed. A source that does a "Don't" is rebuilt the correct way and the change is listed |
+| Layout & theming intents | how it sizes. A width marked fixed on the master is often only how Figma draws it: set FILL where the source stretches it |
+| States, behaviour | a behaviour row that places a part elsewhere than the anatomy wins |
+| Issues | known gaps in the component. Don't work around one by detaching; list it |
+
+A component with no spec is built from `catalog.mjs --api` alone. Say so in the report.
+
+**Choosing the variant.** Size by the source's height against the spec's size table. Flavour by emphasis
+(filled primary, bordered, text only), using the flavour intent rows. State (hover, selected, disabled) only
+when the source screen shows that state. Shape from the screen, below.
+
+**What may be changed on an instance:** its properties, its slot content, a nested instance named under
+Internal variations, its mode, its horizontal sizing, and layer visibility only where the spec gives no
+property for that part. Nothing else. Never detach.
+
+## 3. Shape is set once for the screen
+
+Shape is decided at the screen and inherited (DESIGN.md §2). Figma has no inheritance, so the rebuild applies
+it by hand:
+
+1. Read the screen's shape from the source: square corners on its controls and containers mean `sharp`,
+   anything else `rounded`. Write it at the top of the blueprint.
+2. Build, then run `shapeAll(screen, "<shape>")` (helpers.js). It sets every instance's `Rounded` or `Shape`
+   property, slot content included.
+3. A pill (`Shape=full`) is a choice on a single element, such as one icon button. Use it only where the
+   source has a pill, and `shapeAll` leaves it alone.
+4. A second shape on one screen happens only where the source really mixes them. List it. The audit reports
+   the shape of each screen and flags the odd ones out as `shape-mixed`.
+5. A hand-composed container takes `radius/*` from the same decision: `radius/none` on a sharp screen.
+
+## 4. Slots
+
+Some components take content through native slots (Card base `Body`, Navigation Rail `Menu Slot`, Global
+Header `Slot-Menu-Items`). The spec's Content & slots table names each slot, who owns it and what toggle shows
+it. Find the slot node inside the instance
+(`inst.findOne(n => n.type === "SLOT" && n.name === "Body")`) and append Zebra instances or token-bound frames
+into it. Turn the slot's toggle on. Never detach to get at the insides.
+
+## 5. When nothing in the library fits: reuse, then compose
+
+First look in the target Rebuild section's Local components row: an earlier rebuild may already have composed
+the pattern (Wizard Header, Wizard Steps, Wizard Footer, Network List Item, Printer Summary, Printer Card in
+the Nucleus section). Reuse it, overriding fills or nested variants to match this source where they differ.
+
+Make a **local pattern component** when a part either repeats (two or more uses across the screens) or is a
+block a product team would reuse (a printer row, a wizard footer, an option card).
+
+- Check `patterns/compositions/organisms.md` first. If the block is one of the organisms there (dialog, sheet,
+  side panel, toast, notice and the rest), its slot table says which parts it must have and which are
+  optional. Build those slots, in that order.
+- Build it once with `figma.createComponent()` (variants with `combineAsVariants` when the source shows states
+  such as default, hover, selected), from Zebra instances and token-bound auto-layout frames only.
 - Name it by its role in the product, in Title Case ("Printer Card", "Wizard Footer"), never "Custom Button".
 - Expose what changes per use as component properties (TEXT for labels, BOOLEAN for optional parts,
-  INSTANCE_SWAP for icons), so the screens use instances with overrides, not copies. Exception: content placed
-  inside a library component's slot (e.g. Card base's Body) can't carry properties; override it per instance.
-- Place it in the **Local components** row of the rebuild (see layout.md) and use instances of it in the screens.
+  INSTANCE_SWAP for icons), so the screens use instances with overrides, not copies. Content inside a library
+  component's slot can't carry properties; override it per instance.
+- A state fill (hover, selected) covers the whole surface of the component, edge to edge. Inner buttons stay
+  transparent.
+- Place it in the **Local components** row (layout.md) and use instances of it in the screens.
 - A one-off block stays plain layout inside the screen. Don't componentise everything.
 
-A local component is never a stand-in for a library component that exists: a hand-drawn button, input or chip
-is a failure, even if it looks right.
+## 6. Layout
 
-### Icons
+- Auto-layout everywhere, in the source's own nesting, even where the source placed things by hand (`l: free`
+  in the read). Work out the rows and columns from the positions.
+- Sizing comes from the blueprint's `sz`: FILL where the source stretches, HUG where it wraps its content,
+  FIXED only where the source is fixed. Never set an instance's vertical sizing to HUG when its component has
+  a fixed height.
+- Only things that float are absolute: overlays, scrims, toasts, a badge on an avatar. The audit lists every
+  absolute layer (`absolute`) and every hand-placed frame (`free-layout`).
+- Layers are named by role ("Page header", "Printer list"), not "Frame 12" (`unnamed`).
+- No hidden layers are left behind (`hidden-layer`).
 
-Old icons map to Zebra glyphs by meaning, then by name: `catalog.mjs --find chevron`. Place them through Zebra's
-`Icon` component (or the icon slot of a component, e.g. Button's `Leading Icon`) and swap the glyph with
-`iconInto` / `icon` from helpers.js. Match the old icon's size with the Icon `Size` variant
-(xsmall 12 · small 16 · medium 20 · large 24). If no glyph means the same thing, use the closest and list it.
+## 7. Lines and dividers
 
-### Images and logos
+Every line the source draws comes across, in the same place. The blueprint lists them from the read's
+one-sided strokes and from `scan-dividers.js`: a header's bottom border, a rail's right border, a 1px rectangle
+between groups. Each becomes a Zebra **Divider** instance (horizontal or vertical, FILL along its length)
+placed where the line was. A library component that already draws the line (Navigation Rail's menu and footer
+dividers) doesn't need another. `parity.js` lists any that are lost (`missing-line`) or added (`extra-line`).
+
+## 8. Icons
+
+Old icons map to Zebra glyphs by meaning, then by name: `catalog.mjs --find chevron`. Place them through
+Zebra's `Icon` component (or the icon slot of a component, such as Button's `Leading Icon`) and swap the glyph
+with `iconInto` or `icon` from helpers.js. Match the old icon's size with the Icon `Size` variant. An icon's
+colour is its component's or its text's; where the source really paints one differently, the blueprint has the
+colour from the read. If no glyph means the same thing, use the closest and list it.
+
+## 9. Images and logos
 
 Product photos, avatars and illustrations are content, not system parts: copy the image fill from the source
 node with `imageFrom(source, target)` (same file, same hash, same crop). Logos: use the library's logo
 component when there is one (`catalog.mjs --find logo`); otherwise reuse the source image.
-
-## Tokens: match by role, not by hex
-
-The old file's variables come from other collections ("Semantics", "Platforms", "Typography Primative ").
-Never import or keep them. For each old value, ask what it is *for*, then take the Zebra **semantic** token for
-that role **whose light-mode colour matches the old one**. The role narrows the family; the colour picks the
-member. A white page background is `surface/section` (white), not `surface/page` (light grey), even though
-"page" sounds like the role: the rebuild should look like the original, and a page that turns grey is a visible
-change nobody asked for. Check a candidate's light value with `node scripts/catalog.mjs --find <name>` against
-`tokens/base/palette/light.json`, or by eye in the compare image.
-
-| Role | Zebra family | Examples |
-|---|---|---|
-| Page, card, section, overlay backgrounds | `surface/*` | section (white) · page (light grey) · card · subtle · overlay (dialogs, sheets, menus, popovers) · inverse · info/success/warning/error |
-| Text and icons | `foreground/*` | primary · secondary · tertiary · disabled · link · inverse · on-strong · success/warning/error/info |
-| Lines and outlines | `border/*` | subtle · default · strong · focus · disabled · status colours |
-| Anything you press | `interactive/<kind>/<part>/<state>` | kinds: primary, neutral, ghost, destructive, inverse… parts: background, border, foreground |
-| Status messages and badges | `feedback/<status>/*` | background/subtle · background/strong · foreground |
-| Selected rows, highlighted items | `selection/*` | background · border · text |
-| Dimming behind modals | `overlay/scrim` | |
-| Spacing (gap, padding) | `space/*` | 3xs 2 · 2xs 4 · xs 6 · sm 8 · md 12 · lg 16 · xl 24 · 2xl 32 · 3xl 40 … plus page, section, card, gutter |
-| Corner radius | `radius/*` | none · xs · sm · md · lg · xl · pill · element-sm/md · container |
-| Line weight | `stroke/*` | thin · base · thick · heavy |
-| Control and icon sizes | `control/*` | sm · md · lg · icon-sm/md/lg · target-min |
-| Shadows | effect styles | Shadow/xsmall · small · medium · large |
-
-### Lines and dividers
-
-Every line the old design draws comes across, in the same place. Read stroke sides as well as stroke colour:
-a header with a bottom-only border, a rail with a right-only border, a 1px rectangle between groups. Each
-becomes a Zebra **Divider** instance (horizontal or vertical, FILL along its length) placed where the line was:
-under the header in the screen's column, between the rail and the page in the row, between list groups. A
-library component that already draws the line (Navigation Rail's menu and footer dividers) doesn't need another.
-Missing dividers are easy to overlook and change the whole structure of a screen, so check for them in the
-compare image before calling a screen done.
-
-Read the exact names with `catalog.mjs --find <family>/`. Spacing: snap the old number to the nearest `space/*`
-step; if it sits between two, take the one that keeps the old alignment and note it. Palette and primitives
-variables are not for direct use: the audit flags them.
-
-**The published library can lag the file.** Builds can only bind published variables. If the repo's `tokens/`
-names a token the catalog doesn't have (e.g. `surface/overlay` before it's published), use the published name
-it replaces (`surface/dialog`), and tell the user to publish the library so the rebuild can be re-pointed.
-
-## Text styles: match size and weight, then role
-
-Every text node gets a Zebra text style; no free-floating font settings. For each old text: read its size,
-line height and weight (inventory and the frame read give them), then choose the Zebra style with the **same
-size and weight**. The Zebra ramp (size/line-height, weight):
-
-| Style | Size | Weight | Typical role |
-|---|---|---|---|
-| display/large · medium · small | 52/60 · 44/52 · 36/40 | Light | hero numbers, splash titles |
-| heading/large · medium · small | 32/36 · 28/32 · 24/28 | Regular | page and section titles |
-| title/large · medium · small | 20/24 · 16/20 · 12/16 | Medium | card titles, toolbar titles, group labels |
-| body/large · medium · small · xsmall | 20/24 · 16/24 · 14/18 · 12/16 | Regular | paragraphs, descriptions, meta |
-| label/large · medium · small | 16/24 · 14/20 · 12/16 | Medium | buttons, field labels, tabs, list primary text |
-| indicator/medium · small | 12/14 · 10/12 | Medium · Regular | badges, counters |
-
-When no style matches size and weight exactly, take the one closest in size *within the right role* (a 22px
-bold title becomes title/large, not heading/small) and list the change in the report — it's a visible
-difference the user should know about. Text colour is always a `foreground/*` token (or the component's own).
 
 ## Known mappings
 
@@ -140,6 +154,6 @@ Seed list from rebuilds already done in this system. Add a row whenever a rebuil
 | Status Label | Status Label | status by meaning (positive = "Ready") |
 | Divider | Divider | Orientation |
 | Printer list card (Nucleus) | local **Printer Card**: Card base (hasHeader/hasFooter off) with image, model (label/large), Status Label, serial (body/small) and Chevron Right in its Body slot | built in the Nucleus Rebuild section; override text and image per instance |
-| Stepper / wizard steps | Vertical Stepper + Step Card/Round | as in the Connect Printer rebuild |
-| Modal / Processing Modal | Dialog | over `overlay/scrim` |
-| Scrim | a frame filled with `overlay/scrim` | |
+| Stepper / wizard steps | Vertical Stepper + Step Card/Round | |
+| Modal / Processing Modal | Dialog | over a Scrim |
+| Scrim | Scrim | |

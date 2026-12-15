@@ -1,0 +1,35 @@
+import { Canvas, Meta, Description, ArgTypes, Title } from "@storybook/blocks";
+import * as AmbientPrompt from "./ambient-prompt.stories";
+
+<Meta of={AmbientPrompt} title="Ambient Prompt" />
+
+<Title />
+<Description of="zeta-ambient-prompt" />
+<Canvas of={AmbientPrompt.AmbientPrompt} />
+<ArgTypes of="zeta-ambient-prompt" />
+
+## Review
+
+<Canvas of={AmbientPrompt.Review} />
+
+## Listening
+
+<Canvas of={AmbientPrompt.Listening} />
+
+## Live
+
+<Canvas of={AmbientPrompt.Live} />
+
+## Reasoning
+
+<Canvas of={AmbientPrompt.Reasoning} />
+
+## Media actions
+
+<Canvas of={AmbientPrompt.MediaActions} />
+
+## Overwritten
+
+The prompt is locked to the Companion brand, the Dark theme and the Gloved breakpoint. Set `data-brand`, `data-theme` or `data-breakpoint` on the element to overwrite one. An empty value takes the page's.
+
+<Canvas of={AmbientPrompt.Overwritten} />

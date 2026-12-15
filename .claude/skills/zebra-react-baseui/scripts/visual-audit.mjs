@@ -291,7 +291,7 @@ const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, encoding: "utf8",
 process.stdout.write("tokens… ");
 // This package has no token script of its own; it runs the web-components one
 // with explicit in/out paths, exactly as its package.json does.
-run("node", [join(PKG, "../web-components/scripts/build-tokens-css.mjs"), join(PKG, "../../tokens"), join(PKG, "src/tokens")], PKG);
+run("node", [join(PKG, "../web-components/scripts/build-tokens-css.mjs"), join(PKG, "../../tokens"), join(PKG, "src/tokens"), "--attributes"], PKG);
 process.stdout.write("build… ");
 try {
   run(join(PKG, "node_modules/.bin/vite"), ["build", "--config", join(AUDIT, "vite.config.mjs")], PKG);

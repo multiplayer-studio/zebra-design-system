@@ -1,0 +1,665 @@
+{
+  "component": {
+    "name": "Companion Prompt",
+    "slug": "companion-prompt",
+    "source": {
+      "fileKey": "A3in3bDLtaiWWm64Frno2v",
+      "setId": "9394:887",
+      "key": "d6e6b7875666c2e28bc184a109dd53432bc26369",
+      "page": "Message Prompt",
+      "pageNodeId": "6649:196",
+      "metadataFrameId": "9404:1138",
+      "extractedAt": "2026-12-10",
+      "extractionNote": "Read from the Companion branch of the library file, over all 8 variants of the set and the one variant of Prompt Wave."
+    }
+  },
+  "summary": "Collects a typed or spoken message for Companion at the foot of the screen, edge to edge. State has 8 options that follow the conversation, from an empty field to typing, a reply in progress and voice capture. You author the placeholder and an optional helper line. Use Ambient Prompt to talk to Companion over other content, and Message Input for messages between people.",
+  "api": {
+    "state": {
+      "type": "enum",
+      "figmaName": "State",
+      "values": [
+        "default",
+        "active",
+        "typing",
+        "multiline",
+        "stop",
+        "listening",
+        "active-listening",
+        "transcribing"
+      ],
+      "default": "default",
+      "controls": [
+        "variant"
+      ],
+      "intent": {
+        "default": "Empty and not focused.",
+        "active": "Focused with nothing typed.",
+        "typing": "Text on one line, ready to send.",
+        "multiline": "Text that wraps onto more lines.",
+        "stop": "Companion is answering.",
+        "listening": "Voice capture is open.",
+        "active-listening": "Speech is being heard.",
+        "transcribing": "Speech is being turned into text."
+      }
+    },
+    "showHelperText": {
+      "type": "boolean",
+      "figmaName": "Helper Text#9398:0",
+      "default": true,
+      "controls": [
+        "helper"
+      ],
+      "intent": {
+        "true": "Shows the helper line under the controls.",
+        "false": "No helper line. The prompt is shorter."
+      }
+    },
+    "helperText": {
+      "type": "string",
+      "figmaName": "Helper#9398:9",
+      "default": "Companion is an AI system. Please verify all critical information with your supervisor",
+      "controls": [
+        "helper"
+      ],
+      "intent": "The words of the helper line."
+    }
+  },
+  "internalVariations": [],
+  "contentInputs": [
+    {
+      "part": "field",
+      "input": "placeholder",
+      "samples": [
+        "Okay Zebra..."
+      ]
+    },
+    {
+      "part": "field",
+      "input": "value",
+      "samples": [
+        "What is",
+        "Help analyze the recent trend in my sales and outl…"
+      ]
+    },
+    {
+      "part": "status",
+      "input": "label",
+      "samples": [
+        "Listening...",
+        "Transcribing..."
+      ]
+    }
+  ],
+  "anatomyNumbering": {
+    "1": "field",
+    "2": "controls",
+    "3": "helper"
+  },
+  "anatomy": [
+    {
+      "id": "root",
+      "kind": "container",
+      "layout": {
+        "direction": "vertical",
+        "padding": "space/lg",
+        "primaryAlign": "start; end in listening, active-listening and transcribing"
+      },
+      "sizing": {
+        "h": "fixed (measured 402Px, Figma only)",
+        "v": "hug, minimum 140Px (no token)"
+      },
+      "paint": {
+        "fill": "surface/subtle"
+      }
+    },
+    {
+      "id": "core",
+      "kind": "container",
+      "layout": {
+        "direction": "vertical",
+        "gap": "space/md"
+      },
+      "sizing": {
+        "h": "fill",
+        "v": "hug"
+      }
+    },
+    {
+      "id": "field",
+      "kind": "container",
+      "role": "The Companion mark, then the text. No border or surface of its own.",
+      "visibleWhen": "state in [default, active, typing, multiline, stop]",
+      "layout": {
+        "direction": "horizontal",
+        "gap": "space/3xs",
+        "padding": "space/md"
+      },
+      "sizing": {
+        "h": "fill",
+        "v": "hug, minimum control/lg"
+      },
+      "paint": {
+        "radius": "radius/md"
+      }
+    },
+    {
+      "id": "mark",
+      "kind": "instance",
+      "ref": "Icon",
+      "glyph": "companion",
+      "refVariant": "Size=medium, Framed=false",
+      "visibleWhen": "state in [default, stop]",
+      "sizing": "control/icon-md"
+    },
+    {
+      "id": "text",
+      "kind": "text",
+      "layout": {
+        "padding": {
+          "inline": "space/3xs"
+        }
+      },
+      "sizing": {
+        "h": "fill",
+        "v": "hug"
+      },
+      "text": {
+        "style": "body/medium",
+        "placeholder": "foreground/disabled",
+        "value": "foreground/primary"
+      },
+      "_note": "Placeholder in default, active and stop. Value in typing and multiline."
+    },
+    {
+      "id": "controls",
+      "kind": "container",
+      "role": "Add on the left. Microphone and send, stop or confirm on the right.",
+      "layout": {
+        "direction": "horizontal",
+        "primaryAlign": "space-between",
+        "counterAlign": "center"
+      },
+      "sizing": {
+        "h": "fill",
+        "v": "hug"
+      }
+    },
+    {
+      "id": "leading",
+      "kind": "instance",
+      "ref": "Icon Button",
+      "refVariant": "Icon Button Size=large, Shape=full, Flavour=text",
+      "glyph": "add; close in listening, active-listening and transcribing"
+    },
+    {
+      "id": "status",
+      "kind": "container",
+      "visibleWhen": "state in [listening, active-listening, transcribing]",
+      "layout": {
+        "direction": "horizontal",
+        "gap": "space/2xs",
+        "counterAlign": "center"
+      },
+      "text": {
+        "typography": "body/medium",
+        "color": "foreground/secondary"
+      },
+      "_note": "The label, then Prompt Wave in active-listening only."
+    },
+    {
+      "id": "wave",
+      "kind": "instance",
+      "ref": "Prompt Wave",
+      "refVariant": "Prompt=companion",
+      "visibleWhen": "state = active-listening"
+    },
+    {
+      "id": "trailing",
+      "kind": "container",
+      "layout": {
+        "direction": "horizontal",
+        "gap": "space/2xs",
+        "counterAlign": "center"
+      },
+      "sizing": {
+        "h": "hug",
+        "v": "hug"
+      }
+    },
+    {
+      "id": "microphone",
+      "kind": "instance",
+      "ref": "Icon Button",
+      "refVariant": "Icon Button Size=large, Shape=full, Flavour=text-gradient",
+      "glyph": "microphone",
+      "visibleWhen": "state in [default, active, typing, multiline, stop]"
+    },
+    {
+      "id": "send",
+      "kind": "instance",
+      "ref": "Icon Button",
+      "refVariant": "Icon Button Size=large, Shape=full, Flavour=text-gradient in active, Flavour=gradient in typing and multiline",
+      "glyph": "arrow-up",
+      "visibleWhen": "state in [active, typing, multiline]"
+    },
+    {
+      "id": "stop",
+      "kind": "instance",
+      "ref": "Icon Button",
+      "refVariant": "Icon Button Size=large, Shape=full, Flavour=gradient",
+      "glyph": "stop-circle",
+      "visibleWhen": "state = stop"
+    },
+    {
+      "id": "confirm",
+      "kind": "instance",
+      "ref": "Icon Button",
+      "refVariant": "Icon Button Size=large, Shape=full, Flavour=gradient",
+      "glyph": "check-mark",
+      "visibleWhen": "state in [listening, active-listening, transcribing]"
+    },
+    {
+      "id": "helper",
+      "kind": "text",
+      "role": "Optional line under the controls.",
+      "visibleWhen": "showHelperText",
+      "layout": {
+        "padding": {
+          "block": "space/2xs"
+        }
+      },
+      "sizing": {
+        "h": "fill",
+        "v": "hug"
+      },
+      "text": {
+        "typography": "body/xsmall",
+        "color": "foreground/disabled",
+        "align": "center"
+      }
+    }
+  ],
+  "variants": {
+    "axis": "state",
+    "base": "default",
+    "_note": "Heights are measured with the helper line on.",
+    "table": [
+      {
+        "state": "default",
+        "field": "mark, placeholder",
+        "leading": "add",
+        "trailing": "microphone",
+        "measuredHeightPx": 180
+      },
+      {
+        "state": "active",
+        "field": "placeholder",
+        "leading": "add",
+        "trailing": "microphone, send Flavour=text-gradient",
+        "measuredHeightPx": 180
+      },
+      {
+        "state": "typing",
+        "field": "value",
+        "leading": "add",
+        "trailing": "microphone, send Flavour=gradient",
+        "measuredHeightPx": 180
+      },
+      {
+        "state": "multiline",
+        "field": "value on two lines",
+        "leading": "add",
+        "trailing": "microphone, send Flavour=gradient",
+        "measuredHeightPx": 204
+      },
+      {
+        "state": "stop",
+        "field": "mark, placeholder",
+        "leading": "add",
+        "trailing": "microphone, stop",
+        "measuredHeightPx": 180
+      },
+      {
+        "state": "listening",
+        "field": "removed",
+        "leading": "close",
+        "status": "Listening...",
+        "trailing": "confirm",
+        "measuredHeightPx": 140
+      },
+      {
+        "state": "active-listening",
+        "field": "removed",
+        "leading": "close",
+        "status": "Listening..., Prompt Wave",
+        "trailing": "confirm",
+        "measuredHeightPx": 140
+      },
+      {
+        "state": "transcribing",
+        "field": "removed",
+        "leading": "close",
+        "status": "Transcribing...",
+        "trailing": "confirm",
+        "measuredHeightPx": 140
+      }
+    ]
+  },
+  "subcomponents": [
+    {
+      "name": "Prompt Wave",
+      "private": false,
+      "setId": "9393:1696",
+      "key": "e018d1252aa43e322914f993fedd8261682ad09d",
+      "api": {
+        "prompt": {
+          "type": "enum",
+          "figmaName": "Prompt",
+          "values": [
+            "companion"
+          ],
+          "default": "companion",
+          "controls": [
+            "variant"
+          ]
+        }
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "kind": "container",
+          "layout": {
+            "direction": "horizontal",
+            "gap": "space/3xs",
+            "counterAlign": "center"
+          },
+          "sizing": {
+            "h": "hug",
+            "v": "fixed, control/xs"
+          }
+        },
+        {
+          "id": "bar",
+          "kind": "shape",
+          "count": 15,
+          "sizing": {
+            "h": "fixed, space/3xs",
+            "v": "fixed"
+          },
+          "paint": {
+            "fill": "foreground/secondary",
+            "radius": "radius/pill"
+          },
+          "_note": "Three sample heights repeat across the bars, measured 7Px, 11Px and 17Px in a 24Px row. They are a still of the motion, not values."
+        }
+      ],
+      "behavior": [
+        {
+          "Type": "Wave motion",
+          "Description": "The bars mimic the sound pattern being dictated. 15 bars scale between 0.45 and 1.35 over 1.1s, ease-in-out, each 0.09s after the last. Still under reduced motion. No motion token."
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    "Icon Button",
+    "Icon",
+    "Prompt Wave"
+  ],
+  "tokens": {
+    "source": "tokens/ (see tokens/manifest.json)",
+    "color": [
+      "surface/subtle",
+      "foreground/primary",
+      "foreground/secondary",
+      "foreground/disabled"
+    ],
+    "dimension": [
+      "space/3xs",
+      "space/2xs",
+      "space/md",
+      "space/lg",
+      "control/xs",
+      "control/lg",
+      "control/icon-md",
+      "radius/md",
+      "radius/pill"
+    ],
+    "typography": [
+      "body/medium",
+      "body/xsmall"
+    ],
+    "glyphs": [
+      "companion",
+      "add",
+      "close",
+      "microphone",
+      "arrow-up",
+      "stop-circle",
+      "check-mark"
+    ],
+    "glyphNote": "All icons are font glyphs in the rounded family and take currentColor from their Icon Button. All exist in packages/icons/codepoints.json and none is retired.",
+    "themeAxes": "companion extension of palette (Light, Dark, AAA Light, AAA Dark), size (Desktop, Mobile, Tablet, Gloved, Condensed), typography (same modes as size)."
+  },
+  "states": [
+    {
+      "State": "default",
+      "Trigger": "Empty, not focused",
+      "Duration": "—",
+      "What changes": "Companion mark, placeholder at foreground/disabled, add and microphone."
+    },
+    {
+      "State": "active",
+      "Trigger": "Field focused, empty",
+      "Duration": "—",
+      "What changes": "The mark leaves. Send appears, not filled."
+    },
+    {
+      "State": "typing",
+      "Trigger": "Text on one line",
+      "Duration": "—",
+      "What changes": "Text at foreground/primary. Send takes the gradient flavour."
+    },
+    {
+      "State": "multiline",
+      "Trigger": "Text wraps",
+      "Duration": "—",
+      "What changes": "The field grows to 8 lines, then scrolls."
+    },
+    {
+      "State": "stop",
+      "Trigger": "A reply is in progress",
+      "Duration": "Until the app clears it",
+      "What changes": "Stop replaces send."
+    },
+    {
+      "State": "listening",
+      "Trigger": "Microphone pressed",
+      "Duration": "Until confirm or cancel",
+      "What changes": "The field leaves. Close, the label and confirm show."
+    },
+    {
+      "State": "active-listening",
+      "Trigger": "The app reports speech",
+      "Duration": "While speech is heard",
+      "What changes": "The Prompt Wave shows beside the label."
+    },
+    {
+      "State": "transcribing",
+      "Trigger": "Confirm pressed",
+      "Duration": "Until the app ends it",
+      "What changes": "The label reads Transcribing."
+    }
+  ],
+  "behavior": [
+    {
+      "Type": "Motion",
+      "Description": "No transition between states. Padding and gaps ease over 0.2s when the keyboard opens. No motion token."
+    },
+    {
+      "Type": "Wave motion",
+      "Description": "The bars mimic the sound pattern being dictated. 15 bars scale between 0.45 and 1.35 over 1.1s, ease-in-out, each 0.09s after the last. Still under reduced motion. No motion token."
+    },
+    {
+      "Type": "Height",
+      "Description": "One height in every state. Only a growing field or the helper line makes it taller."
+    },
+    {
+      "Type": "Focus",
+      "Description": "No outline and no surface change. The caret, the mark leaving and send appearing show it."
+    },
+    {
+      "Type": "Send",
+      "Description": "Enter sends, Shift+Enter adds a line. An empty send stays focusable and does nothing."
+    },
+    {
+      "Type": "Voice",
+      "Description": "The component never opens the microphone. The app moves the voice steps on."
+    },
+    {
+      "Type": "Dock",
+      "Description": "Code only. Locks the prompt to the foot of the screen, of its scroll area, or not at all. Screen is the default."
+    },
+    {
+      "Type": "Compact",
+      "Description": "Code only. With the keyboard up, vertical padding and gaps close and the helper line hides."
+    },
+    {
+      "Type": "Disabled",
+      "Description": "Code only. Disables the field and its buttons. There is no disabled variant."
+    }
+  ],
+  "content": [
+    {
+      "Property": "Placeholder",
+      "Type": "text",
+      "Description": "Short and conversational. The sample is content, not API."
+    },
+    {
+      "Property": "Helper",
+      "Type": "text, optional",
+      "Description": "One or two lines, such as an AI disclaimer."
+    },
+    {
+      "Property": "Leading",
+      "Type": "nested Icon Button",
+      "Description": "Add, or close during voice. Add is drawn only when the app handles it."
+    },
+    {
+      "Property": "Controls",
+      "Type": "slot, code only",
+      "Description": "Extra icon buttons before the microphone."
+    }
+  ],
+  "usage": {
+    "do": [
+      "Dock it to the foot of the screen, edge to edge.",
+      "Keep one prompt per screen."
+    ],
+    "dont": [
+      "Don't use it for messaging people. Use Message Input.",
+      "Don't put it in a card or give it a border or radius."
+    ]
+  },
+  "accessibility": [
+    "The root is a named group.",
+    "Every button is an icon with a name. The name changes with state: send, stop, confirm.",
+    "Voice steps are announced through a polite live region. The visible label and wave are hidden from assistive tech.",
+    "The helper line is plain text, read after the controls.",
+    "Every string can be replaced by the product."
+  ],
+  "layoutTheming": [
+    {
+      "Property": "Size",
+      "Type": "Fill width, hug height",
+      "Description": "The full width of the screen. The 402 width is Figma only."
+    },
+    {
+      "Property": "Padding and gap",
+      "Type": "Fixed",
+      "Description": "space/lg padding. space/md inside the field and between field and controls. space/2xs around the helper line."
+    },
+    {
+      "Property": "Buttons",
+      "Type": "Fixed",
+      "Description": "Icon Button at Size=large, Shape=full, in text, text-gradient and gradient flavours."
+    },
+    {
+      "Property": "Surface",
+      "Type": "Theming",
+      "Description": "surface/subtle. Text at foreground/primary, placeholder and helper line at foreground/disabled."
+    },
+    {
+      "Property": "Theme",
+      "Type": "Theming",
+      "Description": "Takes its theme and mode from the page. The Companion Light preview on the set is Figma only."
+    },
+    {
+      "Property": "Safe area",
+      "Type": "Code only",
+      "Description": "Adds the device's bottom inset to the bottom padding when docked."
+    }
+  ],
+  "visualReference": {
+    "policy": "No images are stored; every node deep-links into Figma so a shot can be pulled on demand and is never stale.",
+    "page": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=6649-196",
+    "componentSet": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9394-887",
+    "metadata": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9404-1138",
+    "variants": {
+      "state": {
+        "default": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9394-534",
+        "active": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9394-583",
+        "typing": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9394-605",
+        "multiline": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9394-629",
+        "stop": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9394-651",
+        "listening": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9394-678",
+        "active-listening": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9394-694",
+        "transcribing": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9394-726"
+      },
+      "promptWave": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9393-1696"
+    }
+  },
+  "issues": [
+    {
+      "severity": "warn",
+      "source": "Behavior metadata vs variants",
+      "detail": "Metadata says one height in every state. listening, active-listening and transcribing measure 140Px against 180Px for the other single-line states, because their core is one row instead of two."
+    },
+    {
+      "severity": "warn",
+      "source": "gaps",
+      "detail": "The root's minimum height is a raw 140, with no token."
+    },
+    {
+      "severity": "warn",
+      "source": "gaps",
+      "detail": "The helper line and the status label have no text style. They bind the body/xsmall and body/medium font variables one by one, without the weight."
+    },
+    {
+      "severity": "note",
+      "source": "gaps",
+      "detail": "The helper frame carries a raw gap of 10 around its single child. It draws nothing."
+    },
+    {
+      "severity": "note",
+      "source": "anatomy",
+      "detail": "The field binds radius/md but has no fill or stroke, so the radius draws nothing."
+    },
+    {
+      "severity": "note",
+      "source": "Icon",
+      "detail": "The Companion mark paints a gradient on its vector. A font glyph takes currentColor, so the mark's colour is not set by a token here."
+    },
+    {
+      "severity": "note",
+      "source": "Behavior metadata",
+      "detail": "Dock, compact, disabled and the controls slot are described as code only. Figma has no property or variant for them."
+    },
+    {
+      "severity": "note",
+      "source": "coverage",
+      "detail": "Prompt Wave has no metadata frame. Its motion is described in this component's Behavior rows and has no motion token."
+    }
+  ]
+}

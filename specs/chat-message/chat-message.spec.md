@@ -2,7 +2,7 @@
 
 One message in a chat, from someone else, you or the assistant. Style sets the setting: channel for group chats, conversation for assistant and one-to-one chats. Platform sets how actions open: hover on desktop, long press on mobile. Sequence separates the first message in a run, which carries the header, from the consecutive messages under it.
 
-Source: https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=8414-18615 (page "Chat Message") · extracted 2026-11-17
+Source: https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=8414-18615 (page "Chat Message") · extracted 2026-11-17 · updated 2026-12-10 from the [Companion branch](https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=8414-18615) (AI Header added)
 
 Values are token names; they resolve in [tokens/](../../tokens/). Literals are measurements (suffixed Px) and the exceptions in Issues.
 
@@ -48,7 +48,7 @@ Values are token names; they resolve in [tokens/](../../tokens/). Literals are m
 - **rounded true**: Rounded corners on the bubble, controls and attachments.
 - **rounded false**: Sharp corners throughout.
 - **showAvatar**: The avatar icon. Avatar is off on consecutive messages and not shown on sender convo style messages.
-- **showHeader**: Name and timestamp. Off on consecutive messages.
+- **showHeader**: Name and timestamp. Off on consecutive messages. Figma only: no effect on the assistant's first message in a conversation, which uses AI Header.
 - **showReply**: A quoted line tagging the user and the message this one message is answering in response to.
 - **showReactions**: Turns on Reactions Slot under the content, showing all reactions selected from the Reaction Controls.
 - **showFooter**: Delivery status/read receipts under your own message. Is only applicable to your most recently sent message.
@@ -57,7 +57,7 @@ Values are token names; they resolve in [tokens/](../../tokens/). Literals are m
 - **reactionControls**: Shows the reactions row above the controls.
 - **showControls**: Only applicant to the assistant message variants. Hides the controls below the message when false. Show Controls should be set to false for all desktop previous assistant messages excluding the most recent one it has sent.
 - **expandMenu**: Shows the action menu, including a slot to include more action controls.
-- **name**: The example uses placeholder copies, but should surface the user’s name for the respective message.
+- **name**: The example uses placeholder copies, but should surface the user’s name for the respective message. Figma only: the assistant's first message in a conversation takes its name on the nested AI Header.
 - **replyTo**: The example uses placeholder copies, but should surface the user’s who’s message is being responded too for when “Show Reply” is true
 - **replyText**: The example uses placeholder copies, but should feature respectively the the message being responded to when “Show Reply” is true.
 - **attachmentSlot**: The message body that included along with a message. This slot could hold photos, attachments or a thread containing message bubbles but never another message bubble on it’s own.
@@ -70,16 +70,20 @@ Role values are written `receiver (other)`, `sender (you)` and `assistant (ai)` 
 
 **Bubble.** Style, Status and Role are pinned per variant from Style and Role. Status follows the run, which the message doesn't expose.
 
+**AI Header.** Show Activities (Default, false) is set on the nested instance. It is used on conversation assistant first messages (12 variants), is not exposed, and the message has no property for it.
+
 - **bubble.message**: text. Sample: Chilled delivery is in at door 2.
 - **timestamp**: time, formatted by the product. Sample: 09:41
 - **loading.label**: label. Sample: Thinking (assistant) / Typing (receiver, sender)
 - **reactions**: Assist Chip per reaction (emoji and count). Sample: 3 (Color=blue), 1 (Color=neutral)
 - **footer.status**: label. Sample: Seen. The text layer is hidden; only the check-mark glyph shows.
+- **aiHeader.activities**: short text lines, one per thing the assistant did. Sample: Preparing response / Checked tasking application / Organising response
 - **menu**: Dropdown Menu items. Not readable on the page. Metadata lists Copy text, Reply, Forward, Mark as unread, plus product actions.
 
 ## Anatomy
 
 1. **Avatar and header** — Avatar (Size=xsmall; status, ring and close off), shown on first messages when `showAvatar`, never on conversation sender. The header (`showHeader`) holds the name at label/medium on foreground/primary and the Timestamp, gap space/xs, baseline aligned. On consecutive messages the Timestamp Slot takes the avatar's column so content lines up; it is one body/small line tall with the time centred on the message's first line, dropping by the bubble's space/sm padding in a conversation, and it shows the time only when active.
+   - **AI Header**: takes the header's place on conversation assistant first messages. It adds a caret and, when Show Activities is on, the activity list. `showHeader` and `name` do not reach it in Figma (see Issues).
    - **Reply** (`showReply`): the `reply` glyph at control/icon-xs, the author at label/small on foreground/primary and the quoted text at body/xsmall on foreground/secondary, gap space/2xs. It sits under the header, except on mobile conversation receiver, where it sits above.
 2. **Message content** — vertical, gap space/sm: the Bubble, then the Attachment Slot (`attachments`) for Photos, Attachments or a Thread. While loading, the Loading Indicator takes its place.
 3. **Reactions and footer** — the Reactions Slot (`showReactions`, Assist Chips, gap space/2xs), and the footer (`showFooter`, `check-mark` glyph, gap space/2xs). Neither exists on assistant messages.
@@ -175,6 +179,23 @@ Rounded=false moves the root and every nested part to radius/none.
 
 - **time**: textStyle body/xsmall; color foreground/secondary; sample 09:41; _note Not a property. The product formats it.
 
+### AI Header
+
+| Prop | Type | Values | Default |
+|---|---|---|---|
+| showActivities | boolean |  | false |
+| name | string |  | First Last |
+
+- **showActivities false**: Name, time and caret only. The activity list is hidden.
+- **showActivities true**: Shows the activity list under the name. Figma only: the option is named false but it shows the list. In code, showActivities true shows it.
+- **name**: The assistant's name.
+
+Figma writes the options as `Default` (hidden) and `false` (shown).
+
+- **root**: layout vertical, gap space/none; sizing hug
+- **row**: layout horizontal, gap space/xs, centred; name label/medium on foreground/primary; timestamp Timestamp; caret Caret Indicator, Direction=vertical, Size=small (control/icon-sm), Open=false in both options; expand-more
+- **activities**: visibleWhen showActivities; layout horizontal, gap space/xl, padding-block space/card; sizing measured 320Px wide (no token); line vertical line, fills the height; colour color/border/brand (not in tokens/, see Issues); weight 2 (no token); list vertical, gap space/2xs, fills; item body/xsmall; colour colors/main/subtle (not in tokens/, see Issues)
+
 ### Thread
 
 | Prop | Type | Values | Default |
@@ -237,7 +258,7 @@ Rounded=false moves the root and every nested part to radius/none.
 ## Tokens & theming
 
 - **Color:** interactive/ghost/background/hover, interactive/primary/background/default, interactive/primary/background/disabled, surface/brand, surface/overlay, surface/card, surface/subtle, surface/inverse, border/subtle, foreground/primary, foreground/secondary, foreground/tertiary, foreground/on-strong, foreground/inverse
-- **Dimension:** space/none, space/3xs, space/2xs, space/xs, space/sm, space/md, space/lg, space/card, radius/none, radius/xs, radius/md, radius/lg, radius/pill, stroke/thin, stroke/thick, control/xs, control/sm, control/md, control/lg, control/icon-xs, control/icon-md
+- **Dimension:** space/none, space/3xs, space/2xs, space/xs, space/sm, space/md, space/lg, space/xl, space/card, radius/none, radius/xs, radius/md, radius/lg, radius/pill, stroke/thin, stroke/thick, control/xs, control/sm, control/md, control/lg, control/icon-xs, control/icon-sm, control/icon-md
 - **Typography:** label/medium, label/small, body/small, body/xsmall
 - **Effects:** Shadow/small
 - **Motion:** animations/smooth
@@ -260,6 +281,7 @@ Rounded=false moves the root and every nested part to radius/none.
 | Thread open | Reply count or caret pressed | — | Caret flips. Replies appear in the Thread Slot under it. Pressing again collapses. |
 | Playback active | Play pressed on audio or video | length of the clip | Play becomes pause. The audio waveform fills as it plays. |
 | Control pressed | Reactions or more pressed | — | The control takes the pressed ghost surface while its row or menu is open. |
+| AI Header activities | Not defined yet | — | The activity list appears under the name, beside a brand line. The caret does not turn. |
 
 - **Grouping:** Only the first message in a run shows avatar, name and time. Every message keeps its own controls; actions never apply to a whole group.
 - **Desktop controls:** Reactions toggle, menu toggle, and a slot for extra actions. Shown on hover or focus, placed in the gap beside the header. Additionally,  reactions row and the menu never show together. Opening one closes the other. Controls appear with 16px overlap using space/lg token, into the parent component’s container from the top, to avoid covering the bubble.
@@ -281,6 +303,7 @@ Rounded=false moves the root and every nested part to radius/none.
 | Message Content | layer | The body that includes text, photos, video, audio, files. Never another message. A follow-up is its own Chat Message at Sequence=consecutive. |
 | Attachment Slot | slot, product filled | Photos, Attachments or a Thread, under the message’s text. |
 | Thread | nested subcomponent | Can be placed in the Attachment Slot. Not a property of the message. Shows a sequence of message that respond to the original message it is nested within. |
+| AI Header | nested subcomponent | The header of the assistant's first message in a conversation. Not a property of the message: set Show Activities on the nested instance. |
 | Reactions Slot | slot, product filled | Carries reaction chips with counts of each. Show Reactions turns it on. |
 | Control Slot | slot, product filled | Extra desktop actions beside reactions and the menu. On mobile, extra items go in the action menu. |
 | Timestamp Slot | slot | Holds the Timestamp subcomponent. |
@@ -288,6 +311,7 @@ Rounded=false moves the root and every nested part to radius/none.
 | Thread Slot | slot, product filled | Reply messages only. Each is a Chat Message with its own controls. |
 | Bubble text | text | Message text. Hugs the contents and should wrap if bubble reaches 80% width of chat container. If; links and mentions inline. |
 | Loading label | text | One or two words: Thinking, Searching, Typing. |
+| Activities | text | What the assistant did, one short line each. Sample lines in Figma, not a property. |
 | Attachment text | text | File name truncates at the end. Meta is type and size. |
 | Photos | image fills | The product supplies images; Extra Count is the hidden total. |
 
@@ -325,6 +349,7 @@ The Thread toggle is a button that says whether it is expanded and includes the 
 | Thread | Fills content width | Count and caret on one line with a border/default divider between. The reply count, divider, and caret should be vertically center aligned to each other. |
 | Photos | Grid | Tiles keep a fixed gap and the tile radius. Count sets the layout. |
 | Attachments | Hug, capped | File and audio sit on the bubble tint with space/xs padding. |
+| AI Header | Hugs | Name, time and caret on one row with a space/xs gap. Activities sit under it: space/card above and below, space/xl after the line, space/2xs between lines, body/xsmall. |
 | Theming | Tokens only | Every part follows the theme scope it sits in: dark, extension and nested. |
 
 ## Visual reference
@@ -338,9 +363,13 @@ The Thread toggle is a button that says whether it is expanded and includes the 
 - Attachments: https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=8414-19335
 - Thread: https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=8440-34713
 - Timestamp: https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=8414-24563
+- AI Header (Companion branch): https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9430-9961
 - Per-variant links are in the JSON.
 
 ## Issues
+
+**Blocker**
+- AI Header tokens: AI Header binds two variables from another library: color/border/brand on the line and colors/main/subtle on the activity text. Neither is in tokens/, so these two paints have no token to build from.
 
 **Warn**
 - Variant matrix: There is no channel assistant message at Sequence=first, and no loading variant at Sequence=first for receiver or sender. 116 of the 144 combinations exist.
@@ -358,6 +387,10 @@ The Thread toggle is a button that says whether it is expanded and includes the 
 - Attachments video: Playback=active removes the play control and the duration, so a playing video has no pause. The metadata says play becomes pause.
 - Attachments surface: The metadata says file and audio sit on the bubble tint with space/xs padding. They bind surface/card with a border/subtle stroke, padding space/sm block and space/xs inline.
 - Token gaps: Thread's count and "replies" text have no colour token. Attachments' file tile radius has no token, nor Controls' slot gap or the loading dots' opacity.
+- AI Header option names: Show Activities has the options Default and false. Default hides the list and false shows it, so the names read the wrong way round.
+- AI Header in the message: The 12 variants that use AI Header do not expose it, and the message has no Show Activities property. The list can only be shown by swapping the nested instance.
+- Show Header and Name: On the 12 variants that use AI Header, Show Header and Name are bound to nothing. The header cannot be hidden and the name is set on the nested instance.
+- AI Header caret: The caret is Open=false in both options, so it does not turn when the list shows. No trigger for showing the list is stated.
 
 **Note**
 - Footer: Footer exists on receiver variants too. The metadata scopes it to your own most recent message. Its Status text is hidden, leaving only the check-mark glyph.
@@ -371,3 +404,4 @@ The Thread toggle is a button that says whether it is expanded and includes the 
 - Loading dots: The dots are sized with space/2xs. Their ripple is motion, not a token.
 - Accessibility coverage: The master metadata gives one accessibility line. Names for the icon-only controls and how the long press is reached by keyboard are not stated.
 - Component description: The Chat Message set has no Figma description. The summary comes from the metadata.
+- AI Header gaps: The line's weight is a raw 2 and the activities are 320Px wide with no token. The activity lines are text layers, not properties. AI Header has no Rounded property and no Figma description.

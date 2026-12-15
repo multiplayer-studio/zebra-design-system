@@ -1,0 +1,608 @@
+{
+  "component": {
+    "name": "Suggestion Chip",
+    "slug": "suggestion-chip",
+    "source": {
+      "fileKey": "A3in3bDLtaiWWm64Frno2v",
+      "setId": "9425:908",
+      "key": "1ab064f9c733f118776affeef2f926e3ba52419e",
+      "page": "Chips",
+      "pageNodeId": "5122:2783",
+      "boardId": "9424:1173",
+      "metadataFrameId": "9427:705",
+      "url": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9425-908",
+      "extractedAt": "2026-12-10",
+      "variantCount": 15,
+      "extractionNote": "Read from the Companion branch of the library file, over all 15 variants. One of four chips on the Chips page; this spec covers Suggestion Chip only."
+    }
+  },
+  "summary": "Fires an action when pressed: a suggested prompt in a Companion conversation, an action Companion suggests, or a quick task. Action has 3 options, and its square corner shows where the action comes from. You author the label and can swap or hide the leading icon. Use Assist Chip for a contextual action outside Companion, and Filter Chip to narrow content.",
+  "api": {
+    "label": {
+      "type": "string",
+      "figmaName": "Label#9425:32",
+      "default": "Suggested prompt/action",
+      "controls": [
+        "label"
+      ],
+      "intent": "The action in a few words. A short question or noun phrase for a prompt, a verb for a suggestion or utility."
+    },
+    "showLeadingIcon": {
+      "type": "boolean",
+      "figmaName": "Show Leading Icon#9425:48",
+      "default": true,
+      "controls": [
+        "icon"
+      ],
+      "intent": {
+        "true": "Shows the icon before the label.",
+        "false": "Label only."
+      }
+    },
+    "action": {
+      "type": "enum",
+      "figmaName": "Action",
+      "values": [
+        "prompt",
+        "suggestion",
+        "utility"
+      ],
+      "default": "prompt",
+      "controls": [
+        "root.fill",
+        "root.stroke",
+        "root.radius",
+        "label.color",
+        "icon.color"
+      ],
+      "intent": {
+        "prompt": "A suggested prompt in a Companion conversation. Pressing it sends the words as the person's own message.",
+        "suggestion": "An action Companion suggests, on a dark overlay.",
+        "utility": "A quick task, on a dark overlay."
+      }
+    },
+    "state": {
+      "type": "enum",
+      "figmaName": "State",
+      "values": [
+        "default",
+        "hover",
+        "pressed",
+        "focus"
+      ],
+      "default": "default",
+      "controls": [
+        "root.fill",
+        "root.stroke"
+      ],
+      "intent": {
+        "default": "At rest.",
+        "hover": "Pointer over the chip.",
+        "pressed": "During a click or tap.",
+        "focus": "Keyboard focus."
+      },
+      "note": "Interaction states in code, not a property (Behavior, Hover and pressed)."
+    },
+    "disabled": {
+      "type": "boolean",
+      "figmaName": "disabled",
+      "figmaType": "VARIANT (false|true)",
+      "default": false,
+      "controls": [
+        "root.fill",
+        "root.stroke",
+        "label.color",
+        "icon.color"
+      ],
+      "intent": {
+        "false": "The usual case.",
+        "true": "The action is unavailable."
+      }
+    }
+  },
+  "internalVariations": [
+    {
+      "part": "icon",
+      "via": "Icon (nested, exposed, Name swap)",
+      "options": "any glyph in packages/icons",
+      "default": "info",
+      "intent": "An Icon at Size=medium, shipped as Info. Swap the glyph through the Icon's own Name property. It takes the label colour."
+    }
+  ],
+  "contentInputs": [],
+  "anatomy": [
+    {
+      "id": "root",
+      "kind": "container",
+      "number": 1,
+      "role": "The button. It carries the fill, the border and the square corner.",
+      "layout": {
+        "direction": "horizontal",
+        "gap": "space/none",
+        "padding": "space/none (top and bottom), space/lg (left), space/xl (right)",
+        "crossAlign": "center"
+      },
+      "sizing": {
+        "h": "hug",
+        "v": "fixed, control/lg"
+      },
+      "radius": "radius/xl, with radius/none on one corner per action",
+      "paint": {
+        "fill": "per action and state",
+        "stroke": "per action and state, inside, raw weight 2 (see issues)"
+      },
+      "measured": {
+        "widthPx": 240,
+        "heightPx": 48
+      }
+    },
+    {
+      "id": "icon",
+      "kind": "instance",
+      "number": 2,
+      "role": "The optional glyph before the label, present when Show Leading Icon is on.",
+      "visibleWhen": "showLeadingIcon",
+      "component": "Icon (Size=medium, Framed=false)",
+      "glyph": "info",
+      "size": "control/icon-md",
+      "color": "same variable as the label"
+    },
+    {
+      "id": "label",
+      "kind": "text",
+      "number": 3,
+      "role": "The action in a few words, and the only text the chip takes.",
+      "frame": {
+        "padding": "space/sm (left), space/md (right)"
+      },
+      "typography": "body/small",
+      "color": "per action; foreground/disabled when disabled",
+      "content": "label"
+    }
+  ],
+  "variants": {
+    "axis": "action × state × disabled",
+    "base": "action=prompt, state=default, disabled=false",
+    "_note": "15 of 24 combinations are built: disabled=true only with state=default.",
+    "table": [
+      {
+        "action": "prompt",
+        "state": "default",
+        "disabled": false,
+        "root.fill": "surface/subtle",
+        "root.stroke": "gradient surface/gradient/start to surface/gradient/end",
+        "label.color": "foreground/primary",
+        "icon.color": "foreground/primary",
+        "figmaNode": "9425:800"
+      },
+      {
+        "action": "prompt",
+        "state": "hover",
+        "disabled": false,
+        "root.fill": "surface/subtle",
+        "root.stroke": "border/gradient/end",
+        "label.color": "foreground/primary",
+        "icon.color": "foreground/primary",
+        "figmaNode": "9425:807"
+      },
+      {
+        "action": "prompt",
+        "state": "pressed",
+        "disabled": false,
+        "root.fill": "interactive/neutral/background/pressed",
+        "root.stroke": "border/gradient/start",
+        "label.color": "foreground/primary",
+        "icon.color": "foreground/primary",
+        "figmaNode": "9425:814"
+      },
+      {
+        "action": "prompt",
+        "state": "focus",
+        "disabled": false,
+        "root.fill": "surface/subtle",
+        "root.stroke": "border/focus",
+        "label.color": "foreground/primary",
+        "icon.color": "foreground/primary",
+        "figmaNode": "9425:821"
+      },
+      {
+        "action": "prompt",
+        "state": "default",
+        "disabled": true,
+        "root.fill": "interactive/neutral/background/disabled",
+        "root.stroke": "none",
+        "label.color": "foreground/disabled",
+        "icon.color": "foreground/disabled",
+        "figmaNode": "9425:829"
+      },
+      {
+        "action": "suggestion",
+        "state": "default",
+        "disabled": false,
+        "root.fill": "interactive/inverse/background/default",
+        "root.stroke": "gradient surface/gradient/start to surface/gradient/end",
+        "label.color": "interactive/inverse/foreground/default",
+        "icon.color": "interactive/inverse/foreground/default",
+        "figmaNode": "9425:836"
+      },
+      {
+        "action": "suggestion",
+        "state": "hover",
+        "disabled": false,
+        "root.fill": "interactive/inverse/background/default",
+        "root.stroke": "border/gradient/end",
+        "label.color": "interactive/inverse/foreground/default",
+        "icon.color": "interactive/inverse/foreground/default",
+        "figmaNode": "9425:843"
+      },
+      {
+        "action": "suggestion",
+        "state": "pressed",
+        "disabled": false,
+        "root.fill": "interactive/inverse/background/pressed",
+        "root.stroke": "border/gradient/start",
+        "label.color": "interactive/inverse/foreground/default",
+        "icon.color": "interactive/inverse/foreground/default",
+        "figmaNode": "9425:850"
+      },
+      {
+        "action": "suggestion",
+        "state": "focus",
+        "disabled": false,
+        "root.fill": "interactive/inverse/background/default",
+        "root.stroke": "border/focus",
+        "label.color": "interactive/inverse/foreground/default",
+        "icon.color": "interactive/inverse/foreground/default",
+        "figmaNode": "9425:857"
+      },
+      {
+        "action": "suggestion",
+        "state": "default",
+        "disabled": true,
+        "root.fill": "interactive/neutral/background/disabled",
+        "root.stroke": "none",
+        "label.color": "foreground/disabled",
+        "icon.color": "foreground/disabled",
+        "figmaNode": "9425:865"
+      },
+      {
+        "action": "utility",
+        "state": "default",
+        "disabled": false,
+        "root.fill": "interactive/inverse/background/default",
+        "root.stroke": "none",
+        "label.color": "interactive/inverse/foreground/default",
+        "icon.color": "interactive/inverse/foreground/default",
+        "figmaNode": "9425:872"
+      },
+      {
+        "action": "utility",
+        "state": "hover",
+        "disabled": false,
+        "root.fill": "interactive/inverse/background/default",
+        "root.stroke": "none",
+        "label.color": "interactive/inverse/foreground/default",
+        "icon.color": "interactive/inverse/foreground/default",
+        "figmaNode": "9425:879"
+      },
+      {
+        "action": "utility",
+        "state": "pressed",
+        "disabled": false,
+        "root.fill": "interactive/inverse/background/pressed",
+        "root.stroke": "none",
+        "label.color": "interactive/inverse/foreground/default",
+        "icon.color": "interactive/inverse/foreground/default",
+        "figmaNode": "9425:886"
+      },
+      {
+        "action": "utility",
+        "state": "focus",
+        "disabled": false,
+        "root.fill": "interactive/inverse/background/default",
+        "root.stroke": "border/focus",
+        "label.color": "interactive/inverse/foreground/default",
+        "icon.color": "interactive/inverse/foreground/default",
+        "figmaNode": "9425:893"
+      },
+      {
+        "action": "utility",
+        "state": "default",
+        "disabled": true,
+        "root.fill": "interactive/neutral/background/disabled",
+        "root.stroke": "none",
+        "label.color": "foreground/disabled",
+        "icon.color": "foreground/disabled",
+        "figmaNode": "9425:901"
+      }
+    ],
+    "radius": [
+      {
+        "action": "prompt",
+        "root.radius": "radius/xl; top right radius/none"
+      },
+      {
+        "action": "suggestion",
+        "root.radius": "radius/xl; bottom left radius/none"
+      },
+      {
+        "action": "utility",
+        "root.radius": "radius/xl"
+      }
+    ]
+  },
+  "subcomponents": [
+    {
+      "name": "Icon",
+      "id": "2046:15010",
+      "key": "e028a6f72e4068e79624e9acee32737398350baf",
+      "private": false,
+      "remote": false,
+      "spec": "specs/icon/icon.spec.json",
+      "usedAt": [
+        "icon"
+      ],
+      "glyphs": [
+        "info"
+      ]
+    }
+  ],
+  "tokens": {
+    "source": "tokens/ (see tokens/manifest.json)",
+    "color": [
+      "surface/subtle",
+      "surface/gradient/start",
+      "surface/gradient/end",
+      "border/gradient/start",
+      "border/gradient/end",
+      "border/focus",
+      "interactive/neutral/background/pressed",
+      "interactive/neutral/background/disabled",
+      "interactive/inverse/background/default",
+      "interactive/inverse/background/pressed",
+      "interactive/inverse/foreground/default",
+      "foreground/primary",
+      "foreground/disabled"
+    ],
+    "dimension": [
+      "space/none",
+      "space/sm",
+      "space/md",
+      "space/lg",
+      "space/xl",
+      "radius/none",
+      "radius/xl",
+      "control/lg",
+      "control/icon-md"
+    ],
+    "typography": [
+      "body/small"
+    ],
+    "glyphs": [
+      "info"
+    ],
+    "glyphNote": "The icon is a font glyph in the rounded family and takes currentColor. info exists in packages/icons/codepoints.json and is not retired.",
+    "themeAxes": "companion extension of palette (Light, Dark, AAA Light, AAA Dark), size (Desktop, Mobile, Tablet, Gloved, Condensed), typography (same modes as size)."
+  },
+  "states": [
+    {
+      "state": "default",
+      "trigger": "—",
+      "duration": "—",
+      "whatChanges": "Prompt: surface/subtle behind a gradient border, border/gradient/start to border/gradient/end. Suggestion: interactive/inverse/background/default behind the same border. Utility: the same fill with no border."
+    },
+    {
+      "state": "hover",
+      "trigger": "Pointer over the chip",
+      "duration": "0.2s",
+      "whatChanges": "The border becomes interactive/primary/border/default. The fill stays. Utility does not change."
+    },
+    {
+      "state": "pressed",
+      "trigger": "Click or tap",
+      "duration": "0.2s",
+      "whatChanges": "The fill moves to interactive/neutral/background/pressed on prompt and interactive/inverse/background/pressed on the others. The border stays flat."
+    },
+    {
+      "state": "focus",
+      "trigger": "Keyboard focus",
+      "duration": "—",
+      "whatChanges": "A focus/outline ring appears outside the chip. Nothing else changes."
+    },
+    {
+      "state": "disabled",
+      "trigger": "disabled set to true",
+      "duration": "—",
+      "whatChanges": "The fill becomes interactive/neutral/background/disabled, the label and icon foreground/disabled, and the border is removed. All three actions look the same."
+    }
+  ],
+  "behavior": [
+    {
+      "type": "Action",
+      "description": "The chip is a button, never a toggle. Pressing it fires the action once. What happens next belongs to the app."
+    },
+    {
+      "type": "Corner",
+      "description": "The square corner shows where the action comes from. Prompt has none top right, because the words become the person's message. Suggestion has none bottom left, because the action is Companion's. Utility is rounded all round."
+    },
+    {
+      "type": "Motion",
+      "description": "Code only. Fill and border ease over 0.2s, ease-in-out. Off under reduced motion. No motion token."
+    },
+    {
+      "type": "Overflow",
+      "description": "Code only. The label stays on one line and is cut with an ellipsis when the chip runs out of room."
+    },
+    {
+      "type": "Group",
+      "description": "Code only. A row of chips sits in a group with a label."
+    },
+    {
+      "type": "Hover and pressed",
+      "description": "Figma only as variants. In code they are CSS states, not properties."
+    },
+    {
+      "type": "Coverage",
+      "description": "15 variants are built. disabled appears only with State=default."
+    }
+  ],
+  "content": [
+    {
+      "property": "Label",
+      "type": "text property",
+      "description": "Plain text set per instance. One line."
+    },
+    {
+      "property": "Leading Icon",
+      "type": "nested Icon, toggled by Show Leading Icon",
+      "description": "An Icon at Size=medium, shipped as Info. Swap the glyph through the Icon's own Name property. It takes the label colour."
+    }
+  ],
+  "usage": {
+    "do": [
+      "Use prompt for words the person will send, and suggestion for something Companion offers to do.",
+      "Keep the label short. A long label is cut."
+    ],
+    "dont": [
+      "Don't use it for a choice that stays on. That is a filter chip.",
+      "Don't mix actions in one row without a reason. The corner tells people who is speaking."
+    ]
+  },
+  "accessibility": [
+    "The chip is a button. Its label is its name.",
+    "Enter or Space fires the action. There is no selected state to announce.",
+    "A row of chips sits in a group with a label, and each chip is reached by Tab.",
+    "The focus ring is drawn outside the chip, so check a scrolling row does not clip it.",
+    "The leading icon is decorative. Meaning must be in the label.",
+    "The chip is control/lg tall, above the minimum touch target.",
+    "Disabled chips rely on fill and text colour alone. Check both against the surface behind them."
+  ],
+  "layoutTheming": [
+    {
+      "property": "Size",
+      "type": "Hug",
+      "description": "Hugs its label. control/lg tall in every state."
+    },
+    {
+      "property": "Padding",
+      "type": "Fixed",
+      "description": "space/lg before the icon, and space/sm between the icon and the label. Figma only: space/xl on the chip and space/md on the label frame make the space after the label, which code writes as one value."
+    },
+    {
+      "property": "Radius",
+      "type": "Per Action",
+      "description": "radius/xl, with radius/none on the top right for prompt and the bottom left for suggestion."
+    },
+    {
+      "property": "Fill",
+      "type": "Per Action and State",
+      "description": "surface/subtle on prompt, interactive/inverse/background/default on suggestion and utility. States & Triggers lists pressed and disabled."
+    },
+    {
+      "property": "Border",
+      "type": "Per Action and State",
+      "description": "stroke/thick, drawn inside. A gradient at rest and focus, interactive/primary/border/default on hover and pressed. None on utility or when disabled."
+    },
+    {
+      "property": "Label",
+      "type": "Theming",
+      "description": "body/small. foreground/primary on prompt, interactive/inverse/foreground/default on the others, foreground/disabled when disabled."
+    },
+    {
+      "property": "Leading icon",
+      "type": "Fixed",
+      "description": "Icon at Size=medium, bound to control/icon-md."
+    },
+    {
+      "property": "Focus ring",
+      "type": "Figma only",
+      "description": "A separate frame 4 outside the chip, stroke/thick in focus/outline. Its corner radius has no variable. In code it is an outline with a 2px offset."
+    },
+    {
+      "property": "Modes",
+      "type": "Theming",
+      "description": "Takes the theme around it. Made for the Companion theme."
+    }
+  ],
+  "visualReference": {
+    "policy": "No images are stored; every node deep-links into Figma so a shot can be pulled on demand and is never stale.",
+    "page": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=5122-2783",
+    "board": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9424-1173",
+    "componentSet": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9425-908",
+    "metadata": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9427-705",
+    "variants": {
+      "prompt default": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9425-800",
+      "prompt hover": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9425-807",
+      "prompt pressed": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9425-814",
+      "prompt focus": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9425-821",
+      "prompt disabled": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9425-829",
+      "suggestion default": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9425-836",
+      "suggestion hover": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9425-843",
+      "suggestion pressed": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9425-850",
+      "suggestion focus": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9425-857",
+      "suggestion disabled": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9425-865",
+      "utility default": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9425-872",
+      "utility hover": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9425-879",
+      "utility pressed": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9425-886",
+      "utility focus": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9425-893",
+      "utility disabled": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9425-901"
+    }
+  },
+  "issues": [
+    {
+      "severity": "warn",
+      "source": "States metadata vs variants (focus)",
+      "detail": "Metadata says a focus/outline ring appears outside the chip and nothing else changes. The focus variants have no ring: their inside border becomes border/focus, which replaces the gradient, and utility gains a border it does not have at rest."
+    },
+    {
+      "severity": "warn",
+      "source": "Layout metadata vs variants (focus ring)",
+      "detail": "Metadata describes a separate Focus Ring frame. No variant holds one."
+    },
+    {
+      "severity": "warn",
+      "source": "States metadata vs variants (hover, pressed)",
+      "detail": "Metadata says the hover and pressed border is interactive/primary/border/default. The variants bind border/gradient/end on hover and border/gradient/start on pressed."
+    },
+    {
+      "severity": "warn",
+      "source": "States metadata vs variants (rest border)",
+      "detail": "Metadata names the gradient border/gradient/start to border/gradient/end. The variants bind surface/gradient/start and surface/gradient/end on its stops."
+    },
+    {
+      "severity": "warn",
+      "source": "Layout metadata vs variants (stroke weight)",
+      "detail": "Metadata says the border is stroke/thick. The stroke weight is a raw 2 on every variant that has a border, bound to no variable."
+    },
+    {
+      "severity": "warn",
+      "source": "Layout metadata vs variants (gradient direction)",
+      "detail": "The gradient runs on a diagonal, from the bottom left. Metadata does not give a direction."
+    },
+    {
+      "severity": "note",
+      "source": "Accessibility metadata vs variants",
+      "detail": "Metadata says the focus ring is drawn outside the chip. In the variants it is the inside border."
+    },
+    {
+      "severity": "note",
+      "source": "gaps",
+      "detail": "The space after the label is split across two frames, space/xl on the chip and space/md on the label frame, because no single variable gives it. Measured 28Px from the label's text to the edge."
+    },
+    {
+      "severity": "note",
+      "source": "Behavior metadata",
+      "detail": "Motion, overflow and grouping are described as code only. Figma has no property or variant for them."
+    },
+    {
+      "severity": "note",
+      "source": "coverage",
+      "detail": "disabled=true is built only with State=default. Hover, pressed and focus are variants in Figma and interaction states in code."
+    },
+    {
+      "severity": "note",
+      "source": "Icon",
+      "detail": "The leading icon is a font glyph and takes currentColor. Figma paints the glyph with the same variable as the label on every variant."
+    }
+  ]
+}

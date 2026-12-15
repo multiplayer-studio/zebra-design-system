@@ -1,0 +1,36 @@
+import { Canvas, Meta, Description, ArgTypes, Title } from "@storybook/blocks";
+import * as CompanionPrompt from "./companion-prompt.stories";
+
+<Meta of={CompanionPrompt} title="Companion Prompt" />
+
+<Title />
+<Description of="zeta-companion-prompt" />
+<Canvas of={CompanionPrompt.CompanionPrompt} />
+<ArgTypes of="zeta-companion-prompt" />
+
+## Typing
+
+<Canvas of={CompanionPrompt.Typing} />
+
+## Stop
+
+<Canvas of={CompanionPrompt.Stop} />
+
+## Listening
+
+Pass `voiceLevels`, one number from 0 to 1 per bar, so the wave mimics the sound being dictated. Without them the wave loops.
+
+<Canvas of={CompanionPrompt.Listening} />
+
+## Transcribing
+
+<Canvas of={CompanionPrompt.Transcribing} />
+
+## Helper text
+
+<Canvas of={CompanionPrompt.HelperText} />
+
+## Prompt Wave
+
+<Description of="zeta-prompt-wave" />
+<ArgTypes of="zeta-prompt-wave" />

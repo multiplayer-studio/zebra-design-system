@@ -914,5 +914,48 @@
    "Photos.extraCount": "derived: photos.length less the three shown",
    "Attachments.playback": "property playing"
   }
+ },
+ "ambient-prompt": {
+  "spec": "specs/ambient-prompt/ambient-prompt.spec.json",
+  "parts": {
+   "": "zeta-ambient-prompt",
+   "Prompt Wave": "zeta-prompt-wave"
+  },
+  "props": {
+   "Prompt Wave.prompt": "figma-only: one option; the wave takes the colour of what holds it"
+  }
+ },
+ "carousel": {
+  "spec": "specs/carousel/carousel.spec.json",
+  "parts": {
+   "": "zeta-carousel",
+   "Carousel Indicators": "zeta-carousel-indicators",
+   "Card base": "composed: the slides are slotted children, usually zeta-card",
+   "Icon Button": "composed: rendered by zeta-carousel as its chevron buttons"
+  },
+  "props": {
+   "slide": "derived: first, middle and last follow index",
+   "Carousel Indicators.current": "property index"
+  }
+ },
+ "companion-prompt": {
+  "spec": "specs/companion-prompt/companion-prompt.spec.json",
+  "parts": {
+   "": "zeta-companion-prompt",
+   "Prompt Wave": "zeta-prompt-wave"
+  },
+  "props": {
+   "Prompt Wave.prompt": "figma-only: one option; the wave takes the colour of what holds it"
+  }
+ },
+ "suggestion-chip": {
+  "spec": "specs/suggestion-chip/suggestion-chip.spec.json",
+  "parts": {
+   "": "zeta-suggestion-chip",
+   "Icon": "figma-only: the nested Icon's own props are pinned by the chip"
+  },
+  "props": {
+   "label": "slot (default)"
+  }
  }
 }

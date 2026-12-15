@@ -1,0 +1,578 @@
+{
+  "component": {
+    "name": "Ambient Prompt",
+    "slug": "ambient-prompt",
+    "source": {
+      "fileKey": "A3in3bDLtaiWWm64Frno2v",
+      "setId": "9400:1136",
+      "key": "9edf551f086856c776e4e0043ddf84768115920a",
+      "page": "Message Prompt",
+      "pageNodeId": "6649:196",
+      "metadataFrameId": "9404:1285",
+      "extractedAt": "2026-12-10",
+      "extractionNote": "Read from the Companion branch of the library file, over all 7 variants of the set and the one variant of Prompt Wave. Every variant is set to the Companion Dark, Gloved size and Gloved typography modes."
+    }
+  },
+  "summary": "Lets a person talk or type to Companion over whatever is on screen, from a bar of round buttons at the foot of the screen. State has 7 options covering rest, typing, review, voice, a live session, reasoning and closed. You author the placeholder and the two reasoning lines. It is locked to the Companion theme, Dark and Gloved size unless overwritten. Use Companion Prompt for a typed conversation on its own screen.",
+  "api": {
+    "state": {
+      "type": "enum",
+      "figmaName": "State",
+      "values": [
+        "default",
+        "typing",
+        "review",
+        "listening",
+        "live",
+        "reasoning",
+        "closed"
+      ],
+      "default": "default",
+      "controls": [
+        "variant"
+      ],
+      "intent": {
+        "default": "At rest, nothing typed and no voice.",
+        "typing": "The keyboard is up and the field is empty.",
+        "review": "The field holds text, ready to send.",
+        "listening": "Voice capture is open.",
+        "live": "A live session with video and audio.",
+        "reasoning": "Companion is working on a reply.",
+        "closed": "Only close is left."
+      }
+    },
+    "mediaActions": {
+      "type": "boolean",
+      "figmaName": "Media Actions#9400:0",
+      "default": true,
+      "controls": [],
+      "intent": {
+        "true": "Adds voice message and add beside the keyboard in default. In code the default is false.",
+        "false": "The keyboard stands alone on the left."
+      }
+    }
+  },
+  "internalVariations": [],
+  "contentInputs": [
+    {
+      "part": "field",
+      "input": "placeholder",
+      "samples": [
+        "Okay Zebra..."
+      ]
+    },
+    {
+      "part": "field",
+      "input": "value",
+      "samples": [
+        "Multiple out-of-stocks in coffee aisle"
+      ]
+    },
+    {
+      "part": "reasoning",
+      "input": "title, detail",
+      "samples": [
+        "Analysing request...",
+        "Organising the response"
+      ]
+    }
+  ],
+  "anatomyNumbering": {
+    "1": "field",
+    "2": "leading",
+    "3": "trailing"
+  },
+  "anatomy": [
+    {
+      "id": "root",
+      "kind": "container",
+      "layout": {
+        "direction": "vertical"
+      },
+      "sizing": {
+        "h": "fixed (measured 402Px, Figma only)",
+        "v": "hug"
+      },
+      "_note": "No fill. The dark fill behind the variants belongs to the set."
+    },
+    {
+      "id": "field",
+      "kind": "text",
+      "role": "Transparent. Shown in typing and review.",
+      "visibleWhen": "state in [typing, review]",
+      "layout": {
+        "padding": {
+          "block": "space/sm",
+          "inline": "space/md"
+        }
+      },
+      "sizing": {
+        "h": "fill",
+        "v": "hug"
+      },
+      "text": {
+        "style": "body/xsmall",
+        "align": "end",
+        "placeholder": "foreground/tertiary",
+        "value": "foreground/primary"
+      }
+    },
+    {
+      "id": "bar",
+      "kind": "container",
+      "layout": {
+        "direction": "horizontal",
+        "padding": "space/md",
+        "primaryAlign": "space-between; end in typing, review and closed",
+        "counterAlign": "center"
+      },
+      "sizing": {
+        "h": "fill",
+        "v": "hug"
+      },
+      "paint": {
+        "fill": "surface/subtle"
+      }
+    },
+    {
+      "id": "leading",
+      "kind": "container",
+      "role": "Secondary actions, or the reasoning lines.",
+      "visibleWhen": "state in [default, live, reasoning]",
+      "layout": {
+        "direction": "horizontal",
+        "counterAlign": "center"
+      },
+      "_note": "default: keyboard, audio, add. live: add, video, microphone. Each is Icon Button Size=small, Shape=full, Flavour=text."
+    },
+    {
+      "id": "reasoning",
+      "kind": "container",
+      "visibleWhen": "state = reasoning",
+      "layout": {
+        "direction": "horizontal",
+        "gap": "space/sm",
+        "counterAlign": "center"
+      },
+      "_note": "The companion glyph (Icon Size=custom, measured 32Px, no token), then a title at label/medium on foreground/primary over a detail at body/xsmall on foreground/tertiary."
+    },
+    {
+      "id": "status",
+      "kind": "instance",
+      "ref": "Prompt Wave",
+      "refVariant": "Prompt=companion, bars overridden to foreground/primary",
+      "visibleWhen": "state = listening",
+      "layout": {
+        "primaryAlign": "center"
+      },
+      "sizing": {
+        "h": "fill",
+        "v": "hug"
+      }
+    },
+    {
+      "id": "trailing",
+      "kind": "container",
+      "role": "Close, then the primary actions.",
+      "layout": {
+        "direction": "horizontal",
+        "gap": "space/xs",
+        "counterAlign": "center"
+      }
+    },
+    {
+      "id": "close",
+      "kind": "instance",
+      "ref": "Icon Button",
+      "refVariant": "Icon Button Size=medium, Shape=full, Flavour=outline-subtle",
+      "glyph": "close"
+    },
+    {
+      "id": "recordAudio",
+      "kind": "instance",
+      "ref": "Icon Button",
+      "refVariant": "Icon Button Size=medium, Shape=full, Flavour=primary",
+      "glyph": "microphone",
+      "visibleWhen": "state in [default, typing, review]"
+    },
+    {
+      "id": "send",
+      "kind": "instance",
+      "ref": "Icon Button",
+      "refVariant": "Icon Button Size=medium, Shape=full, Flavour=primary; Disabled=true in typing",
+      "glyph": "arrow-up",
+      "visibleWhen": "state in [typing, review]"
+    }
+  ],
+  "variants": {
+    "axis": "state",
+    "base": "default",
+    "table": [
+      {
+        "state": "default",
+        "field": "none",
+        "leading": "keyboard, audio, add",
+        "trailing": "close, record audio",
+        "measuredHeightPx": 96
+      },
+      {
+        "state": "typing",
+        "field": "placeholder",
+        "leading": "removed",
+        "trailing": "close, record audio, send Disabled=true",
+        "measuredHeightPx": 138
+      },
+      {
+        "state": "review",
+        "field": "value",
+        "leading": "removed",
+        "trailing": "close, record audio, send",
+        "measuredHeightPx": 138
+      },
+      {
+        "state": "listening",
+        "field": "none",
+        "leading": "removed",
+        "status": "Prompt Wave, centred",
+        "trailing": "close",
+        "measuredHeightPx": 96
+      },
+      {
+        "state": "live",
+        "field": "none",
+        "leading": "add, video, microphone",
+        "trailing": "close",
+        "measuredHeightPx": 96
+      },
+      {
+        "state": "reasoning",
+        "field": "none",
+        "leading": "companion mark, title, detail",
+        "trailing": "close",
+        "measuredHeightPx": 96
+      },
+      {
+        "state": "closed",
+        "field": "none",
+        "leading": "removed",
+        "trailing": "close",
+        "measuredHeightPx": 96
+      }
+    ]
+  },
+  "subcomponents": [
+    {
+      "name": "Prompt Wave",
+      "private": false,
+      "setId": "9393:1696",
+      "key": "e018d1252aa43e322914f993fedd8261682ad09d",
+      "api": {
+        "prompt": {
+          "type": "enum",
+          "figmaName": "Prompt",
+          "values": [
+            "companion"
+          ],
+          "default": "companion",
+          "controls": [
+            "variant"
+          ]
+        }
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "kind": "container",
+          "layout": {
+            "direction": "horizontal",
+            "gap": "space/3xs",
+            "counterAlign": "center"
+          },
+          "sizing": {
+            "h": "hug",
+            "v": "fixed, control/xs"
+          }
+        },
+        {
+          "id": "bar",
+          "kind": "shape",
+          "count": 15,
+          "sizing": {
+            "h": "fixed, space/3xs",
+            "v": "fixed"
+          },
+          "paint": {
+            "fill": "foreground/secondary",
+            "radius": "radius/pill"
+          },
+          "_note": "Three sample heights repeat across the bars, measured 7Px, 11Px and 17Px in a 24Px row. They are a still of the motion, not values."
+        }
+      ],
+      "behavior": [
+        {
+          "Type": "Wave motion",
+          "Description": "The bars mimic the sound pattern being dictated. 15 bars scale between 0.45 and 1.35 over 1.1s, ease-in-out, each 0.09s after the last. Still under reduced motion. No motion token."
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    "Icon Button",
+    "Icon",
+    "Prompt Wave"
+  ],
+  "tokens": {
+    "source": "tokens/ (see tokens/manifest.json)",
+    "color": [
+      "surface/subtle",
+      "foreground/primary",
+      "foreground/secondary",
+      "foreground/tertiary"
+    ],
+    "dimension": [
+      "space/3xs",
+      "space/xs",
+      "space/sm",
+      "space/md",
+      "control/xs",
+      "radius/pill"
+    ],
+    "typography": [
+      "body/xsmall",
+      "label/medium"
+    ],
+    "glyphs": [
+      "keyboard",
+      "audio",
+      "add",
+      "video",
+      "microphone",
+      "close",
+      "arrow-up",
+      "companion"
+    ],
+    "glyphNote": "All icons are font glyphs in the rounded family and take currentColor from their Icon Button. All exist in packages/icons/codepoints.json and none is retired.",
+    "themeAxes": "companion extension of palette (Light, Dark, AAA Light, AAA Dark), size (Desktop, Mobile, Tablet, Gloved, Condensed), typography (same modes as size). The component pins companion Dark and Gloved."
+  },
+  "states": [
+    {
+      "State": "default",
+      "Trigger": "Nothing typed, no voice",
+      "Duration": "—",
+      "What changes": "Keyboard on the left. Close and microphone on the right."
+    },
+    {
+      "State": "typing",
+      "Trigger": "Keyboard pressed",
+      "Duration": "—",
+      "What changes": "The field appears above the bar with its placeholder. Send joins close and microphone."
+    },
+    {
+      "State": "review",
+      "Trigger": "Has text",
+      "Duration": "—",
+      "What changes": "The field shows the text at foreground/primary."
+    },
+    {
+      "State": "listening",
+      "Trigger": "Microphone pressed",
+      "Duration": "Until close",
+      "What changes": "The Prompt Wave, centred. Close cancels."
+    },
+    {
+      "State": "live",
+      "Trigger": "Set by the app",
+      "Duration": "While the session is open",
+      "What changes": "Add, video and microphone on the left. Close on the right."
+    },
+    {
+      "State": "reasoning",
+      "Trigger": "A reply is in progress",
+      "Duration": "Until the app clears it",
+      "What changes": "The Companion mark and two lines. Close stops."
+    },
+    {
+      "State": "closed",
+      "Trigger": "Set by the app",
+      "Duration": "—",
+      "What changes": "Only close."
+    }
+  ],
+  "behavior": [
+    {
+      "Type": "Motion",
+      "Description": "No transition is defined. Each state is a swap of the bar's contents."
+    },
+    {
+      "Type": "Wave motion",
+      "Description": "The bars mimic the sound pattern being dictated. 15 bars scale between 0.45 and 1.35 over 1.1s, ease-in-out, each 0.09s after the last. Still under reduced motion. No motion token."
+    },
+    {
+      "Type": "Field",
+      "Description": "Transparent, above the bar, text aligned to the end. The app darkens what is behind it."
+    },
+    {
+      "Type": "Keyboard",
+      "Description": "Pressing the keyboard button focuses the field, which raises the on-screen keyboard."
+    },
+    {
+      "Type": "Send",
+      "Description": "Enter sends, Shift+Enter adds a line. An empty send does nothing."
+    },
+    {
+      "Type": "Close",
+      "Description": "Cancels voice, stops reasoning, otherwise tells the app to close."
+    },
+    {
+      "Type": "Voice",
+      "Description": "The component never opens the microphone. The app moves the voice steps on."
+    },
+    {
+      "Type": "Voice steps",
+      "Description": "Code only. Listening splits into listening, active-listening and transcribing. They look the same, and the wave is still while transcribing."
+    },
+    {
+      "Type": "Dock",
+      "Description": "Code only. Locks the prompt to the foot of the screen, of its scroll area, or not at all. Screen is the default."
+    },
+    {
+      "Type": "Disabled",
+      "Description": "Code only. Disables the field and its buttons, except close. There is no disabled variant."
+    }
+  ],
+  "content": [
+    {
+      "Property": "Placeholder",
+      "Type": "text",
+      "Description": "Short and conversational. The sample is content, not API."
+    },
+    {
+      "Property": "Value",
+      "Type": "text",
+      "Description": "Grows to 4 lines, then scrolls."
+    },
+    {
+      "Property": "Reasoning lines",
+      "Type": "text",
+      "Description": "A title and a detail, one short line each."
+    },
+    {
+      "Property": "Buttons",
+      "Type": "nested Icon Button",
+      "Description": "The icons are fixed per state. There is no slot."
+    }
+  ],
+  "usage": {
+    "do": [
+      "Dock it to the foot of the screen, over the content.",
+      "Darken the content behind the field so the text reads."
+    ],
+    "dont": [
+      "Don't restyle it for light mode. It is always dark.",
+      "Don't give the field a surface or border."
+    ]
+  },
+  "accessibility": [
+    "The root is a named group.",
+    "Every button is an icon with a name. Close is named for what it does: close, cancel voice, stop.",
+    "Voice steps and the reasoning lines are announced through a polite live region. The visible copies are hidden from assistive tech.",
+    "Buttons are 64 and 56 in Gloved size mode."
+  ],
+  "layoutTheming": [
+    {
+      "Property": "Size",
+      "Type": "Fill width, hug height",
+      "Description": "The full width of the screen. The 402 width is Figma only."
+    },
+    {
+      "Property": "Bar",
+      "Type": "Fixed",
+      "Description": "space/md padding on surface/subtle. space/xs between the trailing buttons."
+    },
+    {
+      "Property": "Field",
+      "Type": "Fixed",
+      "Description": "space/sm above and below, space/md at the sides. body/xsmall at foreground/primary. No fill."
+    },
+    {
+      "Property": "Buttons",
+      "Type": "Fixed",
+      "Description": "Icon Button at Shape=full. Medium in outline-subtle and primary on the right, small in text on the left."
+    },
+    {
+      "Property": "Modes",
+      "Type": "Theming",
+      "Description": "Companion theme, Dark mode and Gloved size mode on every variant. In code the root sets all three on itself unless overwritten."
+    },
+    {
+      "Property": "Backdrop",
+      "Type": "Figma only",
+      "Description": "The dark fill behind the variants belongs to the set. The component is transparent above the bar."
+    },
+    {
+      "Property": "Safe area",
+      "Type": "Code only",
+      "Description": "Adds the device's bottom inset to the bar's bottom padding when docked."
+    }
+  ],
+  "visualReference": {
+    "policy": "No images are stored; every node deep-links into Figma so a shot can be pulled on demand and is never stale.",
+    "page": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=6649-196",
+    "componentSet": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9400-1136",
+    "metadata": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9404-1285",
+    "variants": {
+      "state": {
+        "default": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9400-985",
+        "typing": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9400-1016",
+        "review": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9400-1037",
+        "listening": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9400-1058",
+        "live": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9400-1083",
+        "reasoning": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9400-1110",
+        "closed": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9400-1128"
+      },
+      "promptWave": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9393-1696"
+    }
+  },
+  "issues": [
+    {
+      "severity": "warn",
+      "source": "API vs Property Breakdown",
+      "detail": "Media Actions is bound to no layer, so switching it changes nothing. Metadata says it adds voice message and add beside the keyboard in default; those two buttons are always drawn there."
+    },
+    {
+      "severity": "warn",
+      "source": "Property Breakdown",
+      "detail": "Media Actions defaults to true in Figma while its own row says the code default is false. One of them has to change."
+    },
+    {
+      "severity": "warn",
+      "source": "gaps",
+      "detail": "The reasoning mark is an Icon at Size=custom, measured 32Px, with no size token."
+    },
+    {
+      "severity": "note",
+      "source": "Prompt Wave",
+      "detail": "Prompt Wave has one variant, Prompt=companion. Here its bars are overridden to foreground/primary and take the Gloved sizes; there is no ambient variant to pick."
+    },
+    {
+      "severity": "note",
+      "source": "Icon",
+      "detail": "The Companion mark paints a gradient on its vector. A font glyph takes currentColor, so the mark's colour is not set by a token here."
+    },
+    {
+      "severity": "note",
+      "source": "Accessibility metadata",
+      "detail": "The 64 and 56 quoted for the buttons are control/md and control/sm in Gloved size mode."
+    },
+    {
+      "severity": "note",
+      "source": "Behavior metadata",
+      "detail": "Dock, disabled and the three voice steps are described as code only. Figma has no property or variant for them."
+    },
+    {
+      "severity": "note",
+      "source": "coverage",
+      "detail": "Prompt Wave has no metadata frame. Its motion is described in this component's Behavior rows and has no motion token."
+    }
+  ]
+}

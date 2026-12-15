@@ -1,13 +1,13 @@
 {
   "url": "https://claude.ai/artifact/FB685boKEuodGJj7Xw3ymX",
-  "publishedAt": "2026-12-07T20:45:51.309Z",
+  "publishedAt": "2026-12-14T18:24:19.978Z",
   "areas": {
-    "components": "559a15b14d9b9775312dfe0d4ab5ee4b73be28c5c52bda921d5fc2e506f1f65a",
+    "components": "91d4295f941768b2595c556636c2859c5d515d9436a76b34517e223db4071efc",
     "tokens": "412b2812109d26afb6570b12b592f70f7d52d48359c3eccdd5d1e5e6dbd959d8",
     "icons": "6c81fb89a1f6a04e4038c575194c40071ade304eb1b9489e7e8605b501706507",
-    "specs": "4a8d1686e0326b7c68327afd090efcc9a61bdd92c1270bef90def8f937d2b479",
+    "specs": "ff3595cdaa05631bdf4f1b76b1ed6e5bbc76ecf4b55472a9c0ad57f3b6663e1b",
     "docs": "c8c36d08ec098af690e9d839ce1e2d518f15eac8f670d9af4ba7f818f325428f",
-    "skills": "4b06da3982b1d727cdc0e5553d349f3cdd97ee630d3314ddad5cb7385715268e",
-    "guide": "7e904cfada1017264c3a54c725026e2ec91716bd5df2f5658d9bfd44f14a8c15"
+    "skills": "aa70da3503b0ab3f4c1429fccb8ed7eb435c7af1dd1dcd6b9f3fc940c279fd5f",
+    "guide": "bfab192a2411c36040d2b0d4a058e5981c58c42d573cd3243163c1afee82b9fc"
   }
 }

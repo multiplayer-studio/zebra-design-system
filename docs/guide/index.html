@@ -1,4 +1,5 @@
 <title>Zebra DS Playbook</title>
+<meta name="claude:search" content="The Manager's Playbook for the Zebra Design System. It gives step-by-step playbooks for looking after components, tokens, icons, specs and skills, with live component examples, a Figma status table and known gaps. A long reference page with tabs, tables and prompts to copy. Also called the Zebra DS guide.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;700&display=swap">
@@ -395,6 +396,8 @@
 <tr><td>Message Input</td><td>Built from <code>specs/message-input</code> in all three packages (17 Nov 2026). React moved out of <code>/experimental</code>. The web component and Zeta Web show image attachments as a file chip, without React's thumbnail.</td></tr>
 <tr><td>Chat Message</td><td>Built from <code>specs/chat-message</code> in all three packages (17 Nov 2026). Figma has no first assistant message in a channel, and the spec lists Figma inconsistencies the builds follow as intended.</td></tr>
 <tr><td>File Upload</td><td>Built from <code>specs/file-upload</code> in all three packages (17 Nov 2026). Zeta Web's refined elements drop <code>active</code>, boolean <code>error</code> and <code>flavor</code> (breaking). Its ring shows the percentage inside the circle.</td></tr>
+<tr><td>Companion Prompt, Ambient Prompt</td><td>Specs extracted from the Companion Figma branch (10 Dec 2026): <code>specs/companion-prompt</code> and <code>specs/ambient-prompt</code>. They are not in the main Figma file yet, so Figma Status does not list them. Built from them in all three libraries (10 Dec 2026). In Figma, Ambient Prompt's Media Actions property changes nothing.</td></tr>
+<tr><td>Carousel, Suggestion Chip</td><td>Built from <code>specs/carousel</code> and <code>specs/suggestion-chip</code> in all three libraries (10 Dec 2026). They are not in the main Figma file yet, so Figma Status does not list them.</td></tr>
             <tr><td>Automatic releases</td><td>Changesets and the Release workflow cover all six packages; publishing to npm stays dormant until the npm org and <code>NPM_TOKEN</code> exist.</td></tr>
             <tr><td>Spec noise</td><td>A 7 November review flagged 43 of 48 specs for noise: extraction diaries, resolved issues kept as changelog, the same prose repeated. Corrections are in <code>specs/spec-noise-corrections.md</code>; new spec writing follows <code>specs/spec-writing-guidance.md</code>. The specs themselves are unchanged.</td></tr>
           </tbody>
@@ -993,12 +996,13 @@
         { text: "Copy a link to the frame, the frame of screens, or the section. Every screen in it is rebuilt." },
         { say: "Rebuild this design with the Zebra Design System <Figma link>" },
         { text: "Answer where the rebuild goes: beside the original, a new Rebuild section, or an existing one." },
-        { text: "Claude Code rebuilds each screen in the same file from Zebra components, semantic tokens and text styles. Blocks the library doesn't have become local components made from Zebra parts." },
-        { text: "Two checks run before it reports: an audit that flags anything not from the system, and a side-by-side comparison with the original." },
+        { text: "Claude Code reads every part of each screen, then matches each value to the token that holds it and each part to its component's spec." },
+        { text: "It rebuilds each screen in the same file from Zebra components, semantic tokens and text styles. Blocks the library doesn't have become local components made from Zebra parts." },
+        { text: "Two checks run before it reports: a measured comparison with the original, part by part, and an audit that flags anything not from the system or a token used for the wrong job." },
         { text: "Read the report: differences from the original, gaps, and up to six recommendations. Pick any to implement; they go on a copy so the faithful rebuild stays." }
       ],
       example: "ex-rebuild",
-      done: ["Every screen in the link rebuilt", "Audit clean", "Each screen compared with its original", "Differences and gaps listed", "Recommendations answered"],
+      done: ["Every screen in the link rebuilt", "Audit clean", "Each screen measured against its original", "Differences and gaps listed", "Recommendations answered"],
       trouble: [
         ["A Zebra component won't import", "It isn't published yet, or the file doesn't have the Zebra library enabled. Enable it in the file's libraries."],
         ["The rebuild uses an older token name", "The published library is behind the file. Publish it, then ask Claude Code to re-point the rebuild."],

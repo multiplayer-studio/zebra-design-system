@@ -15,26 +15,52 @@ It never touches code. `zebra-figma-page-build` goes the other way (Figma → a 
 Load **figma-use** and **figma-generate-design** before the first `use_figma` call, and pass
 `skillNames: "figma-use,figma-generate-design"` on every call.
 
+## How it stays accurate
+
+A component spec is made by reading Figma into a contract, then cross-checking it. A rebuild is the same work
+run in both directions, and every step has a script, so the result doesn't depend on judging a picture:
+
+| Step | What happens | Decided by |
+|---|---|---|
+| **Read** | The source becomes a blueprint: every part, with its measured position, layout, paint and type | `read-source.js`, `scan-dividers.js` |
+| **Resolve** | Every value gets a token, every part gets a component, by the system's own rules | `resolve.mjs` over `tokens/`, `spec-brief.mjs` over `specs/`, `patterns/zebra.md` |
+| **Write** | The screen is built from the blueprint, through helpers that take names, never values | `helpers.js` |
+| **Prove** | The rebuild is read back and measured against the source, then checked against the rules | `parity.js`, `audit.js` |
+
+A picture is the last look, never the source of a value and never the proof of a match.
+
 ## Rules
 
-1. **System only.** Every instance is a Zebra library component or a local pattern component built from them.
-   Every colour, gap, padding, radius and stroke is bound to a Zebra variable; every text has a Zebra text style;
-   every shadow a Zebra effect style. No old-library instances, no old variables, no detached instances, no raw
-   values. The only exception is image content (photos, product shots), copied from the source.
-2. **Semantic tokens.** Choose tokens by what a value is for (`surface/card`, `foreground/secondary`,
-   `space/lg`), not by matching its hex. Palette and primitive variables are not for direct use.
-3. **Faithful first.** Same frame sizes, same layout, same content (real copy, not placeholders), same visual
-   weight. Differences come only from Zebra's own components looking like themselves, and each one that is
-   visible gets listed. Improvements go in recommendations, never silently into the rebuild.
-4. **Compose, don't hand-draw.** When the library has no component for a block that repeats or that a product
+1. **Read before you build.** Nothing is built from a screenshot. Every part comes from the blueprint
+   ([references/blueprint.md](references/blueprint.md)), and the blueprint accounts for every text, image,
+   line and icon the read returned.
+2. **System only.** Every instance is a Zebra library component or a local pattern component built from them.
+   Every colour, gap, padding, radius and stroke is bound to a Zebra variable; every text has a Zebra text
+   style; every shadow a Zebra effect style. No old-library instances, no old variables, no detached
+   instances, no raw values. The only exception is image content (photos, product shots), copied from the
+   source.
+3. **Tokens by value, then by role.** A token is taken because `resolve.mjs` shows it holds the source's value
+   in the screen's mode, and because its role is what the part is. Semantic tokens only, each used for what it
+   is made for ([references/tokens.md](references/tokens.md)).
+4. **Components by their spec.** A component is placed the way its spec says: props set on purpose, slots
+   filled, nothing detached, Usage followed. One shape for the whole screen
+   ([references/mapping.md](references/mapping.md)).
+5. **Compose, don't hand-draw.** When the library has no component for a block that repeats or that a product
    team would reuse, make a local pattern component from Zebra parts. Never draw a stand-in for a library
    component that exists.
-5. **Every screen.** A section or a frame of screens means every screen in it, in its original arrangement,
+6. **Faithful first.** Same frame sizes, same layout, same content (real copy, not placeholders), same visual
+   weight. Differences come only from Zebra's own components and tokens being themselves, and each one is
+   written in the blueprint when it is found and listed in the report. Improvements go in recommendations,
+   never silently into the rebuild.
+7. **Measured, not judged.** A screen is done when `parity.js` and `audit.js` say so. Every finding is fixed,
+   or kept with the Zebra component or token that causes it named. Tolerances are never raised and the source
+   is never edited.
+8. **Every screen.** A section or a frame of screens means every screen in it, in its original arrangement,
    with its annotations carried across.
-6. **Ask where it goes**, once, before writing anything: beside the original, a new "Rebuild" section, or an
+9. **Ask where it goes**, once, before writing anything: beside the original, a new "Rebuild" section, or an
    existing one.
-7. **Published library only.** Builds import by key from the published Zebra library. If the repo's `tokens/`
-   is ahead of what's published, use the published name and say so.
+10. **Published library only.** Builds import by key from the published Zebra library. If the repo's `tokens/`
+    is ahead of what's published, use the published name and say so.
 
 ## Scripts
 
@@ -42,98 +68,134 @@ Load **figma-use** and **figma-generate-design** before the first `use_figma` ca
 |---|---|---|
 | `scripts/catalog.mjs` | node | Zebra's published components, icons, variables and styles with keys (cached a day). `--find <word>`; `--keys "<exact names>"` → the `K` map for build calls (misses print close names, same-named sets resolve from `specs/`); `--api "<names>"` → component APIs (props with `#ids`, variant options, default variant, size, exposed instances) over REST, cached |
 | `scripts/inventory.js` | use_figma, read | What to rebuild: the screens in a frame or section, what each is made of, existing Rebuild sections |
-| `../zebra-figma-page-build/scripts/read-screens.js` | use_figma, read | Each screen in detail: layout, tokens, text styles and sizes, instances with variants and props, images |
+| `scripts/read-source.js` | use_figma, read | **The blueprint read.** Every visible node: position, layout, sizing, paints with resolved colours, strokes by side, radius, effects, full text settings, instance variants, props and overrides, icon colours, images, modes. Plus `values` (every distinct value, for `resolve.mjs`) and `notRead` (what didn't fit) |
+| `../zebra-figma-page-build/scripts/scan-dividers.js` | use_figma, read | Every line that divides a screen, including ones drawn inside instances |
+| `scripts/resolve.mjs` | node | A measured value → the Zebra token or text style that holds it, from `tokens/`, in the screen's modes, limited to tokens scoped for that use |
+| `scripts/spec-brief.mjs` | node | What a component's spec says about using it: API, slots, internal variations, usage, layout, issues. `--list` shows every spec |
 | `../zebra-figma-page-build/scripts/export-images.mjs` | node | PNGs of source and rebuilt screens (REST) |
-| `scripts/component-api.js` | use_figma, read | Fallback for `catalog.mjs --api`: same output, read in the target file — only to verify an import that failed |
+| `scripts/component-api.js` | use_figma, read | Fallback for `catalog.mjs --api`: same output, read in the target file. Only to verify an import that failed |
 | `scripts/place.js` | use_figma, **writes** | Empty target frames beside the source or in a Rebuild section |
-| `scripts/helpers.js` | paste into build calls | `inst`, `iconInto`, `icon`, `mode`, `frame`, `fill`, `stroke`, `gap`, `pad`, `radius`, `effect`, `text`, `imageFrom`, `add` — all take names from `K`, never values |
-| `scripts/audit.js` | use_figma, read | The gate: anything not from the system |
-| `scripts/compare.py` | python | Source \| rebuild \| difference, with a mismatch score per region |
+| `scripts/helpers.js` | paste into build calls | `inst`, `setProps`, `iconInto`, `icon`, `mode`, `setMode`, `shapeAll`, `frame`, `fill`, `stroke`, `gap`, `pad`, `radius`, `bind`, `effect`, `text`, `imageFrom`, `add`. All take names from `K`, never values |
+| `scripts/parity.js` | use_figma, read | **The accuracy gate.** Source against rebuild, by what each renders: every text, image, line, surface and icon, by position, size, colour and type setting |
+| `scripts/audit.js` | use_figma, read | **The rules gate.** Anything not from the system, a token used outside its role, mixed shapes, stand-ins, hand-placed layout |
+| `scripts/compare.py` | python | Source \| rebuild \| difference, as one image for the last look |
 
 Run the node scripts from the repo root (`export PATH="$HOME/.nvm/versions/node/v24.13.1/bin:$PATH"` if node
 isn't found). Scripts with an `INPUT` block: replace the placeholders and pass the whole file as `code`.
 
 ## Workflow
 
-### 1. Read the source
+### 1. Scope
 
 - From the link take `fileKey` and `node-id` (`1-15353` → `1:15353`). `create_session` once, and run
   `node scripts/catalog.mjs` in the same turn (it refreshes if older than a day; they're independent).
-- Run `inventory.js` on the node. It returns the screens (one, or all in the section/frame, in reading order),
-  their annotations, what each is made of, and any existing Rebuild sections. Post one line: what will be
-  rebuilt ("6 screens of My Printers, plus 3 dialogs").
-- As soon as inventory returns ids, start `export-images.mjs` (1x, into the scratchpad) **in the background**
-  and move on to step 2 — look at each shot when it lands. This is the reference you'll compare against.
+- Run `inventory.js` on the node. It returns the screens (one, or all in the section or frame, in reading
+  order), their annotations, what each is made of, and any existing Rebuild sections. Post one line: what will
+  be rebuilt ("6 screens of My Printers, plus 3 dialogs").
+- Start `export-images.mjs` (1x, into the scratchpad) **in the background** for the last look in step 6.
 
 ### 2. Ask where it goes
 
 One AskUserQuestion, per [references/layout.md](references/layout.md). Recommend a new Rebuild section for a
 section or several screens, beside the original for one screen.
 
-### 3. Map
+### 3. Read the source into a blueprint
 
-Run `read-screens.js` on each distinct screen (states that only differ by hover or a dialog can share one read).
-Then build the mapping table — old part → Zebra component / local component / layout, old values → tokens,
-old text → Zebra text styles — following [references/mapping.md](references/mapping.md):
+Follow [references/blueprint.md](references/blueprint.md).
 
-- find candidates with `catalog.mjs --find`, then read all their APIs in one `catalog.mjs --api "<names>"`
-  (REST, cached — no Figma round trip; `component-api.js` only if a build import later fails);
-- check the target Rebuild section's Local components row first: a pattern an earlier rebuild already composed
-  from Zebra parts (a wizard header, a list row) is reused as-is, not rebuilt;
-- decide the new local pattern components (what repeats, what has no library match) and their properties;
-- collect every name you'll use and run `catalog.mjs --keys "<all of them>"` once: that's `K`. Fix any
-  miss using the close names it prints; same-named sets are picked from `specs/` automatically.
+- Run `read-source.js` on every distinct screen, and `scan-dividers.js` on the same ids, in one message.
+  States that share a base (a dialog over a page, a hover) share the base's read; read what differs.
+- If `notRead` isn't empty, read those ids too. Split a dense screen by region with `originId` set to the
+  screen, so positions still line up.
+- Write the blueprint: the screen's size, palette mode, size mode and shape first, then one line per part with
+  what it measures. Count the texts, images, lines and icons and check each has a line.
 
-### 4. Place and build
+### 4. Resolve every line
 
-Run `place.js` with the user's choice. Then build, **one mutating call at a time** (never in parallel):
+- **Tokens** ([references/tokens.md](references/tokens.md)): paste the read's `values` into one
+  `resolve.mjs` call, with the screen's `--palette` and `--device`. An exact match is the token; several
+  matches are settled by role; no match is the nearest in the right role, written down as a difference.
+- **Components** ([references/mapping.md](references/mapping.md)): role → `patterns/zebra.md` → component.
+  Then one `spec-brief.mjs "<names>"` and one `catalog.mjs --api "<names>"` for all of them. Choose each
+  variant and prop from the spec and the source's measurements.
+- **Local components:** check the target Rebuild section's Local components row first and reuse what is
+  there. Decide the new ones (what repeats, what has no library match) and their properties.
+- Finish the blueprint: every value has a token or style, every part a component, a local component or
+  layout, and every difference is on its line.
+- Collect every name and run `catalog.mjs --keys "<all of them>"` once: that's `K`. A miss means the name
+  isn't published: fix it from the close names it prints.
+
+### 5. Place and build
+
+Run `place.js` with the user's choice. Then build from the blueprint, **one mutating call at a time** (never
+in parallel):
 
 1. **Local components first**, into the Local components row (layout.md), so screens can use instances.
 2. **Each screen**, one call per screen (split a dense screen into two or three calls by region: shell,
    content, overlays). Every call is `const K = {...}` + the whole of `helpers.js` + the build code, appending
-   into the target frame by id. Use auto-layout, fill real copy, set component properties instead of editing
-   text inside instances, and copy images with `imageFrom`.
+   into the target frame by id.
+   - Set the screen's modes first with `setMode` when it isn't Light on Desktop.
+   - Build in the blueprint's nesting, with auto-layout and the blueprint's sizing (FILL, HUG, FIXED).
+   - Set every component property the blueprint lists, and fill real copy through properties.
+   - Copy images with `imageFrom`. Place every line as a Divider.
+   - End the screen's last call with `shapeAll(screen, "<shape>")`.
 3. **Annotations** (stage labels, arrows, notes) at the offset `place.js` returned.
 
 Return the ids you create from every call.
 
-### 5. Check, fix, repeat
+### 6. Prove it
 
-- **Audit** every rebuilt screen and local component with `audit.js` (`K` = the map you built with, plus any
-  library part a component puts in its own slots, e.g. Global Header's Brand Logo Horizontal, or that a reused
-  local component holds in its slots, e.g. Step Card/Round). Local components reused from an earlier rebuild go
-  in `allowLocal` instead of being re-audited. Fix every
-  blocking finding: a foreign instance, raw colour, unbound spacing, missing text style or foreign token.
-  `non-semantic` and `opacity` are warnings: fix them unless there's a reason, and say the reason.
-- **Compare** each screen: export the rebuild at 1x, run `compare.py source.png rebuild.png out.png`, read the
-  image. Fix layout, sizing, spacing and content drift until what remains is only Zebra components' own look.
-  Re-export only what you changed.
+Run the two gates on every rebuilt screen. Both must pass before the report.
 
-Done means: audit clean, every screen compared, every remaining visual difference explained.
+1. **Parity:** `parity.js` with every `{ source, rebuild }` pair. Fix what it lists and run it again:
+   - `missing-*`: a part in the blueprint didn't get built. Build it.
+   - `extra-*`: something the source doesn't have, usually a component's placeholder copy or a default part
+     left on. Set the property or turn the part off.
+   - `*-moved`, `*-box`, `text-wrap`: layout drift. Fix the gap, padding, sizing or alignment it points at.
+   - `text-type`, `*-colour`, `*-fill`, `*-stroke`, `*-radius`: the wrong style or token. Go back to
+     `resolve.mjs`.
 
-### 6. Report
+   A finding may stay only when the blueprint already lists it as a difference and a Zebra component or token
+   causes it (Global Header is 56 tall where the source was 52). Stop after three rounds on the same finding
+   and report it.
+2. **Audit:** `audit.js` on every rebuilt screen and local component (`K` = the map you built with, plus any
+   library part a component puts in its own slots, or that a reused local component holds). Local components
+   reused from an earlier rebuild go in `allowLocal`. Fix every blocking finding: a foreign instance, raw
+   colour, unbound spacing, missing text style, foreign token, or a token used outside its role. The rest are
+   warnings: fix them unless there's a reason, and say the reason.
+3. **Then look, once.** Export the rebuild at 1x and run `compare.py source.png rebuild.png out.png` for each
+   screen. Look for what measuring can't see: an image's crop, the wrong glyph, clipped text, balance. Fix
+   what you see and run parity again.
+
+Done means: parity has no finding that isn't a listed difference, the audit is clean, and every screen has
+been looked at.
+
+### 7. Report
 
 Short, with node links:
 
 ```
 Rebuilt <n> screens of <source> into <placement> (<link>).
 
-Made from: <Zebra components used, with counts>. Local components: <name — what it's made of>.
-Audit: clean. Compare: <screen — differs x%, why> for each screen.
+Made from: <Zebra components used, with counts>. Local components: <name, what it's made of>.
+Parity: <screen: n parts measured, n differences kept> for each screen. Audit: clean.
 
-Differences from the original
-- Text: <old style/size> → <Zebra style>, <where>
-- <part>: <old look> → <Zebra component's look>
+Differences from the original (each one measured)
+- Text: <old size/line/weight> → <Zebra style>, <where>
+- Colour: <old value> → <token>, <where>
+- <part>: <old size or look> → <Zebra component's>
 Gaps
-- <old part with no good Zebra match> → <what was used>
+- <old part with no Zebra match> → <what was used>
+- <component with no spec> → built from its Figma API alone
 - <token in tokens/ not yet published> → <published one used>
 ```
 
-### 7. Recommend, then offer to implement
+### 8. Recommend, then offer to implement
 
 Follow [references/recommendations.md](references/recommendations.md): up to six specific improvements, then ask
 which to implement and whether on a copy (recommended) or in place. Implement the chosen ones under the same
-rules, re-run the audit, and report one line per change.
+rules, re-run the audit, and report one line per change. Parity doesn't apply to a recommended copy: it
+differs from the source on purpose.
 
 ## Gotchas
 

@@ -1,0 +1,169 @@
+/* AmbientPrompt — every colour, space and radius is a
+   semantic token from the shared token layer. Keyed off data-state on the
+   root. The root sets the Companion theme, Dark mode and Gloved size mode on
+   itself (data-theme-ext, data-theme-mode, data-size-mode), so the tokens
+   here resolve to those.
+
+   Not tokenised, because no token exists yet: the hover and press scrims on
+   the neutral and ghost buttons (color-mix, as Button's ghost scrim).
+
+   Spec: specs/ambient-prompt/ambient-prompt.spec.json */
+
+.zds-ambient-prompt {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  /* The root paints nothing: only the bar has a surface, the field floats. */
+  background: transparent;
+  color: var(--foreground-primary);
+  font: var(--text-body-medium);
+  letter-spacing: var(--body-medium-letter-spacing);
+}
+
+/* ---- dock: locked to the foot of the screen, edge to edge -------------- */
+/* z-index is not tokenised: 1 only lifts it above the content it covers. */
+.zds-ambient-prompt[data-dock="screen"] {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  inline-size: auto;
+  z-index: 1;
+}
+.zds-ambient-prompt[data-dock="container"] {
+  position: sticky;
+  inset-block-end: 0;
+  /* In a column layout this pushes it to the foot when the content is short. */
+  margin-block-start: auto;
+  z-index: 1;
+}
+.zds-ambient-prompt:is([data-dock="screen"], [data-dock="container"]) {
+  --zds-ambient-safe: env(safe-area-inset-bottom, 0px);
+}
+
+/* ---- field: transparent, above the bar --------------------------------- */
+/* No surface, border or focus outline of its own: the text sits straight on
+   the content behind, aligned to the end, where the send button is. */
+.zds-ambient-prompt__field {
+  box-sizing: border-box;
+  display: flex;
+  padding: var(--space-sm) var(--space-md);
+  background: transparent;
+  cursor: text;
+}
+.zds-ambient-prompt__text {
+  flex: 1;
+  min-inline-size: 0;
+  max-block-size: 4lh;
+  margin: 0;
+  padding: var(--space-none);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: var(--text-body-xsmall);
+  letter-spacing: var(--body-xsmall-letter-spacing);
+  text-align: end;
+  caret-color: var(--interactive-primary-background-default);
+  resize: none;
+  field-sizing: content;
+  overflow-y: auto;
+}
+.zds-ambient-prompt__text::placeholder {
+  color: var(--foreground-tertiary);
+  opacity: 1;
+}
+
+/* ---- bar --------------------------------------------------------------- */
+.zds-ambient-prompt__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* No minimum gap between the two groups: at 402 wide the fullest row
+     (three ghost buttons, close and microphone) only just fits. */
+  padding: var(--space-md);
+  padding-block-end: calc(var(--space-md) + var(--zds-ambient-safe, 0px));
+  background: var(--surface-subtle);
+}
+.zds-ambient-prompt__leading {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+}
+.zds-ambient-prompt__trailing {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-inline-start: auto;
+}
+.zds-ambient-prompt__status {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zds-ambient-prompt__sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- round buttons ----------------------------------------------------- */
+/* Icon Buttons (full shape) at their own medium and small sizes; Gloved size
+   mode makes them 64 and 56. Only colour is the prompt's own: neutral is the
+   light button that stands out on the dark bar, ghost is a bare glyph, and
+   both get a scrim for hover and press. primary is the primary flavour
+   untouched. */
+.zds-ambient-prompt .zds-button.zds-ambient-prompt__orb[data-tone="neutral"] {
+  --zds-button-bg: var(--surface-inverse);
+  --zds-button-fg: var(--foreground-inverse);
+  --zds-button-border: var(--border-default);
+}
+.zds-ambient-prompt .zds-button.zds-ambient-prompt__orb[data-tone="ghost"] {
+  --zds-button-bg: transparent;
+  --zds-button-fg: var(--foreground-primary);
+  --zds-button-border: transparent;
+}
+.zds-ambient-prompt .zds-button.zds-ambient-prompt__orb:is([data-tone="neutral"], [data-tone="ghost"]):hover:not([data-disabled]) {
+  box-shadow: inset 0 0 0 999px color-mix(in srgb, currentColor 10%, transparent);
+}
+.zds-ambient-prompt .zds-button.zds-ambient-prompt__orb:is([data-tone="neutral"], [data-tone="ghost"]):active:not([data-disabled]) {
+  box-shadow: inset 0 0 0 999px color-mix(in srgb, currentColor 18%, transparent);
+}
+.zds-ambient-prompt .zds-button.zds-ambient-prompt__orb[data-tone="ghost"][data-disabled] {
+  --zds-button-fg: var(--foreground-disabled);
+}
+
+/* ---- state: reasoning -------------------------------------------------- */
+.zds-ambient-prompt__reasoning {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-inline-size: 0;
+}
+/* The Companion mark: the glyph in the primary colour. */
+.zds-ambient-prompt__mark {
+  --zds-icon-size: var(--control-xs);
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  color: var(--interactive-primary-background-default);
+}
+.zds-ambient-prompt__reasoning-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-none);
+  min-inline-size: 0;
+}
+.zds-ambient-prompt__reasoning-title {
+  font: var(--text-label-medium);
+}
+.zds-ambient-prompt__reasoning-detail {
+  font: var(--text-body-xsmall);
+  color: var(--foreground-tertiary);
+}

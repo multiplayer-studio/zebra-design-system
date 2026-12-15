@@ -1,0 +1,648 @@
+{
+  "component": {
+    "name": "Carousel",
+    "slug": "carousel",
+    "source": {
+      "fileKey": "A3in3bDLtaiWWm64Frno2v",
+      "setId": "9438:406",
+      "key": "0097867058aa841ae7da7e57d2752e5af267a51f",
+      "page": "Carousel",
+      "pageNodeId": "9436:13774",
+      "boardId": "9437:2643",
+      "metadataFrameId": "9437:2927",
+      "url": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9438-406",
+      "extractedAt": "2026-12-10",
+      "variantCount": 3,
+      "extractionNote": "Read from the Companion branch of the library file, over all 3 variants of Carousel and all 5 of Carousel Indicators. Nested Card base and Icon Button instances were read for their variant and overrides only; their own specs hold the rest."
+    }
+  },
+  "summary": "Shows a row of cards with one in focus at the centre and its neighbours peeking in at the sides. People move through the cards by swipe, drag, pressing a side card, the arrow keys, the dots or the chevron buttons.",
+  "api": {
+    "slide": {
+      "type": "enum",
+      "figmaName": "Slide",
+      "values": [
+        "first",
+        "middle",
+        "last"
+      ],
+      "default": "first",
+      "controls": [
+        "track",
+        "previous",
+        "next",
+        "indicators"
+      ],
+      "intent": {
+        "first": "Figma only. Derived from index in code, not a prop. The first card is centred, so there is no previous button.",
+        "middle": "Any card between the ends. Both chevron buttons can show.",
+        "last": "The last card is centred, so there is no next button."
+      },
+      "note": "Derived from the index in code, not a property."
+    },
+    "showIndicators": {
+      "type": "boolean",
+      "figmaName": "Show Indicators#9438:0",
+      "default": true,
+      "controls": [
+        "indicators"
+      ],
+      "intent": {
+        "true": "showIndicators in code. The dots sit under the track.",
+        "false": "No dots. They can sit elsewhere on the page through a controller."
+      }
+    },
+    "showArrows": {
+      "type": "boolean",
+      "figmaName": "Show Arrows#9438:4",
+      "default": false,
+      "controls": [
+        "previous",
+        "next"
+      ],
+      "intent": {
+        "false": "showArrows in code. No chevron buttons.",
+        "true": "A floating chevron button at each side of the track."
+      }
+    }
+  },
+  "internalVariations": [],
+  "contentInputs": [
+    {
+      "part": "slide",
+      "input": "children",
+      "sampleCount": 5,
+      "from": "Card base (Shape=rounded, hasHeader=false, hasFooter=false)",
+      "intent": "One slide per child. Card is the usual content. The five empty cards are sample content."
+    }
+  ],
+  "anatomy": [
+    {
+      "id": "root",
+      "kind": "container",
+      "role": "The carousel. A column of the viewport and the indicators.",
+      "layout": {
+        "direction": "vertical",
+        "gap": "space/md",
+        "crossAlign": "center"
+      },
+      "sizing": {
+        "h": "fill",
+        "v": "hug"
+      },
+      "measured": {
+        "widthPx": 880,
+        "heightPx": 456
+      }
+    },
+    {
+      "id": "track",
+      "kind": "container",
+      "number": 1,
+      "role": "A native scroller. The current slide is centred and the side slides step back.",
+      "figmaName": "Viewport",
+      "layout": {
+        "direction": "horizontal",
+        "gap": "space/md",
+        "crossAlign": "center",
+        "mainAlign": "start (first), center (middle), end (last)"
+      },
+      "sizing": {
+        "h": "fill",
+        "v": "hug"
+      },
+      "clips": true
+    },
+    {
+      "id": "slide",
+      "kind": "container",
+      "role": "One slide. It holds one card and centres it.",
+      "contains": "Card base",
+      "opacity": "side slides only, no token",
+      "measured": {
+        "widthPx": 336,
+        "heightPx": 420
+      }
+    },
+    {
+      "id": "previous",
+      "kind": "instance",
+      "number": 2,
+      "role": "Optional. Previous and next, floating over the track.",
+      "visibleWhen": "showArrows, and not on the first slide",
+      "component": "Icon Button (Size=medium, Shape=full, Flavour=contrast)",
+      "glyph": "chevron-left",
+      "position": {
+        "mode": "absolute",
+        "anchor": "left, vertical centre"
+      },
+      "effect": "Shadow/medium"
+    },
+    {
+      "id": "next",
+      "kind": "instance",
+      "number": 2,
+      "role": "Optional. Previous and next, floating over the track.",
+      "visibleWhen": "showArrows, and not on the last slide",
+      "component": "Icon Button (Size=medium, Shape=full, Flavour=contrast)",
+      "glyph": "chevron-right",
+      "position": {
+        "mode": "absolute",
+        "anchor": "right, vertical centre"
+      },
+      "effect": "Shadow/medium"
+    },
+    {
+      "id": "indicators",
+      "kind": "instance",
+      "number": 3,
+      "role": "Optional. A dot per slide and the sliding pill.",
+      "visibleWhen": "showIndicators",
+      "ref": "Carousel Indicators"
+    }
+  ],
+  "variants": {
+    "axis": "slide",
+    "base": "first",
+    "_note": "Each variant shows a different current slide. Nothing else changes.",
+    "table": [
+      {
+        "slide": "first",
+        "track.mainAlign": "start",
+        "previous": "absent",
+        "next": "present",
+        "indicators.current": 1,
+        "figmaNode": "9438:270"
+      },
+      {
+        "slide": "middle",
+        "track.mainAlign": "center",
+        "previous": "present",
+        "next": "present",
+        "indicators.current": 3,
+        "figmaNode": "9438:315"
+      },
+      {
+        "slide": "last",
+        "track.mainAlign": "end",
+        "previous": "present",
+        "next": "absent",
+        "indicators.current": 5,
+        "figmaNode": "9438:363"
+      }
+    ]
+  },
+  "subcomponents": [
+    {
+      "name": "Carousel Indicators",
+      "id": "9438:269",
+      "key": "da2f1d0ebdee502be143cb237314762f6cb24ee4",
+      "private": false,
+      "remote": false,
+      "boardId": "9437:2824",
+      "usedAt": [
+        "indicators"
+      ],
+      "summary": "One dot per slide and a pill that marks the current one. The pill moves with the track, so it follows a swipe. It sits under the Carousel, or anywhere on the page through a controller.",
+      "api": {
+        "current": {
+          "type": "enum",
+          "figmaName": "Current",
+          "values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "default": "1",
+          "controls": [
+            "thumb"
+          ],
+          "note": "Derived from the Carousel's index in code. The count is the number of slides."
+        }
+      },
+      "anatomy": [
+        {
+          "id": "root",
+          "kind": "container",
+          "layout": {
+            "direction": "horizontal",
+            "gap": "space/none"
+          },
+          "sizing": {
+            "h": "hug",
+            "v": "hug"
+          },
+          "measured": {
+            "widthPx": 120,
+            "heightPx": 24
+          }
+        },
+        {
+          "id": "dot",
+          "kind": "container",
+          "role": "The target for one slide. A button in code.",
+          "sizing": {
+            "h": "fixed, control/xs",
+            "v": "fixed, control/xs"
+          },
+          "contains": "mark"
+        },
+        {
+          "id": "mark",
+          "kind": "shape",
+          "size": "space/sm by space/sm",
+          "radius": "radius/pill",
+          "paint": {
+            "fill": "interactive/neutral/foreground/disabled"
+          }
+        },
+        {
+          "id": "thumb",
+          "kind": "container",
+          "role": "The cell of the current slide. In code one element that slides across the row.",
+          "sizing": {
+            "h": "fixed, control/xs",
+            "v": "fixed, control/xs"
+          },
+          "contains": "pill"
+        },
+        {
+          "id": "pill",
+          "kind": "shape",
+          "size": "space/xl by space/sm",
+          "radius": "radius/pill",
+          "paint": {
+            "fill": "interactive/neutral/foreground/default"
+          }
+        }
+      ],
+      "variants": {
+        "axis": "current",
+        "base": "1",
+        "table": [
+          {
+            "current": "1",
+            "thumb.position": 1,
+            "figmaNode": "9438:214"
+          },
+          {
+            "current": "2",
+            "thumb.position": 2,
+            "figmaNode": "9438:225"
+          },
+          {
+            "current": "3",
+            "thumb.position": 3,
+            "figmaNode": "9438:236"
+          },
+          {
+            "current": "4",
+            "thumb.position": 4,
+            "figmaNode": "9438:247"
+          },
+          {
+            "current": "5",
+            "thumb.position": 5,
+            "figmaNode": "9438:258"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Card base",
+      "id": "3201:53",
+      "key": "8b09d361afab4c74c0368d371e8b78bc1b438ea2",
+      "private": false,
+      "remote": false,
+      "spec": "specs/card/card.spec.json",
+      "usedAt": [
+        "slide"
+      ]
+    },
+    {
+      "name": "Icon Button",
+      "id": "2338:1763",
+      "key": "bb50df3a801cdd25acfa52b2fa88323bd465d08e",
+      "private": false,
+      "remote": false,
+      "spec": "specs/icon-button/icon-button.spec.json",
+      "usedAt": [
+        "previous",
+        "next"
+      ],
+      "glyphs": [
+        "chevron-left",
+        "chevron-right"
+      ]
+    }
+  ],
+  "tokens": {
+    "source": "tokens/ (see tokens/manifest.json)",
+    "color": [
+      "interactive/neutral/foreground/default",
+      "interactive/neutral/foreground/disabled",
+      "interactive/inverse/background/hover",
+      "focus/outline"
+    ],
+    "dimension": [
+      "space/none",
+      "space/xs",
+      "space/sm",
+      "space/md",
+      "space/xl",
+      "space/2xl",
+      "control/xs",
+      "control/lg",
+      "radius/pill",
+      "stroke/thick"
+    ],
+    "effect": [
+      "Shadow/medium"
+    ],
+    "motion": [
+      "animations/smooth"
+    ],
+    "glyphs": [
+      "chevron-left",
+      "chevron-right"
+    ],
+    "glyphNote": "Both glyphs exist in packages/icons/codepoints.json and are not retired. They are font glyphs in the rounded family and take currentColor.",
+    "themeAxes": "palette (Light, Dark, AAA Light, AAA Dark), size (Desktop, Mobile, Tablet, Gloved, Condensed), typography (same modes as size)."
+  },
+  "states": [
+    {
+      "state": "current slide",
+      "trigger": "Its centre is nearest the track's centre",
+      "duration": "animations/smooth",
+      "whatChanges": "Full size and full opacity. The only slide that takes focus and clicks."
+    },
+    {
+      "state": "side slide",
+      "trigger": "Every other slide",
+      "duration": "animations/smooth",
+      "whatChanges": "Scale 0.94 and opacity 0.6. Inert: a press only brings it to the centre."
+    },
+    {
+      "state": "moving",
+      "trigger": "A dot, chevron, key, side card or index change",
+      "duration": "The browser's smooth scroll",
+      "whatChanges": "Snapping is off until the track rests, so a move across several cards is not caught half way."
+    },
+    {
+      "state": "dragging",
+      "trigger": "The mouse travels 4px with the button down",
+      "duration": "Until release",
+      "whatChanges": "The track follows the pointer. Snapping is off and cards take no clicks."
+    },
+    {
+      "state": "at rest",
+      "trigger": "140ms with no scroll event",
+      "duration": "—",
+      "whatChanges": "Snapping returns. The nearest slide becomes current and onIndexChange fires once."
+    },
+    {
+      "state": "first or last",
+      "trigger": "The index is at an end",
+      "duration": "—",
+      "whatChanges": "The chevron button for that end is hidden. It keeps its place."
+    },
+    {
+      "state": "dot hover",
+      "trigger": "Pointer over a dot that is not current",
+      "duration": "animations/smooth",
+      "whatChanges": "The dot takes interactive/inverse/background/hover."
+    },
+    {
+      "state": "focus",
+      "trigger": "Keyboard focus on the track or a dot",
+      "duration": "—",
+      "whatChanges": "A stroke/thick outline in focus/outline."
+    },
+    {
+      "state": "reduced motion",
+      "trigger": "The person asks for less motion",
+      "duration": "—",
+      "whatChanges": "Moves jump with no scroll animation. Slide and dot transitions are off."
+    }
+  ],
+  "behavior": [
+    {
+      "type": "Track",
+      "description": "A native horizontal scroller with mandatory snap. Each slide snaps to the centre and a swipe stops at every slide."
+    },
+    {
+      "type": "Swipe",
+      "description": "Touch uses native scrolling. Nothing is scripted, so it keeps the device's own feel."
+    },
+    {
+      "type": "Mouse drag",
+      "description": "A press becomes a drag after 4px. On release the nearest slide wins. A drag over 40px always moves at least one slide on."
+    },
+    {
+      "type": "Side card",
+      "description": "Pressing a side card brings it to the centre and does nothing else. Its content works only once it is current."
+    },
+    {
+      "type": "Keys",
+      "description": "With focus on the track, Left and Right move one slide. Home and End go to the ends."
+    },
+    {
+      "type": "Slide motion",
+      "description": "A slide goes from scale 0.94 and opacity 0.6 to full as it becomes current, over animations/smooth. Only transform and opacity change."
+    },
+    {
+      "type": "Pill motion",
+      "description": "The pill's place is the scroll progress, a fraction of a slide, written on every scroll frame. It follows the finger and has no transition of its own. The dots never move or resize."
+    },
+    {
+      "type": "Move to a slide",
+      "description": "A smooth scroll to the slide's centre. Instant on first paint and under reduced motion."
+    },
+    {
+      "type": "Index",
+      "description": "Changes once, when the track rests. It does not change mid-swipe."
+    },
+    {
+      "type": "Chevron buttons",
+      "description": "Each moves one slide. Known gap: if focus is on a button when it hides, focus drops to the page."
+    },
+    {
+      "type": "Controller",
+      "description": "Code only. useCarousel() links a Carousel to Carousel Indicators and chevron buttons placed anywhere. All stay in step, during a swipe too."
+    },
+    {
+      "type": "Controlled",
+      "description": "Code only. With index set, the carousel follows the prop and reports through onIndexChange."
+    },
+    {
+      "type": "Resize",
+      "description": "The current slide stays centred when the container changes width."
+    }
+  ],
+  "content": [
+    {
+      "property": "children",
+      "type": "slides",
+      "description": "One slide per child. Card is the usual content. The five empty cards are sample content."
+    },
+    {
+      "property": "label",
+      "type": "text",
+      "description": "Names the carousel for assistive technology. Required."
+    },
+    {
+      "property": "index, defaultIndex",
+      "type": "number",
+      "description": "Code only. The current slide, controlled or initial."
+    },
+    {
+      "property": "onIndexChange",
+      "type": "callback",
+      "description": "Code only. Fires when the track rests on a new slide."
+    },
+    {
+      "property": "slideSize",
+      "type": "length",
+      "description": "Code only. The widest a slide gets. Seven control/lg by default."
+    },
+    {
+      "property": "controller",
+      "type": "object",
+      "description": "Code only. From useCarousel(), to place the controls outside the carousel."
+    },
+    {
+      "property": "slideLabel, indicatorLabel, previousLabel, nextLabel",
+      "type": "text",
+      "description": "Code only. Accessible names. Each has an English default."
+    }
+  ],
+  "usage": {
+    "do": [
+      "Use it for a short set of like cards, where one at a time deserves attention.",
+      "Give it a container. It sizes its slides to the space it gets."
+    ],
+    "dont": [
+      "Don't use it for content people compare side by side. Use a grid.",
+      "Don't turn off both the dots and the chevron buttons unless they sit elsewhere on the page."
+    ]
+  },
+  "accessibility": [
+    "The root is a group described as a carousel and named by label.",
+    "Each slide is a group described as a slide and named by its place, such as 1 of 5. Slides that are not current are inert.",
+    "The track takes keyboard focus. Left, Right, Home and End move it.",
+    "Each dot is a button named for its slide, and the current one is marked current. The pill is hidden from assistive technology.",
+    "The chevron buttons are named for previous and next slide."
+  ],
+  "layoutTheming": [
+    {
+      "property": "Size",
+      "type": "Fill width, hug height",
+      "description": "Sizes to its container, not the screen. The 880 width is Figma only."
+    },
+    {
+      "property": "Slide width",
+      "type": "Derived",
+      "description": "Seven control/lg, or the container less space/2xl at each side when that is smaller. A neighbour always peeks in."
+    },
+    {
+      "property": "Slide height",
+      "type": "Stretch",
+      "description": "Every slide is as tall as the tallest. The 420 height is sample content."
+    },
+    {
+      "property": "Track",
+      "type": "Fixed",
+      "description": "space/md between slides. Side padding of half the spare width lets the first and last slide reach the centre. The 272 padding is Figma only."
+    },
+    {
+      "property": "Chevron buttons",
+      "type": "Fixed",
+      "description": "Icon Button at contrast, full, medium, with Shadow/medium. space/xs in from each side, centred on the track's height."
+    },
+    {
+      "property": "Indicators",
+      "type": "Hug",
+      "description": "Centred, space/md under the track. Target control/xs, dot space/sm, pill space/xl by space/sm, radius/pill."
+    },
+    {
+      "property": "Colour",
+      "type": "Theming",
+      "description": "Dots interactive/selection/background/default. Pill interactive/inverse/background/default: dark in Light, light in Dark, never the brand colour."
+    },
+    {
+      "property": "Direction",
+      "type": "Code only",
+      "description": "Right to left mirrors the pill and the chevrons. Not tested yet."
+    },
+    {
+      "property": "No token",
+      "type": "Gap",
+      "description": "Side slide scale 0.94 and opacity 0.6. Drag thresholds 4px and 40px. Rest delay 140ms."
+    }
+  ],
+  "visualReference": {
+    "policy": "No images are stored; every node deep-links into Figma so a shot can be pulled on demand and is never stale.",
+    "page": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9436-13774",
+    "board": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9437-2643",
+    "componentSet": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9438-406",
+    "metadata": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9437-2927",
+    "indicatorsBoard": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9437-2824",
+    "indicatorsSet": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9438-269",
+    "variants": {
+      "slide first": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9438-270",
+      "slide middle": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9438-315",
+      "slide last": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9438-363",
+      "indicators current 1": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9438-214",
+      "indicators current 3": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9438-236"
+    }
+  },
+  "issues": [
+    {
+      "severity": "warn",
+      "source": "Layout metadata vs variants (Colour)",
+      "detail": "Metadata says the dots are interactive/selection/background/default and the pill interactive/inverse/background/default. The variants bind interactive/neutral/foreground/disabled on the dots and interactive/neutral/foreground/default on the pill. Build with the variants' tokens."
+    },
+    {
+      "severity": "warn",
+      "source": "States metadata vs variants (dot hover)",
+      "detail": "Metadata gives the hovered dot interactive/inverse/background/hover. No variant shows hover, and the pill no longer uses the inverse family."
+    },
+    {
+      "severity": "warn",
+      "source": "Property Breakdown (Slide)",
+      "detail": "Slide is a variant in Figma only. In code it is derived from the index and is not a property."
+    },
+    {
+      "severity": "warn",
+      "source": "Carousel Indicators (Current)",
+      "detail": "Current is a variant with five options because the sample has five slides. In code the count is the number of slides and the current dot follows the index."
+    },
+    {
+      "severity": "note",
+      "source": "gaps",
+      "detail": "No token for the side slide's scale (measured 316Px by 395Px against 336Px by 420Px) or its 0.6 opacity, the 272Px track padding, the 4Px chevron offset that metadata calls space/xs, the drag thresholds or the rest delay."
+    },
+    {
+      "severity": "note",
+      "source": "Dependencies",
+      "detail": "Card base and Icon Button are nested and not exposed. The chevron glyphs are set on the Icon inside each Icon Button."
+    },
+    {
+      "severity": "note",
+      "source": "Property Breakdown vs Content & Slot",
+      "detail": "label, index, defaultIndex, onIndexChange, slideSize, controller and the four accessible names are described as code only. Figma has no property for them."
+    },
+    {
+      "severity": "note",
+      "source": "coverage",
+      "detail": "No hover, focus, moving or dragging variant exists. Motion is described in words only."
+    },
+    {
+      "severity": "note",
+      "source": "How to use",
+      "detail": "The four Do and Don't picture areas are empty."
+    }
+  ]
+}

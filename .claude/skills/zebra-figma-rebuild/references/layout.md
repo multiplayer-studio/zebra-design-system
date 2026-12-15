@@ -40,8 +40,8 @@ Below all screens, when you made local pattern components:
 
 ## Inside each rebuilt screen
 
-- Same frame size and name as the source. Fill it with the token that matches the source's background colour
-  (a white app background is `surface/section`; `surface/page` is light grey).
+- Same frame size and name as the source. Set its modes first (palette, size, typography: tokens.md), then
+  fill it with the token `resolve.mjs` gives for the source's background colour.
 - Rebuild with auto-layout even where the source used absolute positioning, so the screen stays editable. Keep
   absolute positioning only for things that genuinely float: toasts, overlays, scrims, badges on avatars.
 - Composite states (a base screen with a scrim and a dialog on top, as old files often do): when two or more

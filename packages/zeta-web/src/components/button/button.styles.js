@@ -160,6 +160,10 @@ export default css`
     --_button-fg: var(--foreground-gradient-start);
   }
   /* text-gradient runs the same slide across the label's own text, and the icons take it too. */
+  /* The icon's transparent outline would take the clipped gradient too and thicken the glyph, so it is dropped. */
+  :host([flavor="text-gradient"]) > button zeta-icon {
+    --icon-border-width: 0px;
+  }
   :host([flavor="text-gradient"]) .label,
   :host([flavor="text-gradient"]) > button zeta-icon {
     background: linear-gradient(

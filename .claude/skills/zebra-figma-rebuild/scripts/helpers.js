@@ -7,6 +7,8 @@
 //   const f = frame("VERTICAL", "Card body"); await gap(f, "space/md"); await pad(f, "space/lg");
 //   await fill(f, "surface/card"); await stroke(f, "border/default", "stroke/thin"); await radius(f, "radius/md");
 //   await mode(header, "Light");                         // library parts locked to Dark, on a light design
+//   await setMode(screen, "palette", "Dark", "surface/page");   // the screen's own modes, set before building
+//   shapeAll(screen, "sharp");                            // one shape for the whole screen, after building
 //   const t = await text("My Printers", "heading/medium", "foreground/primary");
 //   parent.appendChild(t); t.layoutSizingHorizontal = "FILL";   // FILL/HUG only after appending
 //
@@ -79,6 +81,50 @@ async function mode(node, modeName = "Light") {
     const m = col && col.modes.find((x) => x.name === modeName);
     if (m) { node.setExplicitVariableModeForCollection(col, m.modeId); changed.push(col.name + "=" + modeName); }
   }
+  return changed;
+}
+
+/** Put a screen (or any frame) in a mode of a Zebra collection, found through a token that K already holds:
+ *    await setMode(screen, "palette", "Dark", "surface/page");     // a dark source
+ *    await setMode(screen, "size", "Mobile", "space/lg");          // a handheld source
+ *    await setMode(screen, "typography", "Mobile", "body/medium/font size");
+ *  Do this on the screen frame first: every token under it then resolves as it will in the product. */
+async function setMode(node, collectionName, modeName, viaToken) {
+  let v = await _get("var", viaToken);
+  for (let i = 0; i < 8; i++) {
+    const col = await figma.variables.getVariableCollectionByIdAsync(v.variableCollectionId);
+    if (col.name === collectionName) {
+      const m = col.modes.find((x) => x.name === modeName);
+      if (!m) throw new Error(`${collectionName} has no mode "${modeName}". Has: ${col.modes.map((x) => x.name).join(", ")}`);
+      node.setExplicitVariableModeForCollection(col, m.modeId);
+      return node;
+    }
+    // Not this collection yet: follow the token's alias down (semantics → palette → primitives).
+    const next = Object.values(v.valuesByMode).find((x) => x && x.type === "VARIABLE_ALIAS");
+    if (!next) break;
+    v = await figma.variables.getVariableByIdAsync(next.id);
+  }
+  throw new Error(`"${viaToken}" doesn't lead to the ${collectionName} collection — pass a token that lives in it or aliases into it`);
+}
+
+/** One shape for the whole screen (DESIGN.md, Shape inheritance): set every instance under `root` that has a
+ *  Rounded or Shape property to "rounded" or "sharp". Pills (Shape=full) are left as they are. Instances nested
+ *  inside a library component are the component's own business; content in slots is covered. Returns the count. */
+function shapeAll(root, shape = "rounded") {
+  let changed = 0;
+  const visit = (n) => {
+    if (n.type === "INSTANCE") {
+      for (const [k, d] of Object.entries(n.componentProperties || {})) {
+        const name = k.split("#")[0];
+        if (name === "Rounded") { const want = d.type === "BOOLEAN" ? shape === "rounded" : String(shape === "rounded"); if (d.value !== want) { n.setProperties({ [k]: want }); changed++; } }
+        else if (name === "Shape" && d.value !== "full" && d.value !== shape) { n.setProperties({ [k]: shape }); changed++; }
+      }
+      for (const slot of n.findAllWithCriteria({ types: ["SLOT"] })) for (const c of slot.children) visit(c);
+      return;
+    }
+    if ("children" in n) for (const c of n.children) visit(c);
+  };
+  visit(root);
   return changed;
 }
 

@@ -1,0 +1,174 @@
+/* CompanionPrompt — every colour, space and radius is a
+   semantic token from the shared token layer. Keyed off data-state
+   on the root. Nothing here knows about themes: an .ext-* / .mode-*
+   class on any ancestor changes what these tokens resolve to.
+
+   Not tokenised, because no motion token exists: the 0.2s ease on padding
+   and gaps.
+
+   Spec: specs/companion-prompt/companion-prompt.spec.json */
+
+.zds-companion-prompt {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  background: var(--surface-subtle);
+  color: var(--foreground-primary);
+  font: var(--text-body-medium);
+  letter-spacing: var(--body-medium-letter-spacing);
+}
+
+/* ---- dock: locked to the foot of the screen, edge to edge -------------- */
+/* The prompt is the screen's footer. It spans the full inline size, has no
+   border, radius or margin, and clears the device's bottom safe area.
+   z-index is not tokenised: 1 only lifts it above the content it covers. */
+.zds-companion-prompt[data-dock="screen"] {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  inline-size: auto;
+  z-index: 1;
+}
+.zds-companion-prompt[data-dock="container"] {
+  position: sticky;
+  inset-block-end: 0;
+  /* In a column layout this pushes it to the foot when the content is short. */
+  margin-block-start: auto;
+  z-index: 1;
+}
+.zds-companion-prompt:is([data-dock="screen"], [data-dock="container"]) {
+  --zds-companion-safe: env(safe-area-inset-bottom, 0px);
+}
+
+/* ---- padding: flush on the screen edge --------------------------------- */
+.zds-companion-prompt {
+  padding: var(--space-lg);
+  padding-block-end: calc(var(--space-lg) + var(--zds-companion-safe, 0px));
+  /* One height for every state: the field row, the gap, the controls row and
+     the padding. Only a growing text area makes the prompt taller. */
+  min-block-size: calc(var(--control-lg) * 2 + var(--space-md) + var(--space-lg) * 2 + var(--zds-companion-safe, 0px));
+  transition: padding 0.2s ease-out;
+}
+/* Keyboard up: vertical padding and gaps close (Figma: Active keyboard). */
+.zds-companion-prompt[data-compact] {
+  padding-block: var(--space-none) var(--zds-companion-safe, 0px);
+  min-block-size: 0;
+}
+
+/* ---- anatomy: core, field, controls ------------------------------------ */
+.zds-companion-prompt__core {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition: gap 0.2s ease-out;
+}
+.zds-companion-prompt[data-compact] .zds-companion-prompt__core {
+  gap: var(--space-none);
+}
+
+.zds-companion-prompt__field {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3xs);
+  min-block-size: var(--control-lg);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  cursor: text;
+}
+/* The Companion mark: the glyph drawn in the brand gradient. */
+.zds-companion-prompt__mark {
+  --zds-icon-size: var(--control-icon-md);
+  flex: none;
+  block-size: 1lh;
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(105deg, var(--foreground-gradient-start), var(--foreground-gradient-end));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zds-companion-prompt__text {
+  flex: 1;
+  min-inline-size: 0;
+  max-block-size: 8lh;
+  margin: 0;
+  padding: var(--space-none) var(--space-3xs);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  caret-color: var(--foreground-gradient-start);
+  resize: none;
+  field-sizing: content;
+  overflow-y: auto;
+}
+.zds-companion-prompt__text::placeholder {
+  color: var(--foreground-disabled);
+  opacity: 1;
+}
+
+.zds-companion-prompt__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+/* Plus and close are neutral, not brand-coloured (Figma: Icon Button type=primary). */
+.zds-companion-prompt .zds-button.zds-companion-prompt__leading {
+  --zds-button-fg: var(--foreground-primary);
+}
+.zds-companion-prompt__trailing {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.zds-companion-prompt__helper {
+  margin: 0;
+  padding-block: var(--space-2xs);
+  font: var(--text-body-xsmall);
+  font-style: italic;
+  text-align: center;
+  color: var(--foreground-disabled);
+}
+/* Keyboard up: there is no room for it. */
+.zds-companion-prompt[data-compact] .zds-companion-prompt__helper {
+  display: none;
+}
+
+.zds-companion-prompt__sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- state: listening, active-listening, transcribing ------------------ */
+/* The field leaves and the controls row stays at the bottom, at the height
+   the resting prompt had, so nothing above it moves. */
+/* The core keeps the room of the field row and the gap, so the prompt is the
+   same height with or without the helper line below it. */
+.zds-companion-prompt:is([data-state="listening"], [data-state="active-listening"], [data-state="transcribing"]) .zds-companion-prompt__core {
+  justify-content: flex-end;
+  min-block-size: calc(var(--control-lg) * 2 + var(--space-md));
+}
+.zds-companion-prompt[data-compact]:is([data-state="listening"], [data-state="active-listening"], [data-state="transcribing"]) .zds-companion-prompt__core {
+  min-block-size: 0;
+}
+.zds-companion-prompt__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  /* Reads label then wave (Figma). */
+  flex-direction: row-reverse;
+  color: var(--foreground-secondary);
+  font-style: italic;
+}

@@ -2,6 +2,7 @@ import "./index.css";
 import { ZetaAccordion } from "./components/accordion/accordion.js";
 import { ZetaAccordionItem } from "./components/accordion/accordion-item/accordion-item.js";
 import { ZetaActionMenuButton } from "./components/action-menu/action-menu-button.js";
+import { ZetaAmbientPrompt } from "./components/ambient-prompt/ambient-prompt.js";
 import { ZetaAssistChip } from "./components/chips/assist-chip/assist-chip.js";
 import { ZetaAvatar } from "./components/avatar/avatar.js";
 import { ZetaAvatarRail } from "./components/avatar-rail/avatar-rail.js";
@@ -17,6 +18,8 @@ import { ZetaCardContainer } from "./components/card/card-container/card-contain
 import { ZetaCardFooter } from "./components/card/card-footer/card-footer.js";
 import { ZetaCardHeader } from "./components/card/card-header/card-header.js";
 import { ZetaCaretIndicator } from "./components/navigation-rail/caret-indicator.js";
+import { ZetaCarousel } from "./components/carousel/carousel.js";
+import { ZetaCarouselIndicators } from "./components/carousel/carousel-indicators.js";
 import { ZetaChartCard } from "./components/chart-card/chart-card.js";
 import { ZetaChatAttachment } from "./components/chat-message/chat-media.js";
 import { ZetaChatBubble } from "./components/chat-message/chat-parts.js";
@@ -28,6 +31,7 @@ import { ZetaChatThread } from "./components/chat-message/chat-media.js";
 import { ZetaChatTimestamp } from "./components/chat-message/chat-parts.js";
 import { ZetaCheckbox } from "./components/checkbox/checkbox.js";
 import { ZetaCollapsibleMenuItem } from "./components/navigation-rail/collapsible-menu-item.js";
+import { ZetaCompanionPrompt } from "./components/companion-prompt/companion-prompt.js";
 import { ZetaDialog } from "./components/dialog/dialog.js";
 import { ZetaDivider } from "./components/divider/divider.js";
 import { ZetaDropdownMenuButton } from "./components/dropdown/dropdown-menu/dropdown-menu-button.js";
@@ -71,6 +75,7 @@ import { ZetaPhoneInput } from "./components/phone-input/phone-input.js";
 import { ZetaPriorityPill } from "./components/badges/priority-pill/priority-pill.js";
 import { ZetaProgressBar } from "./components/progress-indicators/progress-bar/progress-bar.js";
 import { ZetaProgressCircle } from "./components/progress-indicators/progress-circle/progress-circle.js";
+import { ZetaPromptWave } from "./components/prompt-wave/prompt-wave.js";
 import { ZetaRadioButton } from "./components/radio-button/radio-button.js";
 import { ZetaRangeSelector } from "./components/slider/range-selector/range-selector.js";
 import { ZetaScreenHeaderBar } from "./components/screen-header-bar/screen-header-bar.js";
@@ -91,6 +96,7 @@ import { ZetaStepperInput } from "./components/stepper-input/stepper-input.js";
 import { ZetaStepperItem } from "./components/stepper/stepper-item.js";
 import { ZetaSubMenuHeader } from "./components/navigation-rail/sub-menu-header.js";
 import { ZetaSubMenuItem } from "./components/navigation-rail/sub-menu-item.js";
+import { ZetaSuggestionChip } from "./components/chips/suggestion-chip/suggestion-chip.js";
 import { ZetaSwitch } from "./components/switch/switch.js";
 import { ZetaSystemBanner } from "./components/system-banner/system-banner.js";
 import { ZetaTabBar } from "./components/tab-bar/tab-bar.js";
@@ -107,6 +113,7 @@ export {
   ZetaAccordion,
   ZetaAccordionItem,
   ZetaActionMenuButton,
+  ZetaAmbientPrompt,
   ZetaAssistChip,
   ZetaAvatar,
   ZetaAvatarRail,
@@ -122,6 +129,8 @@ export {
   ZetaCardFooter,
   ZetaCardHeader,
   ZetaCaretIndicator,
+  ZetaCarousel,
+  ZetaCarouselIndicators,
   ZetaChartCard,
   ZetaChatAttachment,
   ZetaChatBubble,
@@ -133,6 +142,7 @@ export {
   ZetaChatTimestamp,
   ZetaCheckbox,
   ZetaCollapsibleMenuItem,
+  ZetaCompanionPrompt,
   ZetaDialog,
   ZetaDivider,
   ZetaDropdownMenuButton,
@@ -176,6 +186,7 @@ export {
   ZetaPriorityPill,
   ZetaProgressBar,
   ZetaProgressCircle,
+  ZetaPromptWave,
   ZetaRadioButton,
   ZetaRangeSelector,
   ZetaScreenHeaderBar,
@@ -196,6 +207,7 @@ export {
   ZetaStepperItem,
   ZetaSubMenuHeader,
   ZetaSubMenuItem,
+  ZetaSuggestionChip,
   ZetaSwitch,
   ZetaSystemBanner,
   ZetaTabBar,

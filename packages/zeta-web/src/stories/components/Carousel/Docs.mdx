@@ -1,0 +1,30 @@
+import { Canvas, Meta, Description, ArgTypes, Title } from "@storybook/blocks";
+import * as Carousel from "./carousel.stories";
+
+<Meta of={Carousel} title="Carousel" />
+
+<Title />
+<Description of="zeta-carousel" />
+<Canvas of={Carousel.Carousel} />
+<ArgTypes of="zeta-carousel" />
+
+## Arrows
+
+<Canvas of={Carousel.Arrows} />
+
+## No indicators
+
+<Canvas of={Carousel.NoIndicators} />
+
+## Container
+
+<Canvas of={Carousel.Container} />
+
+## External controls
+
+<Canvas of={Carousel.ExternalControls} />
+
+## Carousel Indicators
+
+<Description of="zeta-carousel-indicators" />
+<ArgTypes of="zeta-carousel-indicators" />

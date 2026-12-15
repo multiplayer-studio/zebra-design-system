@@ -130,6 +130,10 @@ export { FilterChip } from "./components/filter-chip/FilterChip.js";
 export type { FilterChipProps } from "./components/filter-chip/FilterChip.js";
 export { AssistChip } from "./components/assist-chip/AssistChip.js";
 export type { AssistChipProps, AssistChipColor } from "./components/assist-chip/AssistChip.js";
+export { SuggestionChip } from "./components/suggestion-chip/SuggestionChip.js";
+export type { SuggestionChipProps, SuggestionChipAction } from "./components/suggestion-chip/SuggestionChip.js";
+export { Carousel, CarouselIndicators, CarouselPrevious, CarouselNext, useCarousel } from "./components/carousel/Carousel.js";
+export type { CarouselProps, CarouselController, CarouselIndicatorsProps, CarouselArrowProps } from "./components/carousel/Carousel.js";
 
 export { SegmentedControl } from "./components/segmented-control/SegmentedControl.js";
 export type {
@@ -209,3 +213,16 @@ export { Breadcrumb } from "./components/breadcrumb/Breadcrumb.js";
 export type { BreadcrumbProps, BreadcrumbItem, BreadcrumbFlavour, BreadcrumbShape } from "./components/breadcrumb/Breadcrumb.js";
 export { Scrollbar } from "./components/scrollbar/Scrollbar.js";
 export type { ScrollbarProps, ScrollbarOrientation } from "./components/scrollbar/Scrollbar.js";
+
+export { CompanionPrompt, companionPromptStrings } from "./components/companion-prompt/CompanionPrompt.js";
+export type {
+  CompanionPromptProps, CompanionPromptDock, CompanionPromptState, CompanionPromptVoice, CompanionPromptStrings,
+} from "./components/companion-prompt/CompanionPrompt.js";
+
+export { AmbientPrompt, ambientPromptStrings } from "./components/ambient-prompt/AmbientPrompt.js";
+export type {
+  AmbientPromptProps, AmbientPromptDock, AmbientPromptState, AmbientPromptVoice, AmbientPromptStrings,
+} from "./components/ambient-prompt/AmbientPrompt.js";
+
+export { PromptWave } from "./components/prompt-wave/PromptWave.js";
+export type { PromptWaveProps } from "./components/prompt-wave/PromptWave.js";

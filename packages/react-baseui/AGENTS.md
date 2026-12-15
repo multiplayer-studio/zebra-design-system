@@ -33,6 +33,7 @@ read its AGENTS.md before composing a screen.
 
 ## Components in this package
 - [Accordion](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/accordion.md): A vertically stacked list of disclosure rows sharing one container, for a page that has more sections than it has room to show at once.
+- [Ambient Prompt](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/ambient-prompt.md): Lets a person talk or type to Companion over whatever is on screen, from a bar of round buttons at the foot of the screen.
 - [Assist Chip](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/assist-chip.md): Offers a contextual action, or stands for an item someone can discard, such as an attached file.
 - [Avatar](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/avatar.md): A visual representation of a user or entity, shown as a photo, initials, or icon, with an optional status indicator.
 - [Avatar Rail](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/avatar-rail.md): Shows a group of people as overlapping avatars, with an optional counter standing in for everyone who did not fit.
@@ -41,8 +42,10 @@ read its AGENTS.md before composing a screen.
 - [Button](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/button.md): Triggers an action from a text label, with optional icons on either side.
 - [Button Group](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/button-group.md): A row of related actions sharing one bordered surface, where each carries equal weight rather than one leading.
 - [Card](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/card.md)
+- [Carousel](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/carousel.md): Shows a row of cards with one in focus at the centre and its neighbours peeking in at the sides.
 - [Chat Message](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/chat-message.md): One message in a chat, from someone else, you or the assistant.
 - [Checkbox](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/checkbox.md): A square control for turning a single option on or off, with an optional label beside it.
+- [Companion Prompt](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/companion-prompt.md): Collects a typed or spoken message for Companion at the foot of the screen, edge to edge.
 - [Dialog](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/dialog.md): A modal message that interrupts the current task until the user responds or dismisses it.
 - [Divider](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/divider.md): A thin line used to visually separate content into distinct sections or groups, such as list rows, cards, or menu items.
 - [Dropdown](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/dropdown.md): A pattern rather than a component, pairing a trigger with a Dropdown Menu and placing the menu relative to it.
@@ -79,6 +82,7 @@ read its AGENTS.md before composing a screen.
 - [Stepper](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/stepper.md): Shows where a person is in a fixed sequence of steps, marking what is finished, what is current and what is still ahead.
 - [Stepper Input](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/stepper-input.md): A numeric value with a button on either side to decrease or increase it.
 - [Sub Menu Item](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/sub-menu-item.md): A row in the Navigation Rail's sub menu panel, with a leading glyph, a label, an optional badge and an optional caret.
+- [Suggestion Chip](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/suggestion-chip.md): Fires an action when pressed: a suggested prompt in a Companion conversation, an action Companion suggests, or a quick task.
 - [Switch](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/switch.md): A single on or off toggle, a track with a thumb slider that switches between its two ends.
 - [System Banner (Desktop)](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/system-banner-desktop.md): A full-width message pinned to the top of a desktop view, carrying a status colour, a title, an optional description and an optional action.
 - [System Banner (Mobile)](https://github.com/multiplayer-studio/zebra-design-system/blob/main/docs/components/system-banner-mobile.md): A full-width message pinned to the top of a mobile screen, carrying a status colour, a title, an optional description and an optional action.

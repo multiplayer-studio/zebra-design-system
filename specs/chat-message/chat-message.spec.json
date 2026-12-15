@@ -10,8 +10,9 @@
       "pageNodeId": "8414:18615",
       "metadataFrameId": "8465:4774",
       "subcomponentMetadataFrameId": "8465:5030",
-      "extractedAt": "2026-11-17",
-      "extractionNote": "Eight sets on the page: Chat Message (116 variants) and its seven parts, Bubble (20), Controls (4), Loading Indicator (2), Photos (8), Attachments (10), Thread (2) and Timestamp. The master was read as one outline per Style × Role × State × Sequence, then compared across Platform and Rounded. The example frames on the page are ignored."
+      "extractedAt": "2026-12-10",
+      "extractionNote": "Eight sets on the page: Chat Message (116 variants) and its seven parts, Bubble (20), Controls (4), Loading Indicator (2), Photos (8), Attachments (10), Thread (2) and Timestamp. The master was read as one outline per Style × Role × State × Sequence, then compared across Platform and Rounded. The example frames on the page are ignored. Updated 2026-12-10 from the Companion branch: AI Header (2 variants) was added and read in full; the other sets were compared by their property lists, which are unchanged.",
+      "branchFileKey": "A3in3bDLtaiWWm64Frno2v"
     }
   },
   "summary": "One message in a chat, from someone else, you or the assistant. Style sets the setting: channel for group chats, conversation for assistant and one-to-one chats. Platform sets how actions open: hover on desktop, long press on mobile. Sequence separates the first message in a run, which carries the header, from the consecutive messages under it.",
@@ -133,7 +134,7 @@
       "controls": [
         "header"
       ],
-      "intent": "Name and timestamp. Off on consecutive messages."
+      "intent": "Name and timestamp. Off on consecutive messages. Figma only: no effect on the assistant's first message in a conversation, which uses AI Header."
     },
     "showReply": {
       "type": "boolean",
@@ -214,7 +215,7 @@
       "controls": [
         "name"
       ],
-      "intent": "The example uses placeholder copies, but should surface the user’s name for the respective message."
+      "intent": "The example uses placeholder copies, but should surface the user’s name for the respective message. Figma only: the assistant's first message in a conversation takes its name on the nested AI Header."
     },
     "replyTo": {
       "type": "string",
@@ -277,6 +278,12 @@
       "subcomponent": "Bubble",
       "options": "Style (fill|none), Status (single|first|middle|last), Role (sender|receiver)",
       "_note": "Pinned per variant from Style and Role (see variants). Status follows the run, which the parent doesn't expose."
+    },
+    {
+      "part": "aiHeader",
+      "subcomponent": "AI Header",
+      "options": "Show Activities (Default|false)",
+      "_note": "Used on Style=conversation, Role=assistant, Sequence=first (12 variants), in place of the header. The instance is not exposed and the message has no property for it; in Figma, swap the nested instance."
     }
   ],
   "contentInputs": [
@@ -311,6 +318,12 @@
       "part": "menu",
       "input": "Dropdown Menu items",
       "_note": "Not readable on the page. Metadata lists Copy text, Reply, Forward, Mark as unread, plus product actions."
+    },
+    {
+      "part": "aiHeader.activities",
+      "input": "short text lines, one per thing the assistant did",
+      "sampleCount": 3,
+      "sample": "Preparing response / Checked tasking application / Organising response"
     }
   ],
   "anatomyNumbering": {
@@ -404,6 +417,17 @@
           "of": "Timestamp"
         }
       }
+    },
+    {
+      "id": "aiHeader",
+      "parent": "main",
+      "kind": "instance",
+      "of": "AI Header",
+      "visibleWhen": "Style=conversation and Role=assistant and Sequence=first",
+      "props": {
+        "Show Activities": "Default"
+      },
+      "_note": "Takes the header's place on these 12 variants. showHeader and name do not reach it in Figma (see issues)."
     },
     {
       "id": "reply",
@@ -1037,6 +1061,53 @@
           "duration": "body/xsmall foreground/tertiary (Elapsed while active)"
         }
       }
+    },
+    {
+      "name": "AI Header",
+      "setId": "9430:9961",
+      "key": "77cd51dcdf07052d37f0c1e86a83925d549759c2",
+      "api": {
+        "showActivities": {
+          "type": "boolean",
+          "figmaName": "Show Activities",
+          "figmaValues": [
+            "Default",
+            "false"
+          ],
+          "default": false,
+          "_note": "Figma's Default hides the list and its false shows it (see issues).",
+          "intent": {
+            "false": "Name, time and caret only. The activity list is hidden.",
+            "true": "Shows the activity list under the name. Figma only: the option is named false but it shows the list. In code, showActivities true shows it."
+          }
+        },
+        "name": {
+          "type": "string",
+          "figmaName": "Name#9430:9",
+          "default": "First Last",
+          "intent": "The assistant's name."
+        }
+      },
+      "anatomy": {
+        "root": {
+          "layout": "vertical, gap space/none",
+          "sizing": "hug"
+        },
+        "row": {
+          "layout": "horizontal, gap space/xs, centred",
+          "name": "label/medium on foreground/primary",
+          "timestamp": "Timestamp",
+          "caret": "Caret Indicator, Direction=vertical, Size=small (control/icon-sm), Open=false in both options; expand-more"
+        },
+        "activities": {
+          "visibleWhen": "showActivities",
+          "layout": "horizontal, gap space/xl, padding-block space/card",
+          "sizing": "measured 320Px wide (no token)",
+          "line": "vertical line, fills the height; colour color/border/brand (not in tokens/, see issues); weight 2 (no token)",
+          "list": "vertical, gap space/2xs, fills",
+          "item": "body/xsmall; colour colors/main/subtle (not in tokens/, see issues)"
+        }
+      }
     }
   ],
   "dependencies": [
@@ -1088,7 +1159,9 @@
       "control/md",
       "control/lg",
       "control/icon-xs",
-      "control/icon-md"
+      "control/icon-md",
+      "space/xl",
+      "control/icon-sm"
     ],
     "typography": [
       "label/medium",
@@ -1187,6 +1260,12 @@
       "Trigger": "Reactions or more pressed",
       "Duration": "—",
       "What changes": "The control takes the pressed ghost surface while its row or menu is open."
+    },
+    {
+      "State": "AI Header activities",
+      "Trigger": "Not defined yet",
+      "Duration": "—",
+      "What changes": "The activity list appears under the name, beside a brand line. The caret does not turn."
     }
   ],
   "behavior": [
@@ -1256,6 +1335,11 @@
       "Description": "Can be placed in the Attachment Slot. Not a property of the message. Shows a sequence of message that respond to the original message it is nested within."
     },
     {
+      "Property": "AI Header",
+      "Type": "nested subcomponent",
+      "Description": "The header of the assistant's first message in a conversation. Not a property of the message: set Show Activities on the nested instance."
+    },
+    {
       "Property": "Reactions Slot",
       "Type": "slot, product filled",
       "Description": "Carries reaction chips with counts of each. Show Reactions turns it on."
@@ -1289,6 +1373,11 @@
       "Property": "Loading label",
       "Type": "text",
       "Description": "One or two words: Thinking, Searching, Typing."
+    },
+    {
+      "Property": "Activities",
+      "Type": "text",
+      "Description": "What the assistant did, one short line each. Sample lines in Figma, not a property."
     },
     {
       "Property": "Attachment text",
@@ -1391,6 +1480,11 @@
       "Description": "File and audio sit on the bubble tint with space/xs padding."
     },
     {
+      "Property": "AI Header",
+      "Type": "Hugs",
+      "Description": "Name, time and caret on one row with a space/xs gap. Activities sit under it: space/card above and below, space/xl after the line, space/2xs between lines, body/xsmall."
+    },
+    {
       "Property": "Theming",
       "Type": "Tokens only",
       "Description": "Every part follows the theme scope it sits in: dark, extension and nested."
@@ -1420,9 +1514,21 @@
       "Attachments": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=8414-19335",
       "Thread": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=8440-34713",
       "Timestamp": "https://www.figma.com/design/hvRmnZZOZrmTW0wf8hbrt5/Zebra-Design-System?node-id=8414-24563"
+    },
+    "aiHeader": {
+      "set": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9430-9961",
+      "Show Activities=Default": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9430-9960",
+      "Show Activities=false": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9430-9962",
+      "in the message": "https://www.figma.com/design/A3in3bDLtaiWWm64Frno2v/Companion?node-id=9430-9978",
+      "_note": "On the Companion branch."
     }
   },
   "issues": [
+    {
+      "severity": "blocker",
+      "source": "AI Header tokens",
+      "detail": "AI Header binds two variables from another library: color/border/brand on the line and colors/main/subtle on the activity text. Neither is in tokens/, so these two paints have no token to build from."
+    },
     {
       "severity": "warn",
       "source": "Variant matrix",
@@ -1499,6 +1605,26 @@
       "detail": "Thread's count and \"replies\" text have no colour token. Attachments' file tile radius has no token, nor Controls' slot gap or the loading dots' opacity."
     },
     {
+      "severity": "warn",
+      "source": "AI Header option names",
+      "detail": "Show Activities has the options Default and false. Default hides the list and false shows it, so the names read the wrong way round."
+    },
+    {
+      "severity": "warn",
+      "source": "AI Header in the message",
+      "detail": "The 12 variants that use AI Header do not expose it, and the message has no Show Activities property. The list can only be shown by swapping the nested instance."
+    },
+    {
+      "severity": "warn",
+      "source": "Show Header and Name",
+      "detail": "On the 12 variants that use AI Header, Show Header and Name are bound to nothing. The header cannot be hidden and the name is set on the nested instance."
+    },
+    {
+      "severity": "warn",
+      "source": "AI Header caret",
+      "detail": "The caret is Open=false in both options, so it does not turn when the list shows. No trigger for showing the list is stated."
+    },
+    {
       "severity": "note",
       "source": "Footer",
       "detail": "Footer exists on receiver variants too. The metadata scopes it to your own most recent message. Its Status text is hidden, leaving only the check-mark glyph."
@@ -1552,6 +1678,11 @@
       "severity": "note",
       "source": "Component description",
       "detail": "The Chat Message set has no Figma description. The summary comes from the metadata."
+    },
+    {
+      "severity": "note",
+      "source": "AI Header gaps",
+      "detail": "The line's weight is a raw 2 and the activities are 320Px wide with no token. The activity lines are text layers, not properties. AI Header has no Rounded property and no Figma description."
     }
   ]
 }
