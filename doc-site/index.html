@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zebra Design System</title>
+  <link rel="icon" href="assets/zebra-logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<script src="content/docs.js"></script>
+<script src="content/site-icons.js"></script>
+<script src="content/components.js"></script>
+<script src="nav.js"></script>
+<main class="home">
+  <section class="hero">
+    <h1 id="hero-title"></h1>
+    <p id="hero-text"></p>
+  </section>
+  <h2 class="home-h" id="roles-h">Getting started</h2>
+  <p class="home-lead">Pick the way in that fits what you are doing.</p>
+  <div class="section-tiles role-tiles" id="roles" aria-labelledby="roles-h"></div>
+  <h2 class="home-h" id="explore-h">Explore the system</h2>
+  <div class="section-tiles" id="tiles" aria-labelledby="explore-h"></div>
+</main>
+<script src="vendor/marked.min.js"></script>
+<script src="render.js"></script>
+<script>
+// Home: the README's title and opening paragraph, the three ways to get started, then one tile per other section.
+(function () {
+  const C = window.DOCS, S = window.ZDS_SITE;
+  if (!C) return;
+  const { title, doc } = ZdsRender.render(C.home.markdown, { key: 'home' });
+  document.getElementById('hero-title').textContent = title || 'Zebra Design System';
+  const lead = doc.querySelector('.intro .lead');
+  if (lead) document.getElementById('hero-text').innerHTML = lead.innerHTML;
+
+  // One line per section, saying what's in it. (Site navigation text, not docs.)
+  const BLURBS = {
+    new: 'Every release of each package, newest first, and the token changes documented in Figma.',
+    guides: 'The design rules to build by, how the packages are distributed, and how to contribute and version.',
+    patterns: 'How screens are composed and behave: the UX rules, their terms, and recipes for whole screens.',
+    foundations: 'The tokens everything is built on: color, typography, spacing, radius, elevation, motion, sizes, and icons.',
+    components: 'Every component, live, with its API, usage, status in each library, and change log.',
+    tools: 'The Claude Code skills and commands for designing, building, and maintaining with Zebra.',
+  };
+  const tiles = document.getElementById('tiles');
+  document.getElementById('roles').innerHTML = S.roleTiles();
+  const tile = (key, title, href, icon) => `
+      <a class="tile tile-${key}" href="${href}">
+        <span class="tile-top">${icon}</span>
+        <span class="tile-body"><h2>${title}</h2><p>${BLURBS[key] || ''}</p></span>
+      </a>`;
+  S.sections.filter(sec => sec.key !== 'start').forEach(sec =>
+    tiles.insertAdjacentHTML('beforeend', tile(sec.key, sec.title, sec.pages ? sec.pages[0].href : S.sectionUrl(sec.key), S.sectionIcon(sec.key))));
+  tiles.insertAdjacentHTML('beforeend', tile('new', "What's new", 'whats-new.html', S.sectionIcon('new')));
+})();
+</script>
+</body>
+</html>

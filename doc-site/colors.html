@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color · Zebra Design System</title>
+  <link rel="icon" href="assets/zebra-logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="colors.css">
+  <link rel="stylesheet" href="foundation.css">
+</head>
+<body>
+<script src="content/docs.js"></script>
+<script src="content/site-icons.js"></script>
+<script src="content/components.js"></script>
+<script src="nav.js"></script>
+<main class="wide">
+  <div class="eyebrow">Foundations</div>
+  <h1>Color</h1>
+
+  <div class="segmented palette-switch" id="palette" role="radiogroup" aria-label="Token layer"></div>
+  <p class="legend" id="layer-note"></p>
+  <div id="theme-area">
+  <div class="color-toolbar">
+    <label>Brand
+      <div class="segmented" id="brand" role="radiogroup" aria-label="Brand"></div>
+    </label>
+    <label>Mode
+      <div class="segmented" id="mode" role="radiogroup" aria-label="Mode"></div>
+    </label>
+    <label class="grow">Search
+      <input id="search" type="search" placeholder="e.g. primary, focus, error">
+    </label>
+    <label class="check"><input type="checkbox" id="changing"> Only tokens that change</label>
+    <div class="view-field"><span class="field-label">View</span>
+      <div class="toggle view-toggle" role="group" aria-label="View">
+        <button id="view-list" aria-pressed="true">One brand and mode</button>
+        <button id="view-compare" aria-pressed="false">Compare all</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="legend" id="legend"></p>
+
+  <!-- LIST VIEW -->
+  <section id="list-view">
+    <div id="groups"></div>
+  </section>
+
+  <!-- COMPARE VIEW -->
+  <section id="compare-view" hidden>
+    <p id="compare-note"></p>
+    <div class="matrix-wrap"><table class="matrix" id="matrix"></table></div>
+  </section>
+  </div>
+  <section id="base-view" hidden></section>
+
+  <p class="source-note" id="source"></p>
+</main>
+
+<script src="content/colors.js"></script>
+<script>
+// Colour tokens, from tokens/ (build-colors.py). Three layers: the semantic
+// tokens components use, the palette they point at (which changes with brand
+// and mode), and the primitive ramps underneath.
+(function () {
+  const D = window.COLOR_TOKENS;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+  const BASE = D.brands[0];
+  const LAYERS = D.sets.map(s => [s.key, s.title]).concat([['primitives', 'Primitives']]);
+  const NOTES = {
+    semantic: 'What components use. Each points at a palette token, so it follows the brand and mode.',
+    palette: 'The colours of one theme. Each points at a primitive, and has a value per mode. A brand extension overrides some of them.',
+    primitives: 'The raw colour ramps. Never use these in a component.'
+  };
+  const ui = { brand: BASE, mode: D.modes[0], view: 'list', q: '', changing: false };
+  const savedMode = localStorage.getItem('zds-color-mode');
+  if (D.modes.includes(savedMode)) ui.mode = savedMode;
+  const hashLayer = location.hash.slice(1);
+  let layer = LAYERS.some(([k]) => k === hashLayer) ? hashLayer : (sessionStorage.getItem('zds-palette') || LAYERS[0][0]);
+  if (!LAYERS.some(([k]) => k === layer)) layer = LAYERS[0][0];
+  const tokens = () => (D.sets.find(s => s.key === layer) || D.sets[0]).tokens;
+
+  const seg = (id, values, key) => {
+    $(id).innerHTML = values.map(v => `<button role="radio" data-v="${v}" aria-checked="${ui[key] === v}">${v}</button>`).join('');
+    $(id).onclick = e => {
+      const b = e.target.closest('button'); if (!b || $(id).classList.contains('off')) return;
+      ui[key] = b.dataset.v; if (key === 'mode') localStorage.setItem('zds-color-mode', ui.mode);
+      $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', x === b)); render();
+    };
+  };
+  seg('brand', D.brands, 'brand');
+  seg('mode', D.modes, 'mode');
+  $('palette').innerHTML = LAYERS.map(([k, t]) => `<button role="radio" data-p="${k}">${t}</button>`).join('');
+
+  // What makes a token vary: brand, mode, or both.
+  D.sets.forEach(set => set.tokens.forEach(t => {
+    const hex = (b, m) => t.cells[`${b}|${m}`].hex;
+    t.byMode = D.brands.some(b => new Set(D.modes.map(m => hex(b, m))).size > 1);
+    t.byBrand = D.modes.some(m => new Set(D.brands.map(b => hex(b, m))).size > 1);
+    t.varies = t.byBrand || t.byMode;
+  }));
+  const changeTags = t => !t.varies ? '' :
+    `<span class="changes"><span class="changes-label">Changes with</span>${
+      t.byBrand ? '<span class="tk-tag by-brand" title="This color changes when you switch brand">Brand</span>' : ''}${
+      t.byMode ? '<span class="tk-tag by-mode" title="This color changes when you switch mode">Mode</span>' : ''}</span>`;
+
+  const swatch = hex => `<span class="sw"><span style="background:${hex}"></span></span>`;
+  const matches = t => (!ui.changing || t.varies) && (!ui.q || (t.name + ' ' + t.css + ' ' + t.description).toLowerCase().includes(ui.q));
+  const groupOrder = () => [...new Set(tokens().map(t => t.group))];
+
+  function renderList() {
+    const key = `${ui.brand}|${ui.mode}`;
+    $('groups').innerHTML = groupOrder().map(g => {
+      const rows = tokens().filter(t => t.group === g && matches(t));
+      if (!rows.length) return '';
+      return `<h2 id="${g}">${cap(g)} <span class="count">${rows.length}</span></h2>
+        <div class="token-list">${rows.map(t => {
+          const c = t.cells[key];
+          const changed = ui.brand !== BASE && c.hex !== t.cells[`${BASE}|${ui.mode}`].hex;
+          return `<div class="token">
+            ${swatch(c.hex)}
+            <div class="tk-main">
+              <button class="tk-name" data-copy="${esc(t.name)}" title="Copy token name">${esc(t.name)}</button>
+              <button class="tk-css" data-copy="var(${esc(t.css)})" title="Copy CSS variable">${esc(t.css)}</button>
+              <div class="tk-desc">${esc(t.description)}</div>
+            </div>
+            <div class="tk-value">
+              <div><span class="ref">${esc(c.ref || c.hex)}</span></div>
+              <div class="hex">${esc(c.hex)}</div>
+              <div class="tags">${changeTags(t)}${changed ? `<span class="tk-tag differs">Differs from ${BASE}</span>` : ''}</div>
+            </div>
+          </div>`;
+        }).join('')}</div>`;
+    }).join('') || '<p>No tokens match.</p>';
+  }
+
+  function renderMatrix() {
+    const order = groupOrder();
+    const rows = tokens().filter(matches).sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group));
+    const head1 = `<tr><th rowspan="2" class="sticky">Token</th>${D.modes.map(m => `<th colspan="${D.brands.length}" class="mode">${m}</th>`).join('')}</tr>`;
+    const head2 = `<tr>${D.modes.map(() => D.brands.map(b => `<th class="brand-h">${b}</th>`).join('')).join('')}</tr>`;
+    const body = rows.map(t => `<tr><td class="sticky"><div class="mx-name">${esc(t.name)}</div>${changeTags(t)}</td>${
+      D.modes.map(m => D.brands.map(b => {
+        const c = t.cells[`${b}|${m}`];
+        const diff = b !== BASE && c.hex !== t.cells[`${BASE}|${m}`].hex;
+        return `<td class="cell${diff ? ' diff' : ''}"><div class="cell-in">${swatch(c.hex)}<div class="cell-ref">${diff ? '<span class="ov-mark">●</span> ' : ''}${esc(c.ref || '')}</div><div class="hex">${esc(c.hex)}</div></div></td>`;
+      }).join('')).join('')}</tr>`).join('');
+    $('matrix').innerHTML = `<thead>${head1}${head2}</thead><tbody>${body}</tbody>`;
+  }
+
+  // ---- Primitives: one ramp per family ----
+  const stepOrder = k => isNaN(+k) ? 1e6 : +k;
+  function renderBase() {
+    const fams = {};
+    (D.base || []).forEach(b => (fams[b.family] = fams[b.family] || []).push(b));
+    const chip = b => `<button class="ramp-chip" data-copy="${esc(b.name)}" title="${esc(b.name)}${b.description ? ' — ' + esc(b.description) : ''}">
+        <span class="sw ramp-sw"><span style="background:${b.hex}"></span></span>
+        <span class="ramp-step">${esc(b.step)}</span><span class="hex">${esc(b.hex)}</span></button>`;
+    $('base-view').innerHTML = Object.keys(fams).map(f => {
+      const items = fams[f].slice().sort((a, b) => stepOrder(a.step) - stepOrder(b.step));
+      return `<h2 id="base-${f.replace(/\W+/g, '-')}">${esc(f)} <span class="count">${items.length}</span></h2>
+        <div class="ramp-prefix"><code>color/${esc(f)}</code></div>
+        <div class="ramp">${items.map(chip).join('')}</div>`;
+    }).join('');
+  }
+  $('palette').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    layer = b.dataset.p; sessionStorage.setItem('zds-palette', layer); history.replaceState(null, '', '#' + layer); render();
+  };
+
+  function render() {
+    $('palette').querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', b.dataset.p === layer));
+    $('layer-note').textContent = NOTES[layer] || '';
+    const prim = layer === 'primitives';
+    $('theme-area').hidden = prim; $('base-view').hidden = !prim;
+    const varying = prim ? 0 : tokens().filter(t => t.varies).length;
+    $('source').innerHTML = prim
+      ? `${(D.base || []).length} primitive colours. From <code>tokens/base/primitives</code>, exported from Figma on ${esc(D.pulled)}.`
+      : `${tokens().length} ${layer} colour tokens (${varying} change by brand or mode). From <code>tokens/</code>, exported from Figma on ${esc(D.pulled)}.`;
+    if (prim) { renderBase(); return; }
+    $('list-view').hidden = ui.view !== 'list';
+    $('compare-view').hidden = ui.view !== 'compare';
+    $('brand').classList.toggle('off', ui.view === 'compare'); $('mode').classList.toggle('off', ui.view === 'compare');
+    if (ui.view === 'list') renderList(); else renderMatrix();
+  }
+
+  $('legend').innerHTML = `Tags show what a token's color changes with:
+    <span class="tk-tag by-brand">Brand</span> switching between ${D.brands.join(' and ')};
+    <span class="tk-tag by-mode">Mode</span> switching between ${D.modes.join(', ')}. No tag means it's the same everywhere.`;
+  $('compare-note').innerHTML = `Every token across all brands and modes. Cells that differ from ${BASE} in the same mode are marked <span class="ov-mark">●</span>.`;
+  $('search').oninput = e => { ui.q = e.target.value.trim().toLowerCase(); render(); };
+  $('changing').onchange = e => { ui.changing = e.target.checked; render(); };
+  const setView = v => {
+    ui.view = v;
+    // Comparing is mostly useful for the tokens that differ, so start there.
+    if (v === 'compare' && !ui.q) { ui.changing = true; $('changing').checked = true; }
+    $('view-list').setAttribute('aria-pressed', v === 'list'); $('view-compare').setAttribute('aria-pressed', v === 'compare'); render();
+  };
+  $('view-list').onclick = () => setView('list');
+  $('view-compare').onclick = () => setView('compare');
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    navigator.clipboard?.writeText(b.dataset.copy);
+    b.classList.add('copied'); setTimeout(() => b.classList.remove('copied'), 900);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

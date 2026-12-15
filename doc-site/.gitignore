@@ -1,0 +1,7 @@
+# Local and temporary files
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+_*.png
+_*.html

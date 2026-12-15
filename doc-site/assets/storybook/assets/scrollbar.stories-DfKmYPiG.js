@@ -1,0 +1,14 @@
+import{b as o}from"./lit-element-D_R2mqmO.js";import"./scrollbar-CW5ER5OH.js";import"./property-Dm4jgkQH.js";const x={title:"Components/Scrollbar",component:"zds-scrollbar",tags:["autodocs"],parameters:{docs:{description:{component:"The scroll indicator for a region that clips its content. The scrolling region owns the behaviour; the bar only reports position. Hover it: the track scrims and the handle darkens. Spec: specs/scrollbar."}}},argTypes:{orientation:{control:"inline-radio",options:["vertical","horizontal"]},value:{control:{type:"range",min:0,max:1,step:.01}},size:{control:{type:"range",min:.05,max:1,step:.01}}},args:{orientation:"vertical",value:0,size:.32}},e={render:a=>o`<zds-scrollbar orientation=${a.orientation} .value=${a.value} .size=${a.size}></zds-scrollbar>`},r={render:()=>o`<div style="display: flex; gap: 32px; align-items: flex-start">
+    <zds-scrollbar .value=${.3}></zds-scrollbar>
+    <zds-scrollbar orientation="horizontal" .value=${.3}></zds-scrollbar>
+  </div>`},s={render:()=>o`<div style="display: flex; gap: 16px">
+    <zds-scrollbar .value=${0}></zds-scrollbar>
+    <zds-scrollbar .value=${.5}></zds-scrollbar>
+    <zds-scrollbar .value=${1}></zds-scrollbar>
+    <zds-scrollbar .value=${.25} .size=${.7}></zds-scrollbar>
+  </div>`};var l,t,n;e.parameters={...e.parameters,docs:{...(l=e.parameters)==null?void 0:l.docs,source:{originalSource:"{\n  render: a => html`<zds-scrollbar orientation=${a.orientation} .value=${a.value} .size=${a.size}></zds-scrollbar>`\n}",...(n=(t=e.parameters)==null?void 0:t.docs)==null?void 0:n.source}}};var i,c,d,p,z;r.parameters={...r.parameters,docs:{...(i=r.parameters)==null?void 0:i.docs,source:{originalSource:`{
+  render: () => html\`<div style="display: flex; gap: 32px; align-items: flex-start">
+    <zds-scrollbar .value=\${0.3}></zds-scrollbar>
+    <zds-scrollbar orientation="horizontal" .value=\${0.3}></zds-scrollbar>
+  </div>\`
+}`,...(d=(c=r.parameters)==null?void 0:c.docs)==null?void 0:d.source},description:{story:"The two axes draw the same bar: same padding, colours and radius.",...(z=(p=r.parameters)==null?void 0:p.docs)==null?void 0:z.description}}};var m,u,b,v,h;s.parameters={...s.parameters,docs:{...(m=s.parameters)==null?void 0:m.docs,source:{originalSource:'{\n  render: () => html`<div style="display: flex; gap: 16px">\n    <zds-scrollbar .value=${0}></zds-scrollbar>\n    <zds-scrollbar .value=${0.5}></zds-scrollbar>\n    <zds-scrollbar .value=${1}></zds-scrollbar>\n    <zds-scrollbar .value=${0.25} .size=${0.7}></zds-scrollbar>\n  </div>`\n}',...(b=(u=s.parameters)==null?void 0:u.docs)==null?void 0:b.source},description:{story:"The handle's length is the viewport's share of the content; its offset mirrors the scroll position.",...(h=(v=s.parameters)==null?void 0:v.docs)==null?void 0:h.description}}};const f=["Playground","Orientation","Values"];export{r as Orientation,e as Playground,s as Values,f as __namedExportsOrder,x as default};

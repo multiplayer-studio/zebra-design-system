@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zebra Design System</title>
+  <link rel="icon" href="assets/zebra-logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<script src="content/docs.js"></script>
+<script src="content/site-icons.js"></script>
+<script src="content/components.js"></script>
+<script src="nav.js"></script>
+<div class="guide">
+  <main id="main"></main>
+</div>
+<script src="vendor/marked.min.js"></script>
+<script src="render.js"></script>
+<script>
+(function () {
+  const C = window.DOCS, S = window.ZDS_SITE;
+  const main = document.getElementById('main');
+  if (!C) { main.innerHTML = '<h1>No pages yet</h1><p>Run <code>python3 build-docs.py</code>.</p>'; return; }
+
+  const order = C.groups.flatMap((g, gi) => g.pages.map(p => ({ ...p, group: g.title, gi, section: g.section })));
+  const slug = new URLSearchParams(location.search).get('p');
+  const entry = order.find(p => p.slug === slug) || order[0];
+  const page = C.pages[entry.slug];
+  const sourceUrl = S.sourceUrl(page.docId);
+
+  const { title, doc } = ZdsRender.render(page.markdown, { key: entry.slug, sourceUrl, title: entry.title });
+  document.title = `${title} · Zebra Design System`;
+
+  const words = page.markdown.split(/\s+/).length;
+  const header = document.createElement('header');
+  header.className = 'page-head';
+  header.innerHTML = `
+    <div class="eyebrow"><a href="${S.sectionUrl(S.area)}">${(S.sections.find(x => x.key === S.area) || {}).title || ''}</a>${entry.group && S.sections.find(x => x.key === S.area)?.groups?.length > 1 && entry.group.toLowerCase() !== (S.sections.find(x => x.key === S.area).title || '').toLowerCase() ? ' / ' + entry.group : ''}</div>
+    <div class="title-row">${S.iconFor(entry.slug).replace('gicon ', 'gicon page-gi ')}<h1>${title}</h1></div>`;
+  main.append(header);
+  main.append(doc);
+
+  // Page meta under the lead (or under the title if there's no lead).
+  const meta = document.createElement('div');
+  meta.className = 'page-meta';
+  meta.innerHTML = `
+    ${S.editLine(page)}
+    ${doc.querySelector('details.acc') ? '<button class="link-btn" id="expand-all">Expand all</button>' : ''}`;
+  // Page meta goes at the end of the intro, so the intro text stays together.
+  const intro = doc.querySelector('section.intro');
+  intro && intro.textContent.trim() ? intro.append(meta) : header.after(meta);
+
+  const ex = document.getElementById('expand-all');
+  if (ex) ex.addEventListener('click', () => {
+    const all = [...document.querySelectorAll('details.acc')];
+    const open = !all.every(d => d.open);
+    all.forEach(d => (d.open = open));
+    ex.textContent = open ? 'Collapse all' : 'Expand all';
+  });
+
+  // Term filter for long glossary-style pages.
+  const terms = [...doc.querySelectorAll('ul.terms > li')];
+  if (terms.length >= 12) {
+    const f = document.createElement('input');
+    f.type = 'search'; f.className = 'term-filter'; f.placeholder = `Filter ${terms.length} terms`;
+    meta.after(f);
+    f.addEventListener('input', () => {
+      const q = f.value.trim().toLowerCase();
+      terms.forEach(li => (li.hidden = q && !li.textContent.toLowerCase().includes(q)));
+      doc.querySelectorAll('section.sec').forEach(s => {
+        const items = s.querySelectorAll('ul.terms > li');
+        if (items.length) s.hidden = [...items].every(li => li.hidden);
+      });
+    });
+  }
+
+  // Previous / next page, in sidebar order.
+  const i = order.indexOf(entry);
+  const same = p => p && p.section === entry.section ? p : null;
+  const prev = same(order[i - 1]), next = same(order[i + 1]);
+  main.insertAdjacentHTML('beforeend', `<nav class="page-pager">
+    ${prev ? `<a href="${S.pageUrl(prev.slug)}"><small>Previous</small>${prev.title}</a>` : '<span></span>'}
+    ${next ? `<a class="next" href="${S.pageUrl(next.slug)}"><small>Next</small>${next.title}</a>` : ''}
+  </nav>`);
+
+  // This page's sections nest under it in the left nav.
+  S.mountPageSections([...doc.querySelectorAll('section.sec[id]')].map(el => ({ id: el.id, title: el.dataset.title, el })));
+  document.querySelector('.guide').classList.add('no-toc');
+  // Longer pages get an "On this page" anchor list on the right: the step-flow
+  // page, plus any page with 5+ sections and a fair amount of text. On the
+  // step-flow page it appears once the step tiles scroll out of view, so it
+  // never sits on top of them.
+  const tocSecs = [...doc.querySelectorAll('section.sec[id]')].filter(x => x.dataset.title);
+  const isLong = tocSecs.filter(x => !x.classList.contains('tips')).length >= 5 && page.markdown.length >= 4000;
+  if (doc.querySelector('section.step-sec') || isLong) {
+    const secs = tocSecs;
+    const label = x => { const b = x.querySelector(':scope > .step-badge'); const n = b && (b.textContent.match(/\d+/) || [])[0]; return (x.classList.contains('tips') ? '⚡ ' : '') + (n ? n + '. ' : '') + x.dataset.title; };
+    const toc = document.createElement('nav');
+    toc.className = 'toc-float'; toc.setAttribute('aria-label', 'On this page');
+    toc.innerHTML = `<h4>On this page</h4>` + secs.map(x => `<a href="#${x.id}" data-id="${x.id}">${label(x)}</a>`).join('');
+    document.body.append(toc);
+    const links = [...toc.querySelectorAll('a')];
+    const flow = doc.querySelector('.stepper.flow');
+    // On scroll: show the list once the tiles are out of view, and highlight
+    // the section currently at the top of the screen.
+    const update = () => {
+      toc.classList.toggle('show', !flow || flow.getBoundingClientRect().bottom < 80);
+      let cur = secs[0];
+      secs.forEach(x => { if (x.getBoundingClientRect().top < 140) cur = x; });
+      links.forEach(a => a.classList.toggle('active', a.dataset.id === cur.id));
+    };
+    addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
+  // Jump to #anchor (opening an accordion if the target is inside one).
+  function goTo(hash) {
+    if (!hash) return;
+    const t = document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (!t) return;
+    const d = t.closest('details'); if (d) d.open = true;
+    if (t.tagName === 'DETAILS') t.open = true;
+    t.scrollIntoView({ block: 'start' });
+    t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1500);
+  }
+  window.addEventListener('hashchange', () => goTo(location.hash));
+  goTo(location.hash);
+})();
+</script>
+</body>
+</html>

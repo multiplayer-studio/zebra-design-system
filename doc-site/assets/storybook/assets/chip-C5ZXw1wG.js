@@ -1,0 +1,1 @@
+const i={fromAttribute:t=>t===null||t!=="false",toAttribute:t=>t?"":"false"};function l(t){return t.trim().split(/\s+/).filter(Boolean).slice(0,2).map(e=>e[0].toUpperCase()).join("")}export{i as d,l as i};

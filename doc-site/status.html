@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Status overview · Zebra Design System</title>
+  <link rel="icon" href="assets/zebra-logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<script src="content/docs.js"></script>
+<script src="content/site-icons.js"></script>
+<script src="content/components.js"></script>
+<script src="nav.js"></script>
+<main id="main"></main>
+<script>
+// Where every component stands: in Figma, as a spec, and in each of the three
+// libraries. Worked out from the repo by build-components.py, with the same
+// rule the Manager's Playbook uses (a library counts when its source names the spec).
+(function () {
+  const D = window.ZDS_COMPONENTS || { components: [], libs: [], figmaOnly: [] };
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const all = c => D.libs.every(l => /from spec/i.test(c.libs[l.key]));
+  const rows = D.components.map(c => ({ ...c, state: !c.inFigma ? 'nofigma' : all(c) ? 'done' : 'partial' }));
+  const KINDS = [
+    ['done', 'Built everywhere', 'In Figma, with a spec, and built from it in all three libraries.'],
+    ['partial', 'Partly built', 'In Figma with a spec, but at least one library has not built it from the spec.'],
+    ['nofigma', 'Not in the main Figma file', 'Has a spec, but the component is not in the main Figma file yet.'],
+  ];
+  const count = k => rows.filter(r => r.state === k).length;
+  const chip = v => `<span class="cmp-status st-${/from spec/i.test(v) ? 'done' : /not built/i.test(v) ? 'none' : 'dev'}">${esc(v)}</span>`;
+  let filter = 'all';
+  const main = document.getElementById('main');
+  main.innerHTML = `
+    <div class="eyebrow">Components</div>
+    <h1>Status overview</h1>
+    <p class="lead">Where every component stands: in Figma, as a spec, and in each of the three libraries. “From spec” means the library's source names the component's spec.</p>
+    <div class="page-meta">Worked out from the repo on ${esc(D.pulled || '')}. Figma's component list was read on ${esc(D.figmaReadAt || '')}.</div>
+    <div class="st-summary">${KINDS.filter(([k]) => count(k)).map(([k, t, d]) =>
+      `<button class="st-card" data-f="${k}" aria-pressed="false"><span class="st-n">${count(k)}</span><span class="st-k">${esc(t)}</span><span class="st-d">${esc(d)}</span></button>`).join('')}</div>
+    <div class="table-wrap"><table class="st-table">
+      <thead><tr><th>Component</th><th>Figma</th><th>Spec</th>${D.libs.map(l => `<th>${esc(l.title)}</th>`).join('')}<th></th></tr></thead>
+      <tbody>${rows.map(r => `<tr data-s="${r.state}">
+        <td><a href="component.html?c=${r.slug}"><strong>${esc(r.name)}</strong></a></td>
+        <td>${r.inFigma ? (r.figmaUrl ? `<a href="${esc(r.figmaUrl)}" target="_blank" rel="noopener">In the main file ↗</a>` : 'In the main file') : '<span class="st-none">Not in the main file</span>'}</td>
+        <td><code>${esc(r.spec)}</code></td>
+        ${D.libs.map(l => `<td>${chip(r.libs[l.key])}</td>`).join('')}
+        <td><a href="component.html?c=${r.slug}#changelog">Change log</a></td></tr>`).join('')}</tbody>
+    </table></div>
+    ${D.figmaOnly.length ? `<h2>In Figma with no spec yet</h2>
+    <div class="table-wrap"><table class="st-table"><thead><tr><th>Figma component</th><th>Figma page</th>${D.libs.map(l => `<th>${esc(l.title)}</th>`).join('')}</tr></thead>
+      <tbody>${D.figmaOnly.map(r => `<tr><td><strong>${esc(r.component)}</strong></td><td>${esc(r.page)}</td><td>${chip(r.wc)}</td><td>${chip(r.react)}</td><td>${chip(r.zeta)}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
+  const apply = () => {
+    main.querySelectorAll('.st-table tbody tr[data-s]').forEach(tr => { tr.hidden = filter !== 'all' && tr.dataset.s !== filter; });
+    main.querySelectorAll('.st-card').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filter));
+  };
+  main.querySelectorAll('.st-card').forEach(b => b.addEventListener('click', () => { filter = filter === b.dataset.f ? 'all' : b.dataset.f; apply(); }));
+})();
+</script>
+</body>
+</html>

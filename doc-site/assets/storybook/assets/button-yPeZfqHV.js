@@ -1,0 +1,7 @@
+import{i as d,A as u,b as c}from"./lit-element-D_R2mqmO.js";import{n,t as y}from"./property-Dm4jgkQH.js";import{s as h}from"./button.styles-B-KEXxd9.js";import"./icon-D1eK0fjK.js";var g=Object.defineProperty,m=Object.getOwnPropertyDescriptor,e=(o,i,l,r)=>{for(var s=r>1?void 0:r?m(i,l):i,p=o.length-1,a;p>=0;p--)(a=o[p])&&(s=(r?a(i,l,s):a(s))||s);return r&&s&&g(i,l,s),s};let t=class extends d{constructor(){super(...arguments),this.flavour="primary",this.size="medium",this.shape="rounded",this.disabled=!1,this.leadingIcon=null,this.trailingIcon=null,this.type="button"}render(){const o=this.shape==="sharp"?"sharp":"rounded",i=this.size==="small"?"small":"medium";return c`
+      <button part="button" type=${this.type} ?disabled=${this.disabled}>
+        ${this.leadingIcon?c`<zds-icon class="icon" name=${this.leadingIcon} .iconStyle=${o} size=${i}></zds-icon>`:u}
+        <span class="label"><slot></slot></span>
+        ${this.trailingIcon?c`<zds-icon class="icon" name=${this.trailingIcon} .iconStyle=${o} size=${i}></zds-icon>`:u}
+      </button>
+    `}};t.styles=h;e([n({type:String,reflect:!0})],t.prototype,"flavour",2);e([n({type:String,reflect:!0})],t.prototype,"size",2);e([n({type:String,reflect:!0})],t.prototype,"shape",2);e([n({type:Boolean,reflect:!0})],t.prototype,"disabled",2);e([n({type:String,attribute:"leading-icon"})],t.prototype,"leadingIcon",2);e([n({type:String,attribute:"trailing-icon"})],t.prototype,"trailingIcon",2);e([n({type:String})],t.prototype,"type",2);t=e([y("zds-button")],t);

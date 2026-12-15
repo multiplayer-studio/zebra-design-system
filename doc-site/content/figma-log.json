@@ -1,0 +1,1707 @@
+{
+ "fileKey": "hvRmnZZOZrmTW0wf8hbrt5",
+ "pulled": "2026-12-14",
+ "boards": [
+  {
+   "page": "Accordion",
+   "pageId": "5529:33",
+   "board": "Accordion",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 14, 26",
+     "date": "2026-10-14",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Accordion",
+   "pageId": "5529:33",
+   "board": "Subcomponents/Accordion",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 14, 26",
+     "date": "2026-10-14",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Avatar",
+   "pageId": "2364:6017",
+   "board": "Avatar",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Tiffany",
+     "when": "Dec 07, 26",
+     "date": "2026-12-07",
+     "tag": "Updated",
+     "text": "Changed default to medium, show ring is false by default, show close is false by default"
+    }
+   ]
+  },
+  {
+   "page": "Avatar",
+   "pageId": "2364:6017",
+   "board": "Subcomponents/Avatar",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Avatar",
+   "pageId": "2364:6017",
+   "board": "Avatar Rail",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 16, 26",
+     "date": "2026-10-16",
+     "tag": "Created",
+     "text": "Built from the <zds-avatar-rail> web component; no spec yet."
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 17, 26",
+     "date": "2026-10-17",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Badges",
+   "pageId": "3717:5570",
+   "board": "Notification Indicator",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Sep 6, 26",
+     "date": "2026-09-06",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 15, 26",
+     "date": "2026-10-15",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Badges",
+   "pageId": "3717:5570",
+   "board": "Status Label",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 15, 26",
+     "date": "2026-10-15",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 22, 26",
+     "date": "2026-10-22",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Badges",
+   "pageId": "3717:5570",
+   "board": "Label",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 15, 26",
+     "date": "2026-10-15",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 22, 26",
+     "date": "2026-10-22",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Badges",
+   "pageId": "3717:5570",
+   "board": "Priority Pill",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 15, 26",
+     "date": "2026-10-15",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 22, 26",
+     "date": "2026-10-22",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Badges",
+   "pageId": "3717:5570",
+   "board": "Icon Indicator",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 15, 26",
+     "date": "2026-10-15",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Bottom Sheet",
+   "pageId": "5207:2592",
+   "board": "Bottom Sheet",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 31, 26",
+     "date": "2026-10-31",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Sep 29, 26",
+     "date": "2026-09-29",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Bottom Sheet",
+   "pageId": "5207:2592",
+   "board": "Subcomponents/Bottom Sheet",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 31, 26",
+     "date": "2026-10-31",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Sep 29, 26",
+     "date": "2026-09-29",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Breadcrumb",
+   "pageId": "7662:814",
+   "board": "Breadcrumb",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Nov 1, 2026",
+     "date": "2026-11-01",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Breadcrumb",
+   "pageId": "7662:814",
+   "board": "Subcomponents/Breadcrumb",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Nov 1, 2026",
+     "date": "2026-11-01",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Button",
+   "pageId": "2024:6729",
+   "board": "Button",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 29, 26 @ 12:00 PM",
+     "date": "2026-10-29",
+     "tag": "Changed",
+     "text": "Added inverse and outline-inverse variants"
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Aug 10, 26 @ 03:59 PM",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Button",
+   "pageId": "2024:6729",
+   "board": "Icon Button",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 29, 26 @ 12:00 PM",
+     "date": "2026-10-29",
+     "tag": "Changed",
+     "text": "Added inverse and outline-inverse variants"
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Aug 13, 26 @ 01:25 PM",
+     "date": "2026-08-13",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Button Group",
+   "pageId": "5763:1251",
+   "board": "Button Group",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 9, 26",
+     "date": "2026-10-09",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Button Group",
+   "pageId": "5763:1251",
+   "board": "Subcomponents/Button Group",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 9, 26",
+     "date": "2026-10-09",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Card",
+   "pageId": "3007:796",
+   "board": "Card",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26 @ 3:00 PM",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Card",
+   "pageId": "3007:796",
+   "board": "Subcomponents/Card",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26 @ 3:00 PM",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Card",
+   "pageId": "3007:796",
+   "board": "Card Templates",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26 @ 3:00 PM",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Chat Message",
+   "pageId": "8414:18615",
+   "board": "Chat Message",
+   "entries": [
+    {
+     "who": "Tiffany",
+     "when": "Nov 2, 26",
+     "date": "2026-11-02",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Chat Message",
+   "pageId": "8414:18615",
+   "board": "Subcomponents/Chat Message",
+   "entries": [
+    {
+     "who": "Tiffany",
+     "when": "Nov 2, 26",
+     "date": "2026-11-02",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Checkbox",
+   "pageId": "6382:52",
+   "board": "Checkbox",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Sep 07, 26 @ 3:00 PM",
+     "date": "2026-09-07",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 13, 26",
+     "date": "2026-10-13",
+     "tag": "Updated",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 15, 26",
+     "date": "2026-10-15",
+     "tag": "Updated",
+     "text": ""
+    },
+    {
+     "who": "Tiffany",
+     "when": "Dec 07, 26",
+     "date": "2026-12-07",
+     "tag": "Updated",
+     "text": "Changed size from medium to small"
+    }
+   ]
+  },
+  {
+   "page": "Chips",
+   "pageId": "5122:2783",
+   "board": "Input Chip",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 7, 26",
+     "date": "2026-10-07",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Chips",
+   "pageId": "5122:2783",
+   "board": "Filter Chip",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 7, 26",
+     "date": "2026-10-07",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Chips",
+   "pageId": "5122:2783",
+   "board": "Assist Chip",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 7, 26",
+     "date": "2026-10-07",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Dialog",
+   "pageId": "2526:316",
+   "board": "Dialog",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Aug 20, 2026 @ 11:00 AM",
+     "date": "2026-08-20",
+     "tag": "Created",
+     "text": "Minor changes to properties and hover surface"
+    },
+    {
+     "who": "Tiffany",
+     "when": "Dec 07, 26",
+     "date": "2026-12-07",
+     "tag": "Updated",
+     "text": "Update property name from round to rounded, depreciated flavor in component and converted icon to be hidden on default."
+    }
+   ]
+  },
+  {
+   "page": "Dialog",
+   "pageId": "2526:316",
+   "board": "Subcomponents/Dialog",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Sep 14, 2026 @ 11:00 AM",
+     "date": "2026-09-14",
+     "tag": "Created",
+     "text": "Minor changes to properties and hover surface"
+    },
+    {
+     "who": "Tiffany",
+     "when": "Dec 07, 26",
+     "date": "2026-12-07",
+     "tag": "Updated",
+     "text": "Heading wrapping behavior has been updated to wrap. Close icon is now enclosed in frame to give it a height of the label line-height"
+    }
+   ]
+  },
+  {
+   "page": "Divider",
+   "pageId": "2152:8795",
+   "board": "Divider",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Dropdown",
+   "pageId": "2364:5903",
+   "board": "Dropdown Template",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 28, 26",
+     "date": "2026-10-28",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Dropdown",
+   "pageId": "2364:5903",
+   "board": "Menu Item",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 28, 26",
+     "date": "2026-10-28",
+     "tag": "Updated",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 30, 26",
+     "date": "2026-10-30",
+     "tag": "Updated",
+     "text": "Token update to selected ghost"
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 30, 26",
+     "date": "2026-10-30",
+     "tag": "Updated",
+     "text": "Real checkbox and radio controls"
+    }
+   ]
+  },
+  {
+   "page": "Dropdown",
+   "pageId": "2364:5903",
+   "board": "Dropdown Menu",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 28, 26",
+     "date": "2026-10-28",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "File Upload",
+   "pageId": "8286:923",
+   "board": "File Upload",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Nov 11, 26 @ 1:11 PM",
+     "date": "2026-11-11",
+     "tag": "Created",
+     "text": "Created from the experimental React FileUpload for design review."
+    }
+   ]
+  },
+  {
+   "page": "File Upload",
+   "pageId": "8286:923",
+   "board": "File Upload Item",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Nov 11, 26 @ 1:11 PM",
+     "date": "2026-11-11",
+     "tag": "Created",
+     "text": "Created from the experimental React FileUploadItem for design review."
+    }
+   ]
+  },
+  {
+   "page": "File Upload",
+   "pageId": "8286:923",
+   "board": "Subcomponents/File Upload Item",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 31, 26",
+     "date": "2026-10-31",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Global header",
+   "pageId": "2314:3348",
+   "board": "Global Header",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Nov 20, 26 @ 10:45 AM",
+     "date": "2026-11-20",
+     "tag": "Changed",
+     "text": "Added the medium shadow to the floating header (Anchored false)."
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Nov 20, 26 @ 10:21 AM",
+     "date": "2026-11-20",
+     "tag": "Changed",
+     "text": "Added Anchored, for a floating rounded header, and Show Profile to hide the account control."
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 31, 26",
+     "date": "2026-10-31",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Global header",
+   "pageId": "2314:3348",
+   "board": "Subcomponents/Global Header",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 31, 26",
+     "date": "2026-10-31",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Icon",
+   "pageId": "2046:15004",
+   "board": "Icon",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Inline Banner",
+   "pageId": "8051:4995",
+   "board": "Inline Banner",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Nov 6, 26",
+     "date": "2026-11-06",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Input",
+   "pageId": "6288:997",
+   "board": "Input/Text",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 14, 26",
+     "date": "2026-10-14",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26 @ 3:00 PM",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Input",
+   "pageId": "6288:997",
+   "board": "Input/Number",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 14, 26",
+     "date": "2026-10-14",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26 @ 3:00 PM",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Input",
+   "pageId": "6288:997",
+   "board": "Input/Password",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 14, 26",
+     "date": "2026-10-14",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26 @ 3:00 PM",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Input",
+   "pageId": "6288:997",
+   "board": "Input/Date Picker",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 14, 26",
+     "date": "2026-10-14",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26 @ 3:00 PM",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Input",
+   "pageId": "6288:997",
+   "board": "Input/Time Picker",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 14, 26",
+     "date": "2026-10-14",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26 @ 3:00 PM",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Input",
+   "pageId": "6288:997",
+   "board": "Input",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 15, 26",
+     "date": "2026-10-15",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 14, 26",
+     "date": "2026-10-14",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26 @ 3:00 PM",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Input",
+   "pageId": "6288:997",
+   "board": "Subcomponents/Input",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 15, 26",
+     "date": "2026-10-15",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Sep 14, 2026 @ 11:00 AM",
+     "date": "2026-09-14",
+     "tag": "Created",
+     "text": "Minor changes to properties and hover surface"
+    }
+   ]
+  },
+  {
+   "page": "Input Select",
+   "pageId": "6597:3495",
+   "board": "Select Field",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 14, 26",
+     "date": "2026-10-14",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26 @ 3:00 PM",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Input Select",
+   "pageId": "6597:3495",
+   "board": "Select",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 15, 26",
+     "date": "2026-10-15",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 14, 26",
+     "date": "2026-10-14",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26 @ 3:00 PM",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Light Box",
+   "pageId": "8181:9232",
+   "board": "Lightbox",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Nov 10, 2026",
+     "date": "2026-11-10",
+     "tag": "Created",
+     "text": "Created from the code component"
+    }
+   ]
+  },
+  {
+   "page": "Message Prompt",
+   "pageId": "6649:196",
+   "board": "Message Input",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 22, 26",
+     "date": "2026-10-22",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Message Prompt",
+   "pageId": "6649:196",
+   "board": "Subcomponents/Message input",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 13, 26",
+     "date": "2026-10-13",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 22, 26",
+     "date": "2026-10-22",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Navigation Bar",
+   "pageId": "2835:796",
+   "board": "Navigation Bar",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Navigation Bar",
+   "pageId": "2835:796",
+   "board": "Subcomponents/Navigation Bar",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Navigation Drawer",
+   "pageId": "8255:1584",
+   "board": "Navigation Drawer",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Nov 11, 26 @ 1:11 PM",
+     "date": "2026-11-11",
+     "tag": "Created",
+     "text": "Created from the experimental React NavigationDrawer for design review."
+    }
+   ]
+  },
+  {
+   "page": "Navigation Rail",
+   "pageId": "3182:237",
+   "board": "Navigation Rail Desktop",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Nov 20, 26 @ 9:32 AM",
+     "date": "2026-11-20",
+     "tag": "Changed",
+     "text": "Added Show Divider to turn the rail's trailing-edge divider on or off."
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Sep 2, 26 @ 4:22 PM",
+     "date": "2026-09-02",
+     "tag": "Fixed",
+     "text": "Fixed component description to reflect the current Navigation Rail rebuild."
+    }
+   ]
+  },
+  {
+   "page": "Navigation Rail",
+   "pageId": "3182:237",
+   "board": "Subcomponents/Navigation Rail",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Sep 2, 26",
+     "date": "2026-09-02",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Navigation Rail",
+   "pageId": "3182:237",
+   "board": "Navigation Rail Template",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Sep 2, 26",
+     "date": "2026-09-02",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Notification Item",
+   "pageId": "6020:1488",
+   "board": "Notification Item",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 13, 26",
+     "date": "2026-10-13",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Oct 5, 2026",
+     "date": "2026-10-05",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Notification Item",
+   "pageId": "6020:1488",
+   "board": "Subcomponents/Notification item",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 13, 26",
+     "date": "2026-10-13",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Pagination",
+   "pageId": "3853:1209",
+   "board": "Pagination",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Sep 14, 2026 @ 11:00 AM",
+     "date": "2026-09-14",
+     "tag": "Created",
+     "text": "Minor changes to properties and hover surface"
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 13, 26",
+     "date": "2026-10-13",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Pagination",
+   "pageId": "3853:1209",
+   "board": "Subcomponents/Pagination",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Sep 14, 2026 @ 11:00 AM",
+     "date": "2026-09-14",
+     "tag": "Created",
+     "text": "Minor changes to properties and hover surface"
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 13, 26",
+     "date": "2026-10-13",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Phone Input",
+   "pageId": "7682:19850",
+   "board": "Phone Input",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Nov 1, 2026",
+     "date": "2026-11-01",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Phone Input",
+   "pageId": "7682:19850",
+   "board": "Subcomponents/Phone Input",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Nov 1, 2026",
+     "date": "2026-11-01",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Progress Indicators",
+   "pageId": "4275:1344",
+   "board": "Progress Bar",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Sep 20, 26",
+     "date": "2026-09-20",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Progress Indicators",
+   "pageId": "4275:1344",
+   "board": "Progress Circle",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Sep 20, 26",
+     "date": "2026-09-20",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Progress Indicators",
+   "pageId": "4275:1344",
+   "board": "Subcomponents/Progress indicator",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Sep 20, 26",
+     "date": "2026-09-20",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Radio Button",
+   "pageId": "3843:2543",
+   "board": "Radio Button",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Sep 07, 26 @ 3:00 PM",
+     "date": "2026-09-07",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 13, 26",
+     "date": "2026-10-13",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Tiffany",
+     "when": "Dec 07, 26",
+     "date": "2026-12-07",
+     "tag": "Updated",
+     "text": "Updated property types and revised disabled state behavior in metadata\nAdjusted size medium to small"
+    }
+   ]
+  },
+  {
+   "page": "Screen Header Bar",
+   "pageId": "5712:290",
+   "board": "Screen Header Bar",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 7, 26",
+     "date": "2026-10-07",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Scrim",
+   "pageId": "8221:400",
+   "board": "Scrim",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Nov 10, 2026",
+     "date": "2026-11-10",
+     "tag": "Created",
+     "text": "Created from the overlay tokens"
+    }
+   ]
+  },
+  {
+   "page": "Scrollbar",
+   "pageId": "6057:11947",
+   "board": "Scrollbar",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Oct 13, 2026",
+     "date": "2026-10-13",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Search",
+   "pageId": "2114:8976",
+   "board": "Search",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 14, 26",
+     "date": "2026-10-14",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26 @ 3:00 PM",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Search",
+   "pageId": "2114:8976",
+   "board": "Subcomponents/Search",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26 @ 3:00 PM",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 13, 26",
+     "date": "2026-10-13",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Segmented Control",
+   "pageId": "5723:658",
+   "board": "Segmented Control",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 7, 26",
+     "date": "2026-10-07",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Segmented Control",
+   "pageId": "5723:658",
+   "board": "Subcomponents/Segmented Control",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 7, 26",
+     "date": "2026-10-07",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Slider",
+   "pageId": "6125:1084",
+   "board": "Slider",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 13, 26",
+     "date": "2026-10-13",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Oct 5, 2026",
+     "date": "2026-10-05",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Slider",
+   "pageId": "6125:1084",
+   "board": "Subcomponents/Slider",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 13, 26",
+     "date": "2026-10-13",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Snackbar",
+   "pageId": "6547:2448",
+   "board": "Snackbar",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Nov 11, 26",
+     "date": "2026-11-11",
+     "tag": "Updated",
+     "text": "Changed variant naming flavour to status and error to negative"
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 18, 26",
+     "date": "2026-10-18",
+     "tag": "Created",
+     "text": "Built alongside the <zds-snackbar> web component; no spec yet."
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 13, 26",
+     "date": "2026-10-13",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Oct 5, 2026",
+     "date": "2026-10-05",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Stepper",
+   "pageId": "7357:18457",
+   "board": "Stepper",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 30, 26",
+     "date": "2026-10-30",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Tiffany",
+     "when": "Oct 29, 26",
+     "date": "2026-10-29",
+     "tag": "Changed",
+     "text": ""
+    },
+    {
+     "who": "Tiffany",
+     "when": "Oct 28, 26",
+     "date": "2026-10-28",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Stepper",
+   "pageId": "7357:18457",
+   "board": "Subcomponents/Stepper",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 30, 26",
+     "date": "2026-10-30",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Tiffany",
+     "when": "Oct 29, 26",
+     "date": "2026-10-29",
+     "tag": "Changed",
+     "text": ""
+    },
+    {
+     "who": "Tiffany",
+     "when": "Oct 28, 26",
+     "date": "2026-10-28",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Stepper Input",
+   "pageId": "5595:122",
+   "board": "Stepper Input",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 13, 2026",
+     "date": "2026-10-13",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Oct 5, 2026",
+     "date": "2026-10-05",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Switch",
+   "pageId": "5655:893",
+   "board": "Switch",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 13, 2026",
+     "date": "2026-10-13",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Haashir",
+     "when": "Oct 6, 2026",
+     "date": "2026-10-06",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "System Banner",
+   "pageId": "5255:2146",
+   "board": "System Banner",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Sep 6, 26",
+     "date": "2026-09-06",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 29, 26",
+     "date": "2026-10-29",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "System Banner",
+   "pageId": "5255:2146",
+   "board": "System Banner",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Sep 6, 26",
+     "date": "2026-09-06",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 29, 26",
+     "date": "2026-10-29",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "System Banner",
+   "pageId": "5255:2146",
+   "board": "Subcomponents/System Banner",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26 @ 3:00 PM",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 29, 26",
+     "date": "2026-10-29",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Tab Bar",
+   "pageId": "3607:237",
+   "board": "Tap Bar",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Oct 28, 26",
+     "date": "2026-10-28",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Tab Bar",
+   "pageId": "3607:237",
+   "board": "Tab Bar Template",
+   "entries": [
+    {
+     "who": "Haashir",
+     "when": "Aug 10, 26",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Table",
+   "pageId": "4364:1629",
+   "board": "Table",
+   "entries": [
+    {
+     "who": "Haashir Butt",
+     "when": "Sep 30, 2026",
+     "date": "2026-09-30",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Table",
+   "pageId": "4364:1629",
+   "board": "Subcomponents/Table",
+   "entries": [
+    {
+     "who": "Haashir Butt",
+     "when": "Sep 30, 2026",
+     "date": "2026-09-30",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Tooltip",
+   "pageId": "5470:1664",
+   "board": "Tooltip",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 5, 26",
+     "date": "2026-10-05",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  },
+  {
+   "page": "Top App Bar",
+   "pageId": "3108:191",
+   "board": "Top App Bar",
+   "entries": [
+    {
+     "who": "Muyiwa",
+     "when": "Oct 31, 26",
+     "date": "2026-10-31",
+     "tag": "Created",
+     "text": ""
+    },
+    {
+     "who": "Muyiwa",
+     "when": "Aug 10, 26",
+     "date": "2026-08-10",
+     "tag": "Created",
+     "text": ""
+    }
+   ]
+  }
+ ]
+}

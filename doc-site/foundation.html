@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foundations · Zebra Design System</title>
+  <link rel="icon" href="assets/zebra-logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="foundation.css">
+</head>
+<body>
+<script src="content/docs.js"></script>
+<script src="content/site-icons.js"></script>
+<script src="content/components.js"></script>
+<script src="nav.js"></script>
+<div class="guide no-toc"><main id="main"></main></div>
+<script src="content/foundations.js"></script>
+<script src="content/colors.js"></script>
+<script src="content/icons.js"></script>
+<script>
+// Typography, spacing, radius, border width, elevation, motion, sizes and icons.
+// Values come from tokens/ (build-foundations.py) and packages/icons (build-icons.py).
+(function () {
+  const D = window.FOUNDATIONS, S = window.ZDS_SITE;
+  const key = new URLSearchParams(location.search).get('f') || 'typography';
+  const page = S.foundationPages.find(p => p.key === key) || S.foundationPages[0];
+  document.title = `${page.title} · Zebra Design System`;
+  const main = document.getElementById('main');
+  const toks = D.tokens.filter(t => t.page === page.key);
+  let mode = localStorage.getItem('zds-size-mode') || D.modes[0];
+  if (!D.modes.includes(mode)) mode = D.modes[0];
+
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const px = v => typeof v === 'number' ? `${v}` : esc(v);
+  const val = (t, m = mode) => t.values[m].v;
+  const tok = name => D.tokens.find(t => t.name === name);
+  const changes = t => new Set(D.modes.map(m => JSON.stringify(t.values[m].v))).size > 1;
+  const modeCells = (t, fmt = px) => `<td class="mv">${fmt(t.values[mode].v)}${t.values[mode].ref ? `<div class="tk-ref">${esc(t.values[mode].ref)}</div>` : ''}</td>`;
+  const nameCell = t => `<td class="tok"><button class="tk-name" data-copy="${esc(t.name)}" title="Copy token name">${esc(t.name)}</button>
+    <button class="tk-css" data-copy="var(${esc(t.css)})" title="Copy CSS variable">${esc(t.css)}</button>
+    ${t.description ? `<div class="tk-desc">${esc(t.description)}</div>` : ''}${changes(t) ? '<span class="tk-tag by-mode">Mode</span>' : ''}</td>`;
+  const table = (rows, preview, fmt) => `<div class="table-wrap"><table class="ftable"><thead><tr><th>Token</th>${preview ? '<th>Preview</th>' : ''}<th class="mv">Value</th></tr></thead><tbody>${
+    rows.map(t => `<tr>${nameCell(t)}${preview ? `<td class="pv">${preview(t)}</td>` : ''}${modeCells(t, fmt)}</tr>`).join('')}</tbody></table></div>`;
+  const num = t => typeof val(t) === 'number' ? val(t) : 0;
+  const byValue = rows => rows.slice().sort((a, b) => num(a) - num(b));
+  const semantic = name => { const set = ((window.COLOR_TOKENS || {}).sets || [])[0]; const t = set && set.tokens.find(x => x.name === name); const c = t && Object.values(t.cells)[0]; return c ? c.hex : 'rgba(0,0,0,.2)'; };
+
+  const R = {
+    // Negative spacing first, then none and the positive steps, smallest to largest.
+    spacing: () => table(byValue(toks), t => { const v = num(t); return `<span class="sp-bar${v < 0 ? ' neg' : ''}" style="width:${Math.min(Math.abs(v), 320)}px"></span>`; }, v => typeof v === 'number' && v < 0 ? `<span class="neg-val">${v}</span>` : px(v)),
+    radius: () => table(byValue(toks), t => `<span class="rad-box" style="border-radius:${Math.min(num(t), 40)}px"></span>`),
+    border: () => table(byValue(toks), t => `<span class="bw-box" style="border-width:${num(t)}px"></span>`),
+    sizes: () => {
+      const groups = [...new Set(toks.map(t => t.name.split('/')[0]))];
+      return groups.map(g => {
+        const rows = toks.filter(t => t.name.split('/')[0] === g);
+        const numeric = rows.every(t => typeof val(t) === 'number');
+        const pv = g !== 'control' ? null : t => /\/icon-/.test(t.name)
+          ? `<span class="icon-box" style="width:${num(t)}px;height:${num(t)}px"></span>`
+          : `<span class="ctl-bar" style="height:${num(t)}px"></span>`;
+        return `<section class="sec" id="${g}"><h2>${g}</h2>${table(numeric ? byValue(rows) : rows, pv)}</section>`;
+      }).join('');
+    },
+    elevation: () => {
+      const levels = [...new Set(toks.map(t => t.name.split('/')[1]))];
+      const n = (lv, p) => { const t = tok(`shadow/${lv}/${p}`); return t ? num(t) : 0; };
+      const shadow = (lv, colour) => `${n(lv, 'x')}px ${n(lv, 'y')}px ${n(lv, 'blur')}px ${colour}`;
+      const row = colourName => `<h3 class="elev-h"><code>${colourName}</code></h3><div class="elev-row">${byLevel(levels).map(lv =>
+        `<div class="elev"><div class="elev-card" style="box-shadow:${shadow(lv, semantic(colourName))}"></div><strong>shadow/${lv}</strong><code>${shadow(lv, semantic(colourName))}</code></div>`).join('')}</div>`;
+      function byLevel(list) { return list.slice().sort((a, b) => n(a, 'blur') - n(b, 'blur')); }
+      return `<p>Each level sets the shadow's offset and blur. The colour comes from a semantic token, shown here in Light.</p>
+        ${row('shadow/soft')}${row('shadow/hard')}
+        ${byLevel(levels).map(lv => `<section class="sec" id="${lv}"><h2>shadow/${lv}</h2>${table(toks.filter(t => t.name.startsWith(`shadow/${lv}/`)))}</section>`).join('')}`;
+    },
+    motion: () => table(toks, t => `<button class="play" data-transition="${esc(val(t))}">Play</button><span class="track"><span class="ball"></span></span>`, v => `<span class="bz">${esc(v)}</span>`),
+    icons: () => {
+      const I = window.ZDS_ICONS || { icons: [], styles: [], fonts: {} };
+      const sizes = byValue(D.tokens.filter(t => /^control\/icon-/.test(t.name)));
+      const sz = localStorage.getItem('zds-icon-size') || 'control/icon-lg';
+      const cur = sizes.find(t => t.name === sz) || sizes[sizes.length - 1];
+      const style = I.styles.includes(localStorage.getItem('zds-icon-style')) ? localStorage.getItem('zds-icon-style') : I.styles[0];
+      const cats = [...new Set(I.icons.map(i => i.category).filter(Boolean))].sort();
+      return `
+        <p>Zebra icons are font glyphs. Write an icon's name in the icon font and it draws the icon, in the colour and size of the text around it. Click one to copy its name.</p>
+        <div class="icon-bar">
+          <input type="search" id="icon-q" placeholder="Search ${I.icons.length} icons, e.g. print, delete, arrow">
+          <select id="icon-cat" aria-label="Category"><option value="">All categories</option>${cats.map(c => `<option>${esc(c)}</option>`).join('')}</select>
+          <div class="segmented" role="radiogroup" aria-label="Icon style">${I.styles.map(s =>
+            `<button role="radio" data-istyle="${s}" aria-checked="${s === style}">${s[0].toUpperCase() + s.slice(1)}</button>`).join('')}</div>
+          <div class="segmented" role="radiogroup" aria-label="Icon size">${sizes.map(t =>
+            `<button role="radio" data-isize="${t.name}" aria-checked="${t === cur}">${t.name.split('/')[1].replace('icon-', '')} · ${val(t)}</button>`).join('')}</div>
+        </div>
+        <div class="icon-grid" style="--isz:${cur ? val(cur) : 24}px;--ifont:'${I.fonts[style] || ''}'">${I.icons.map(i => `
+          <button class="icon-cell" data-copy="${esc(i.name)}" data-cat="${esc(i.category)}" data-tags="${esc((i.name + ' ' + i.figmaName + ' ' + i.category).toLowerCase())}" title="${esc(i.figmaName || i.name)} · ${esc(i.category)}">
+            <span class="icon-art zi" aria-hidden="true">${esc(i.name)}</span><span class="icon-label">${esc(i.name)}</span></button>`).join('')}
+        </div>
+        <p class="icon-none" hidden>No icons match.</p>
+        <p class="note">How to use the fonts, and how the set is regenerated from Figma, is in the <a href="guide.html?p=icons">Icons package</a> page.</p>`;
+    },
+    typography: () => {
+      const styles = Object.keys(D.textStyles || {});
+      const cats = [...new Set(styles.map(s => s.split('/')[0]))];
+      return cats.map(cat => `<section class="sec" id="${cat}"><h2>${cat[0].toUpperCase() + cat.slice(1)}</h2>${
+        styles.filter(s => s.startsWith(cat + '/')).map(s => {
+          const p = prop => tok(`${s}/${prop}`);
+          const v = prop => p(prop) ? val(p(prop)) : '';
+          const weight = (D.weights || {})[v('font weight')] || 400;
+          const unit = x => typeof x === 'number' ? x + 'px' : x;
+          const style = `font-family:'${v('font family')}',sans-serif;font-weight:${weight};font-size:${unit(v('font size'))};line-height:${unit(v('line height'))};letter-spacing:${unit(v('letter spacing'))}`;
+          const ts = D.textStyles[s];
+          const fields = [['Size', unit(v('font size')), 'font size'], ['Line', unit(v('line height')), 'line height'], ['Weight', `${v('font weight')} (${weight})`, 'font weight'],
+            ['Tracking', unit(v('letter spacing')), 'letter spacing'], ['Family', v('font family'), 'font family']];
+          const varies = fields.some(([, , prop]) => p(prop) && changes(p(prop)));
+          return `<div class="type-row">
+            <div class="type-sample" style="${style}">${esc(ts.name)}</div>
+            <div class="type-tok"><button class="tk-name" data-copy="${esc(s)}" title="Copy text style name">${esc(s)}</button>
+              <button class="tk-css" data-copy="text-${esc(s.replace(/\//g, '-'))}" title="Copy CSS class">.text-${esc(s.replace(/\//g, '-'))}</button>
+              ${varies ? '<span class="tk-tag by-mode">Mode</span>' : ''}</div>
+            ${ts.description ? `<div class="type-desc">${esc(ts.description)}</div>` : ''}
+            <div class="type-fields">${fields.map(([k, x, prop]) => `<label><span>${k}</span><button class="field" data-copy="var(${esc((p(prop) || {}).css || '')})" title="Copy CSS variable">${esc(x)}</button></label>`).join('')}</div>
+          </div>`;
+        }).join('')}</section>`).join('');
+    }
+  };
+
+  function render() {
+    const count = page.key === 'icons' ? ((window.ZDS_ICONS || {}).icons || []).length : toks.length;
+    main.innerHTML = `
+      <header class="page-head"><div class="eyebrow"><a href="${S.foundationPages[0].href}">Foundations</a></div><div class="title-row">${S.sectionIcon('foundations').replace('gicon ', 'gicon page-gi ')}<h1>${page.title}</h1></div></header>
+      <div class="mode-bar"><span class="seg-label" id="seg-l">Size mode</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="seg-l">${
+        D.modes.map(m => `<button role="radio" data-mode="${m}" aria-checked="${m === mode}">${m}</button>`).join('')}</div></div>
+      ${toks.some(changes) || page.key === 'typography' ? `<p class="legend">A <span class="tk-tag by-mode">Mode</span> tag means the value changes with the size mode (${D.modes.join(', ')}). Switch the mode above to see each value. No tag means it's the same in every mode.</p>` : ''}
+      <div class="doc">${R[page.key] ? R[page.key]() : ''}</div>
+      <p class="source-note">${page.key === 'icons'
+        ? `${count} icons, from <code>packages/icons</code>, generated from Figma on ${esc((window.ZDS_ICONS || {}).pulled || '')}.`
+        : `${count} tokens, from <code>tokens/</code>, exported from Figma on ${esc(D.pulled)}.`}</p>`;
+    main.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; localStorage.setItem('zds-size-mode', mode); render(); });
+    main.querySelectorAll('.play').forEach(b => b.onclick = () => {
+      const ball = b.parentElement.querySelector('.ball');
+      ball.style.transition = 'none'; ball.classList.remove('go'); void ball.offsetWidth;
+      ball.style.transition = `transform ${b.dataset.transition}`; ball.classList.add('go');
+    });
+    const q = main.querySelector('#icon-q');
+    if (q) {
+      const cat = main.querySelector('#icon-cat');
+      const filter = () => {
+        const v = q.value.trim().toLowerCase(); let shown = 0;
+        main.querySelectorAll('.icon-cell').forEach(c => { const ok = (!v || c.dataset.tags.includes(v)) && (!cat.value || c.dataset.cat === cat.value); c.hidden = !ok; shown += ok; });
+        main.querySelector('.icon-none').hidden = shown > 0;
+      };
+      q.value = sessionStorage.getItem('zds-icon-q') || ''; cat.value = sessionStorage.getItem('zds-icon-cat') || ''; filter();
+      q.oninput = () => { sessionStorage.setItem('zds-icon-q', q.value); filter(); };
+      cat.onchange = () => { sessionStorage.setItem('zds-icon-cat', cat.value); filter(); };
+      main.querySelectorAll('[data-isize]').forEach(b => b.onclick = () => { localStorage.setItem('zds-icon-size', b.dataset.isize); render(); });
+      main.querySelectorAll('[data-istyle]').forEach(b => b.onclick = () => { localStorage.setItem('zds-icon-style', b.dataset.istyle); render(); });
+    }
+    S.mountStaticPager();
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    navigator.clipboard?.writeText(b.dataset.copy); b.classList.add('copied'); setTimeout(() => b.classList.remove('copied'), 900);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

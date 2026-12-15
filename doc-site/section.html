@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zebra Design System</title>
+  <link rel="icon" href="assets/zebra-logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<script src="content/docs.js"></script>
+<script src="content/site-icons.js"></script>
+<script src="content/components.js"></script>
+<script src="nav.js"></script>
+<div class="guide no-toc"><main id="main"></main></div>
+<script src="vendor/marked.min.js"></script>
+<script src="render.js"></script>
+<script>
+// A tab's overview: one Markdown page from the repo, shown whole
+// (Patterns is patterns/README.md; Getting started shows the three role tiles), or, for Guides
+// and Tools, a list put together by build-docs.py.
+(function () {
+  const C = window.DOCS, S = window.ZDS_SITE;
+  const sec = S.sections.find(x => x.key === S.area);
+  const main = document.getElementById('main');
+  const src = C && sec && C.overviews[sec.key];
+  if (!src) { main.innerHTML = '<h1>Nothing here yet</h1><p>Run <code>python3 build-docs.py</code>.</p>'; return; }
+  document.title = `${sec.title} · Zebra Design System`;
+
+  // The intro (everything before the first ##) becomes the first section, under the tab's name.
+  const parts = src.markdown.split(/^(?=## )/m);
+  const intro = parts[0].replace(/^# .*$/m, '').trim();
+  const mine = parts.slice(1);
+  // It takes the page's own title, which no later heading repeats, so every section keeps a unique id.
+  const own = (src.markdown.match(/^# +(.+)$/m) || [])[1] || sec.title;
+  if (intro) mine.unshift('## ' + own + '\n\n' + intro + '\n');
+  const sourceUrl = S.sourceUrl(src.docId);
+  const { doc } = ZdsRender.render(mine.join('\n'), { key: 'section-' + sec.key, sourceUrl, linkCards: true, noAccordions: true });
+  // Drop a heading that just repeats the page title, and empty intro blocks.
+  doc.querySelectorAll('section.sec > h2').forEach(h => { if (intro && h.firstChild.textContent.trim() === own.trim()) h.remove(); });
+  doc.querySelectorAll('section.intro').forEach(x => { if (!x.textContent.trim()) x.remove(); });
+  doc.querySelector('section.sec')?.classList.add('first');
+
+  main.innerHTML = `<header class="page-head section-head"><div class="title-row">${S.sectionIcon(sec.key).replace('gicon ', 'gicon page-gi ')}<h1>${sec.title}</h1></div></header>`;
+  const meta = S.editLine(src);
+  if (meta) main.insertAdjacentHTML('beforeend', `<div class="page-meta">${meta}</div>`);
+  main.append(doc);
+  // Getting started is the three ways in.
+  if (sec.key === 'start') main.insertAdjacentHTML('beforeend', `<div class="section-tiles role-tiles">${S.roleTiles()}</div>`);
+  main.insertAdjacentHTML('beforeend', `<p class="source-note">Built from the repo on ${C.pulled}.</p>`);
+  if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+})();
+</script>
+</body>
+</html>

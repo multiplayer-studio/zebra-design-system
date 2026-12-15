@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What's new · Zebra Design System</title>
+  <link rel="icon" href="assets/zebra-logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<script src="content/docs.js"></script>
+<script src="content/site-icons.js"></script>
+<script src="content/components.js"></script>
+<script src="content/changelog.js"></script>
+<script src="nav.js"></script>
+<main id="main"></main>
+<script src="vendor/marked.min.js"></script>
+<script>
+// Every release of each package, from its CHANGELOG.md, and the token changes
+// documented in Figma. Built by build-changelog.py.
+(function () {
+  const D = window.ZDS_CHANGELOG || { logs: [] };
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const md = s => marked.parse(String(s || ''), { gfm: true });
+  const nice = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? new Date(d + 'T12:00:00').toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : esc(d || '');
+  const params = new URLSearchParams(location.search);
+  let tab = D.logs.some(l => l.key === params.get('log')) ? params.get('log') : (D.logs[0] || {}).key;
+  const main = document.getElementById('main');
+  const entry = e => `
+    <article class="rel">
+      <div class="rel-side"><div class="rel-v">${esc(e.version)}</div>
+        <div class="rel-d">${e.released ? nice(e.date) : '<span class="rel-un">Not released yet</span>'}</div></div>
+      <div class="rel-body">
+        ${e.sections.map(s => `<div class="rel-sec"><h4>${esc(s.title)}</h4><ul>${s.items.map(i => `<li>${md(i.text)}</li>`).join('')}</ul></div>`).join('')}
+      </div>
+    </article>`;
+  const render = () => {
+    const log = D.logs.find(l => l.key === tab) || { entries: [] };
+    const src = D.repo && log.source ? `${D.repo}/blob/main/${log.source}` : '';
+    main.innerHTML = `
+      <div class="eyebrow">Getting started</div>
+      <h1>What's new</h1>
+      <p class="lead">Every release of each package, newest first, and the token changes documented in Figma.</p>
+      <div class="page-meta">${log.package ? `<code>${esc(log.package)}</code> · ` : ''}From <code>${esc(log.source || '')}</code>, built ${esc(D.pulled || '')}${src ? ` · <a href="${src}" target="_blank" rel="noopener">View source ↗</a>` : ''}</div>
+      <div class="tabs" role="tablist">${D.logs.map(l =>
+        `<button role="tab" aria-selected="${l.key === tab}" data-log="${l.key}">${esc(l.title)} <span class="count">${l.entries.length}</span></button>`).join('')}</div>
+      <div class="rel-list">${log.entries.map(entry).join('') || '<p>No releases yet.</p>'}</div>`;
+    main.querySelectorAll('[data-log]').forEach(b => b.addEventListener('click', () => {
+      tab = b.dataset.log; history.replaceState(null, '', '?log=' + tab); render();
+    }));
+    main.querySelectorAll('.rel-body a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+  };
+  render();
+})();
+</script>
+</body>
+</html>
